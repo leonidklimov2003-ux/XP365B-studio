@@ -2,8 +2,16 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#111318" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="XP-365B" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>XP-365B Sticker Studio — Редактор термонаклеек для Ozon</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Inter:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&family=PT+Mono&family=Press+Start+2P&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -896,6 +904,216 @@ input, textarea {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
+/* Mobile-only elements hidden on desktop */
+.mobile-nav,
+.mobile-drawer-backdrop,
+.mobile-sheet-bar {
+  display: none;
+}
+
+.overlay-canvas {
+  touch-action: none;
+}
+
+.export-card.export-share {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: var(--ok);
+}
+
+/* ==================== MOBILE / TABLET PWA LAYOUT ==================== */
+@media (max-width: 960px), (pointer: coarse) and (max-height: 540px) {
+  .topbar {
+    height: auto;
+    min-height: 50px;
+    padding: calc(6px + env(safe-area-inset-top)) 10px 6px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .brand-badge {
+    font-size: 10px;
+    padding: 3px 6px;
+  }
+
+  .doc-name-input {
+    width: 120px;
+    font-size: 12.5px;
+    padding: 4px 6px;
+  }
+
+  .dpi-pill,
+  .shortcuts-hint,
+  #btn-zoom-fit,
+  #btn-save-lib,
+  #btn-open-print,
+  .paper-swatches,
+  .sep {
+    display: none !important;
+  }
+
+  .select-compact {
+    max-width: 135px;
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+
+  .btn-toggle {
+    padding: 5px 8px;
+    font-size: 11.5px;
+  }
+
+  .canvas-viewport {
+    padding: 16px 12px calc(86px + env(safe-area-inset-bottom));
+    touch-action: pan-x pan-y;
+  }
+
+  .viewport-footer {
+    left: 0;
+    right: 0;
+    bottom: calc(58px + env(safe-area-inset-bottom));
+    justify-content: center;
+    font-size: 10.5px;
+  }
+
+  /* Slide-up Bottom Sheets for Left & Right Sidebars */
+  .sidebar-left,
+  .sidebar-right {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(58px + env(safe-area-inset-bottom));
+    width: 100%;
+    height: 62vh;
+    max-height: 520px;
+    z-index: 60;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.55);
+    transform: translateY(120%);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .sidebar-left.mobile-open,
+  .sidebar-right.mobile-open {
+    transform: translateY(0);
+  }
+
+  .mobile-sheet-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 8px 12px 4px;
+    background: var(--bg-panel);
+    border-radius: 16px 16px 0 0;
+    flex-shrink: 0;
+  }
+
+  .sheet-grabber {
+    width: 40px;
+    height: 4px;
+    border-radius: 99px;
+    background: var(--border);
+  }
+
+  .mobile-sheet-close {
+    position: absolute;
+    right: 10px;
+    top: 4px;
+    padding: 4px 8px;
+    font-size: 13px;
+  }
+
+  .mobile-drawer-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 50;
+  }
+
+  /* Bottom Navigation Bar */
+  .mobile-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(58px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--bg-panel);
+    border-top: 1px solid var(--border);
+    z-index: 70;
+  }
+
+  .mnav-btn {
+    position: relative;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 10.5px;
+    font-weight: 500;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .mnav-btn.active {
+    color: #c7d2fe;
+  }
+
+  .mnav-btn.mnav-primary {
+    color: #a5b4fc;
+    font-weight: 600;
+  }
+
+  .mnav-ico {
+    font-size: 17px;
+    line-height: 1.1;
+  }
+
+  .mnav-dot {
+    position: absolute;
+    top: 8px;
+    right: calc(50% - 16px);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+
+  /* Print Modal responsive */
+  .modal-backdrop {
+    padding: 10px;
+  }
+  .modal-card {
+    max-height: 92vh;
+  }
+  .modal-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .modal-preview-box {
+    min-height: 160px;
+  }
+  .modal-preview-box canvas {
+    max-height: 180px;
+  }
+  .batch-footer {
+    flex-wrap: wrap;
+  }
+  .toast {
+    bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+}
+
 </style>
 </head>
 <body>
@@ -939,7 +1157,11 @@ input, textarea {
     <!-- Main 3-column workspace -->
     <div class="workspace">
       <!-- Left Sidebar -->
-      <aside class="sidebar-left">
+      <aside id="sidebar-left" class="sidebar-left">
+        <div class="mobile-sheet-bar">
+          <div class="sheet-grabber"></div>
+          <button class="btn btn-icon mobile-sheet-close" data-close-sheet="1">✕</button>
+        </div>
         <nav class="left-tabs">
           <button class="tab-btn active" data-tab="templates">Шаблоны</button>
           <button class="tab-btn" data-tab="elements">Элементы</button>
@@ -970,11 +1192,41 @@ input, textarea {
       </main>
 
       <!-- Right Inspector -->
-      <aside class="sidebar-right">
+      <aside id="sidebar-right" class="sidebar-right">
+        <div class="mobile-sheet-bar">
+          <div class="sheet-grabber"></div>
+          <button class="btn btn-icon mobile-sheet-close" data-close-sheet="1">✕</button>
+        </div>
         <div id="inspector-header" class="inspector-header">Настройки</div>
         <div id="inspector-content" class="panel-scroll"></div>
       </aside>
     </div>
+
+    <!-- Mobile Drawer Backdrop & Bottom Navigation Bar -->
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop hidden"></div>
+    <nav id="mobile-nav" class="mobile-nav">
+      <button class="mnav-btn" data-mnav="templates">
+        <span class="mnav-ico">❖</span>
+        <span>Шаблоны</span>
+      </button>
+      <button class="mnav-btn" data-mnav="elements">
+        <span class="mnav-ico">＋</span>
+        <span>Добавить</span>
+      </button>
+      <button class="mnav-btn" data-mnav="inspector">
+        <span class="mnav-ico">⚙</span>
+        <span>Свойства</span>
+        <span id="mnav-sel-dot" class="mnav-dot hidden"></span>
+      </button>
+      <button class="mnav-btn" data-mnav="layers">
+        <span class="mnav-ico">☰</span>
+        <span>Слои</span>
+      </button>
+      <button class="mnav-btn mnav-primary" data-mnav="print">
+        <span class="mnav-ico">🖨</span>
+        <span>Печать</span>
+      </button>
+    </nav>
   </div>
 
   <!-- Hidden file inputs -->
@@ -1018,6 +1270,11 @@ input, textarea {
           </div>
 
           <div class="export-actions">
+            <button id="btn-do-share-pdf" class="export-card export-share hidden">
+              <div class="export-title">📤 Поделиться PDF (AirDrop / Телеграм / Печать)</div>
+              <div class="export-desc">Открывает системное меню «Поделиться» на iPhone или Android с готовым 203 DPI PDF.</div>
+            </button>
+
             <button id="btn-do-win-print" class="export-card export-primary">
               <div class="export-title">🖨 Печать через драйвер Windows</div>
               <div class="export-desc">Откроет системное окно печати с точным размером в мм. Выберите XP-365B, масштаб 100%, без полей.</div>
@@ -2601,6 +2858,30 @@ input, textarea {
     triggerDownload(blob, 'print_to_XP365B.bat');
   }
 
+  // 6. Native Web Share API for iPhone & Android (share 203 DPI PDF directly to Telegram/AirDrop/Printer app)
+  async function sharePdfMobile(jobs, filenameBase) {
+    const bytes = buildPdfBytes(jobs);
+    const name = filenameBase || (jobs.length === 1 ? jobs[0].doc.name : 'sticker_batch');
+    const filename = `${sanitizeFilename(name)}_XP365B.pdf`;
+    const file = new File([bytes], filename, { type: 'application/pdf' });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: filename,
+          text: 'Термоэтикетка 203 DPI для Xprinter XP-365B',
+        });
+        return true;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return false;
+      }
+    }
+    // Fallback to standard download
+    exportPdf203DPI(jobs, filenameBase);
+    return false;
+  }
+
   global.StickerStudio = global.StickerStudio || {};
   global.StickerStudio.Exporters = {
     exportPng203DPI,
@@ -2608,6 +2889,7 @@ input, textarea {
     exportTspl,
     printViaWindowsDriver,
     downloadTsplBatHelper,
+    sharePdfMobile,
     buildTsplBytes,
     buildPdfBytes,
   };
@@ -3279,6 +3561,7 @@ input, textarea {
     exportTspl,
     printViaWindowsDriver,
     downloadTsplBatHelper,
+    sharePdfMobile,
   } = global.StickerStudio.Exporters;
   const { TEMPLATES, cloneTemplateDoc } = global.StickerStudio.Templates;
   const {
@@ -3595,12 +3878,13 @@ input, textarea {
     };
   }
 
-  function hitTestHandle(px, py) {
+  function hitTestHandle(px, py, isTouch) {
     const sel = getSelectedElement();
     if (!sel || sel.locked || sel.visible === false) return null;
     const handles = getHandles(sel, getPxPerMm());
+    const radius = isTouch ? 18 : 7;
     for (const h of handles) {
-      if (Math.abs(px - h.x) <= 7 && Math.abs(py - h.y) <= 7) return h;
+      if (Math.abs(px - h.x) <= radius && Math.abs(py - h.y) <= radius) return h;
     }
     return null;
   }
@@ -3745,9 +4029,14 @@ input, textarea {
     }
   });
 
+  function isMobileLayout() {
+    return window.innerWidth <= 960 || (window.matchMedia('(pointer: coarse)').matches && window.innerHeight <= 540);
+  }
+
   overlayCanvas.addEventListener('dblclick', () => {
     const sel = getSelectedElement();
     if (sel && sel.type === 'text') {
+      if (isMobileLayout()) openMobileDrawer('right');
       const ta = inspectorContent.querySelector('textarea[data-prop="text"]');
       if (ta) {
         ta.focus();
@@ -3755,6 +4044,241 @@ input, textarea {
       }
     }
   });
+
+  // ==================== TOUCH & PINCH-TO-ZOOM (iPhone / Android) ====================
+  let pinchState = null;
+  let lastTapTime = 0;
+
+  function touchToMm(touch) {
+    const rect = overlayCanvas.getBoundingClientRect();
+    const pxPerMm = getPxPerMm();
+    return {
+      px: touch.clientX - rect.left,
+      py: touch.clientY - rect.top,
+      mmX: (touch.clientX - rect.left) / pxPerMm,
+      mmY: (touch.clientY - rect.top) / pxPerMm,
+    };
+  }
+
+  overlayCanvas.addEventListener(
+    'touchstart',
+    (e) => {
+      if (e.touches.length === 2) {
+        e.preventDefault();
+        dragState = null;
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        pinchState = { startDist: Math.hypot(dx, dy) || 1, startZoom: state.zoom };
+        return;
+      }
+      if (e.touches.length !== 1) return;
+      e.preventDefault();
+      const pt = touchToMm(e.touches[0]);
+
+      const handle = hitTestHandle(pt.px, pt.py, true);
+      if (handle) {
+        const sel = getSelectedElement();
+        dragState = {
+          mode: 'resize',
+          handle: handle.id,
+          elId: sel.id,
+          startMmX: pt.mmX,
+          startMmY: pt.mmY,
+          origX: sel.x,
+          origY: sel.y,
+          origW: sel.w,
+          origH: sel.h,
+          moved: false,
+        };
+        return;
+      }
+
+      const hit = hitTestElement(pt.mmX, pt.mmY);
+      if (hit) {
+        const now = Date.now();
+        const isDoubleTap = state.selectedId === hit.id && now - lastTapTime < 320;
+        lastTapTime = now;
+        selectElement(hit.id);
+
+        if (isDoubleTap && isMobileLayout()) {
+          openMobileDrawer('right');
+          return;
+        }
+
+        if (!hit.locked) {
+          dragState = {
+            mode: 'move',
+            elId: hit.id,
+            startMmX: pt.mmX,
+            startMmY: pt.mmY,
+            origX: hit.x,
+            origY: hit.y,
+            origW: hit.w,
+            origH: hit.h,
+            moved: false,
+          };
+        }
+      } else {
+        selectElement(null);
+      }
+    },
+    { passive: false }
+  );
+
+  overlayCanvas.addEventListener(
+    'touchmove',
+    (e) => {
+      if (e.touches.length === 2 && pinchState) {
+        e.preventDefault();
+        const dx = e.touches[0].clientX - e.touches[1].clientX;
+        const dy = e.touches[0].clientY - e.touches[1].clientY;
+        const dist = Math.hypot(dx, dy) || 1;
+        state.zoom = clamp(Math.round(pinchState.startZoom * (dist / pinchState.startDist) * 100) / 100, 0.35, 3);
+        syncTopBar();
+        renderCanvas();
+        return;
+      }
+      if (!dragState || e.touches.length !== 1) return;
+      e.preventDefault();
+      const pt = touchToMm(e.touches[0]);
+      const el = state.doc.elements.find((x) => x.id === dragState.elId);
+      if (!el) return;
+
+      const dx = pt.mmX - dragState.startMmX;
+      const dy = pt.mmY - dragState.startMmY;
+      if (Math.abs(dx) > 0.1 || Math.abs(dy) > 0.1) dragState.moved = true;
+
+      activeSnapLines = { v: null, h: null };
+      const snap = (v) => (state.snapToGrid ? Math.round(v * 2) / 2 : roundMm(v));
+
+      if (dragState.mode === 'move') {
+        let nx = snap(dragState.origX + dx);
+        let ny = snap(dragState.origY + dy);
+        const centerX = state.doc.widthMm / 2;
+        const centerY = state.doc.heightMm / 2;
+        if (Math.abs(nx + el.w / 2 - centerX) < 1.2) {
+          nx = roundMm(centerX - el.w / 2);
+          activeSnapLines.v = centerX;
+        }
+        if (Math.abs(ny + el.h / 2 - centerY) < 1.2) {
+          ny = roundMm(centerY - el.h / 2);
+          activeSnapLines.h = centerY;
+        }
+        el.x = nx;
+        el.y = ny;
+        statusCoords.textContent = `X: ${el.x} · Y: ${el.y} мм`;
+      } else if (dragState.mode === 'resize') {
+        const h = dragState.handle;
+        let nx = dragState.origX;
+        let ny = dragState.origY;
+        let nw = dragState.origW;
+        let nh = dragState.origH;
+        if (h.includes('e')) nw = Math.max(2, snap(dragState.origW + dx));
+        if (h.includes('s')) nh = Math.max(1.5, snap(dragState.origH + dy));
+        if (h.includes('w')) {
+          const right = dragState.origX + dragState.origW;
+          nx = Math.min(right - 2, snap(dragState.origX + dx));
+          nw = roundMm(right - nx);
+        }
+        if (h.includes('n')) {
+          const bottom = dragState.origY + dragState.origH;
+          ny = Math.min(bottom - 1.5, snap(dragState.origY + dy));
+          nh = roundMm(bottom - ny);
+        }
+        el.x = nx;
+        el.y = ny;
+        el.w = nw;
+        el.h = nh;
+        statusCoords.textContent = `${el.w}×${el.h} мм`;
+      }
+      renderCanvas();
+    },
+    { passive: false }
+  );
+
+  overlayCanvas.addEventListener('touchend', () => {
+    pinchState = null;
+    if (dragState) {
+      if (dragState.moved) {
+        pushHistory();
+        notify();
+      }
+      dragState = null;
+      activeSnapLines = { v: null, h: null };
+      renderCanvas();
+    }
+  });
+
+  // ==================== MOBILE BOTTOM NAV & DRAWERS ====================
+  function openMobileDrawer(side, leftTab) {
+    const left = $('sidebar-left');
+    const right = $('sidebar-right');
+    const backdrop = $('mobile-drawer-backdrop');
+    if (side === 'left') {
+      if (leftTab) {
+        state.activeLeftTab = leftTab;
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === leftTab));
+        renderLeftPanel();
+      }
+      right.classList.remove('mobile-open');
+      left.classList.add('mobile-open');
+      backdrop.classList.remove('hidden');
+    } else if (side === 'right') {
+      left.classList.remove('mobile-open');
+      right.classList.add('mobile-open');
+      backdrop.classList.remove('hidden');
+      renderInspector();
+    }
+    syncMobileNavActive();
+  }
+
+  function closeMobileDrawers() {
+    $('sidebar-left').classList.remove('mobile-open');
+    $('sidebar-right').classList.remove('mobile-open');
+    $('mobile-drawer-backdrop').classList.add('hidden');
+    syncMobileNavActive();
+  }
+
+  function syncMobileNavActive() {
+    const leftOpen = $('sidebar-left').classList.contains('mobile-open');
+    const rightOpen = $('sidebar-right').classList.contains('mobile-open');
+    document.querySelectorAll('.mnav-btn').forEach((btn) => {
+      const m = btn.dataset.mnav;
+      const active =
+        (rightOpen && m === 'inspector') ||
+        (leftOpen && m === state.activeLeftTab);
+      btn.classList.toggle('active', active);
+    });
+    const dot = $('mnav-sel-dot');
+    if (dot) dot.classList.toggle('hidden', !state.selectedId);
+  }
+
+  function initMobileNav() {
+    $('mobile-drawer-backdrop').addEventListener('click', closeMobileDrawers);
+    document.querySelectorAll('[data-close-sheet]').forEach((btn) => {
+      btn.addEventListener('click', closeMobileDrawers);
+    });
+
+    document.querySelectorAll('.mnav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.mnav;
+        if (target === 'print') {
+          closeMobileDrawers();
+          openPrintModal();
+          return;
+        }
+        if (target === 'inspector') {
+          if ($('sidebar-right').classList.contains('mobile-open')) closeMobileDrawers();
+          else openMobileDrawer('right');
+          return;
+        }
+        // templates | elements | layers
+        const isSameOpen = $('sidebar-left').classList.contains('mobile-open') && state.activeLeftTab === target;
+        if (isSameOpen) closeMobileDrawers();
+        else openMobileDrawer('left', target);
+      });
+    });
+  }
 
   // Keyboard shortcuts
   window.addEventListener('keydown', (e) => {
@@ -3988,6 +4512,7 @@ input, textarea {
       card.addEventListener('click', () => {
         loadDoc(cloneTemplateDoc(card.dataset.tpl));
         fitZoom();
+        if (isMobileLayout()) closeMobileDrawers();
         showToast('Шаблон загружен');
       });
     });
@@ -4045,7 +4570,10 @@ input, textarea {
     `;
 
     leftContent.querySelectorAll('.el-add-btn').forEach((btn) => {
-      btn.addEventListener('click', () => addNewElementByKind(btn.dataset.add));
+      btn.addEventListener('click', () => {
+        addNewElementByKind(btn.dataset.add);
+        if (isMobileLayout() && btn.dataset.add !== 'image') closeMobileDrawers();
+      });
     });
     leftContent.querySelectorAll('.icon-pick-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -4060,6 +4588,7 @@ input, textarea {
           strokeWidth: 2,
           filled: false,
         });
+        if (isMobileLayout()) closeMobileDrawers();
       });
     });
   }
@@ -4689,6 +5218,13 @@ input, textarea {
 
     const getSingleJobs = () => [{ doc: state.doc, copies: parseInt($('print-copies-input').value, 10) || 1 }];
 
+    // Show native Web Share button on mobile browsers supporting file sharing
+    const shareBtn = $('btn-do-share-pdf');
+    if (shareBtn && typeof navigator !== 'undefined' && navigator.share) {
+      shareBtn.classList.remove('hidden');
+      shareBtn.addEventListener('click', () => sharePdfMobile(getSingleJobs()));
+    }
+
     $('btn-do-win-print').addEventListener('click', () => printViaWindowsDriver(getSingleJobs()));
     $('btn-do-pdf').addEventListener('click', () => {
       exportPdf203DPI(getSingleJobs());
@@ -4732,6 +5268,7 @@ input, textarea {
   initTopBar();
   initLeftTabs();
   initPrintModal();
+  initMobileNav();
 
   subscribe((_st, opts) => {
     syncTopBar();
@@ -4743,10 +5280,20 @@ input, textarea {
       renderLeftPanel();
     }
     $('batch-count-badge').textContent = state.batchQueue.length;
+    syncMobileNavActive();
   });
 
   renderLeftPanel();
   fitZoom();
+
+  window.addEventListener('resize', () => {
+    if (!isMobileLayout()) closeMobileDrawers();
+  });
+
+  // Register PWA Service Worker when served over HTTPS/localhost
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 
   // Re-render once Google Fonts finish loading
   if (document.fonts && document.fonts.ready) {
