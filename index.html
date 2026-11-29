@@ -68,26 +68,31 @@ input, textarea {
   display: flex;
   flex-direction: column;
   width: 100%;
+  max-width: 100vw;
   height: 100%;
+  overflow-x: hidden;
 }
 
 /* Topbar */
 .topbar {
-  height: 52px;
+  min-height: 48px;
+  height: auto;
   background: var(--bg-panel);
   border-bottom: 1px solid var(--border);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
-  gap: 10px;
+  padding: 6px 10px;
+  gap: 6px 10px;
   flex-shrink: 0;
 }
 
 .topbar-group {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 5px;
 }
 
 .brand-badge {
@@ -930,6 +935,56 @@ input, textarea {
   background: rgba(0, 91, 255, 0.36);
 }
 
+.btn-notes {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #10b981;
+  color: #d1fae5;
+  font-weight: 600;
+}
+.btn-notes:hover {
+  background: rgba(16, 185, 129, 0.32);
+}
+
+.notes-layout {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 18px;
+}
+
+.note-preview-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 460px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #0d0f14;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.note-page-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.note-page-card canvas {
+  max-width: 100%;
+  height: auto;
+  background: #ffffff;
+  border-radius: 4px;
+  image-rendering: pixelated;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.note-page-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", monospace;
+}
+
 .modal-wide {
   max-width: 880px;
 }
@@ -980,6 +1035,33 @@ input, textarea {
 }
 .bc-action-grid .btn {
   padding: 9px 10px;
+}
+
+/* Compact laptop screens (1280px - 1480px) */
+@media (max-width: 1480px) and (min-width: 961px) {
+  .doc-name-input {
+    width: 125px;
+  }
+  .select-compact {
+    max-width: 165px;
+  }
+  .sidebar-left {
+    width: 240px;
+  }
+  .sidebar-right {
+    width: 265px;
+  }
+  .viewport-footer {
+    left: 240px;
+    right: 265px;
+  }
+  .topbar .btn {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  .dpi-pill {
+    display: none;
+  }
 }
 
 /* ==================== MOBILE / TABLET PWA LAYOUT ==================== */
@@ -1158,9 +1240,20 @@ input, textarea {
   .modal-card {
     max-height: 92vh;
   }
-  .modal-grid {
+  .modal-grid,
+  .notes-layout {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+  .note-preview-strip {
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-height: 260px;
+  }
+  .note-page-card {
+    flex: 0 0 auto;
+    width: 150px;
   }
   .modal-preview-box {
     min-height: 160px;
@@ -1211,6 +1304,7 @@ input, textarea {
       </div>
 
       <div class="topbar-group actions-group">
+        <button id="btn-open-notes" class="btn btn-notes" title="Печать длинных заметок на 1, 2, 3... наклейки подряд">📝 Заметка (1→N)</button>
         <button id="btn-open-ozon-bc" class="btn btn-ozon" title="Быстрая точная печать штрихкодов Ozon вместо BarTender">||| Штрихкод Ozon</button>
         <button id="btn-save-lib" class="btn btn-subtle" title="Сохранить в «Мои макеты»">Сохранить</button>
         <button id="btn-open-print" class="btn btn-primary">Печать / XP-365B</button>
@@ -1512,6 +1606,114 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
           <button id="btn-ozon-bulk-tspl" class="btn btn-primary">⚡ Весь список в TSPL (XP-365B)</button>
           <button id="btn-ozon-bulk-pdf" class="btn btn-subtle">📄 Весь список в PDF (203 DPI)</button>
           <button id="btn-ozon-bulk-print" class="btn btn-subtle">🖨 Печать всех (Windows)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi-Sticker Notes Modal (1 -> N continuous stickers for diary/sermon notes) -->
+  <div id="notes-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2>📝 Заметка в ежедневник (авторазбивка на 1 → N наклеек)</h2>
+          <p class="modal-sub">Длинный текст аккуратно переносится на 2-ю, 3-ю и следующие наклейки без обрезания строк и смещения</p>
+        </div>
+        <button id="btn-close-notes" class="btn btn-icon">✕</button>
+      </div>
+
+      <div class="modal-body notes-layout">
+        <div class="notes-editor-col">
+          <div class="grid-2">
+            <div class="field">
+              <label>Тема / Заголовок (необязательно)</label>
+              <input id="note-title" type="text" value="Заметка к проповеди" placeholder="Например: Воскресная проповедь" />
+            </div>
+            <div class="field">
+              <label>Дата / Подзаголовок / Ссылка</label>
+              <input id="note-subtitle" type="text" value="" placeholder="Например: 29.11 · Пс. 22" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Текст заметки (любой длины — сам разобьётся по наклейкам)</label>
+            <textarea id="note-body" style="min-height:160px;font-size:13px;line-height:1.45;" placeholder="Вставьте или напишите заметку...">1. Главная мысль: мир и спокойствие в сердце начинаются с благодарности за каждый прожитый день.
+
+2. Важно помнить, что даже маленькие шаги в правильном направлении приносят большой плод со временем.
+
+3. Практическое применение на неделю:
+— уделять 15 минут тишине и размышлению утром;
+— поддержать добрым словом того, кому сейчас непросто;
+— записывать в ежедневник три повода для благодарности каждый вечер.</textarea>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label>Размер наклейки</label>
+              <select id="note-size">
+                <option value="58x80" selected>58×80 мм</option>
+                <option value="70x100">70×100 мм</option>
+                <option value="75x120">75×120 мм</option>
+                <option value="58x60">58×60 мм</option>
+                <option value="58x40">58×40 мм</option>
+                <option value="80x80">80×80 мм</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Шрифт</label>
+              <select id="note-font">
+                <option value="Inter" selected>Inter (Чистый)</option>
+                <option value="Cormorant Garamond">Cormorant (Книжный)</option>
+                <option value="PT Mono">PT Mono (Печатный)</option>
+                <option value="Rubik">Rubik (Мягкий)</option>
+                <option value="Caveat">Caveat (Рукописный)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Оформление</label>
+              <select id="note-frame">
+                <option value="minimal" selected>Тонкая рамка</option>
+                <option value="vintage">Винтажная двойная</option>
+                <option value="none">Без рамки (макс. текста)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label>Размер шрифта: <strong id="note-fs-val">2.8 мм</strong></label>
+              <input id="note-fontsize" type="range" min="2.0" max="4.8" step="0.1" value="2.8" />
+            </div>
+            <div class="field">
+              <label>Интервал строк</label>
+              <select id="note-lh">
+                <option value="1.22">Плотный (1.22)</option>
+                <option value="1.32" selected>Удобный (1.32)</option>
+                <option value="1.45">Свободный (1.45)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Нагрев TSPL</label>
+              <input id="note-density" type="number" min="4" max="15" value="9" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:8px;">
+            <label class="checkbox-row"><input id="note-pagenums" type="checkbox" checked /><span>Нумерация (1/3, 2/3...)</span></label>
+            <label class="checkbox-row"><input id="note-repeat-hdr" type="checkbox" checked /><span>Заголовок на продолжении</span></label>
+          </div>
+
+          <div class="bc-action-grid">
+            <button id="btn-note-print" class="btn btn-primary">🖨 Печать всех (Windows)</button>
+            <button id="btn-note-tspl" class="btn btn-subtle">⚡ Скачать TSPL (XP-365B)</button>
+            <button id="btn-note-pdf" class="btn btn-subtle">📄 Скачать PDF (203 DPI)</button>
+            <button id="btn-note-share" class="btn btn-subtle hidden">📤 Поделиться PDF</button>
+          </div>
+        </div>
+
+        <div class="notes-preview-col">
+          <div id="note-pages-badge" class="scan-status good" style="margin-top:0;margin-bottom:8px;">Получится наклеек: 1 шт.</div>
+          <div id="note-preview-strip" class="note-preview-strip"></div>
         </div>
       </div>
     </div>
@@ -2997,6 +3199,307 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 })(window);
 
 
+// === notes.js ===
+// Multi-sticker Note Pagination Engine for Xprinter XP-365B (203 DPI)
+// Splits long notes across 1..N stickers with zero clipped lines or shifting
+(function (global) {
+  const { DOTS_PER_MM } = global.StickerStudio.Constants;
+  const { getFontCss } = global.StickerStudio.Renderer;
+
+  // Measure & wrap text into exact lines at 203 DPI
+  function wrapNoteParagraphs(text, maxWidthMm, fontFamily, fontSizeMm) {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    const fontSizePx = fontSizeMm * DOTS_PER_MM;
+    const maxW = Math.max(20, maxWidthMm * DOTS_PER_MM);
+    ctx.font = `400 ${fontSizePx}px ${getFontCss(fontFamily)}`;
+
+    const rawParagraphs = String(text || '').replace(/\r\n/g, '\n').split('\n');
+    const lines = [];
+
+    for (let p = 0; p < rawParagraphs.length; p++) {
+      const para = rawParagraphs[p].trimEnd();
+      if (!para.trim()) {
+        lines.push(''); // blank line for paragraph spacing
+        continue;
+      }
+
+      const words = para.split(/\s+/);
+      let current = '';
+
+      for (let i = 0; i < words.length; i++) {
+        const word = words[i];
+        const candidate = current ? current + ' ' + word : word;
+
+        if (ctx.measureText(candidate).width <= maxW) {
+          current = candidate;
+        } else {
+          if (current) {
+            lines.push(current);
+            current = '';
+          }
+          // If a single word is wider than maxW, split by character
+          if (ctx.measureText(word).width > maxW) {
+            let chunk = '';
+            for (const ch of word) {
+              if (ctx.measureText(chunk + ch).width <= maxW) {
+                chunk += ch;
+              } else {
+                if (chunk) lines.push(chunk);
+                chunk = ch;
+              }
+            }
+            current = chunk;
+          } else {
+            current = word;
+          }
+        }
+      }
+      if (current) lines.push(current);
+    }
+
+    return lines.length ? lines : [''];
+  }
+
+  // Paginates wrapped lines into an array of StickerStudio documents (one per sticker)
+  function buildNoteStickerDocs(opts) {
+    const [wMm, hMm] = (opts.size || '58x80').split('x').map(Number);
+    const frameStyle = opts.frameStyle || 'minimal'; // 'minimal' | 'vintage' | 'none'
+    const fontFamily = opts.fontFamily || 'Inter';
+    const fontSizeMm = Math.max(1.8, Math.min(7, parseFloat(opts.fontSizeMm) || 3.0));
+    const lineHeight = Math.max(1.1, Math.min(1.8, parseFloat(opts.lineHeight) || 1.32));
+    const title = (opts.title || '').trim();
+    const subtitle = (opts.subtitle || '').trim();
+    const showPageNums = opts.showPageNums !== false;
+    const repeatHeader = !!opts.repeatHeader;
+    const density = parseInt(opts.density, 10) || 9;
+    const offx = parseFloat(opts.offx) || 0;
+    const offy = parseFloat(opts.offy) || 0;
+
+    // Safe margins depending on frame
+    const padX = frameStyle === 'vintage' ? 5.0 : frameStyle === 'minimal' ? 3.5 : 2.5;
+    const padTop = frameStyle === 'vintage' ? 5.0 : frameStyle === 'minimal' ? 3.5 : 2.5;
+    const padBottom = frameStyle === 'vintage' ? 5.0 : frameStyle === 'minimal' ? 3.5 : 2.5;
+    const textW = Math.max(12, wMm - padX * 2);
+
+    // Header heights
+    const titleFontMm = Math.min(5.2, fontSizeMm * 1.25);
+    const subFontMm = Math.max(2.0, fontSizeMm * 0.82);
+
+    let firstPageHeaderH = 0;
+    if (title || subtitle) {
+      if (title) firstPageHeaderH += titleFontMm * 1.3;
+      if (subtitle) firstPageHeaderH += subFontMm * 1.35;
+      firstPageHeaderH += 2.6; // divider + gap
+    }
+
+    let nextPageHeaderH = 0;
+    if (repeatHeader && title) {
+      nextPageHeaderH = subFontMm * 1.35 + 2.2;
+    }
+
+    const footerH = showPageNums ? 4.2 : 0;
+    const lineStepMm = fontSizeMm * lineHeight;
+
+    const firstBodyH = Math.max(lineStepMm, hMm - padTop - padBottom - firstPageHeaderH - footerH);
+    const nextBodyH = Math.max(lineStepMm, hMm - padTop - padBottom - nextPageHeaderH - footerH);
+
+    const linesPerFirst = Math.max(1, Math.floor(firstBodyH / lineStepMm));
+    const linesPerNext = Math.max(1, Math.floor(nextBodyH / lineStepMm));
+
+    const allLines = wrapNoteParagraphs(opts.body || '', textW, fontFamily, fontSizeMm);
+
+    // Slice into pages cleanly (avoid leading blank lines at top of continuation pages)
+    const pages = [];
+    let idx = 0;
+    while (idx < allLines.length || pages.length === 0) {
+      const isFirst = pages.length === 0;
+      const cap = isFirst ? linesPerFirst : linesPerNext;
+
+      // Skip accidental blank line right at top of page 2+
+      if (!isFirst) {
+        while (idx < allLines.length && allLines[idx] === '') idx++;
+        if (idx >= allLines.length) break;
+      }
+
+      const slice = allLines.slice(idx, idx + cap);
+      idx += slice.length;
+      pages.push(slice);
+      if (idx >= allLines.length) break;
+    }
+
+    const totalPages = pages.length;
+
+    return pages.map((pageLines, pageIdx) => {
+      const isFirst = pageIdx === 0;
+      const elements = [];
+
+      // Frame
+      if (frameStyle === 'vintage') {
+        elements.push({
+          id: `n_fr_${pageIdx}`,
+          type: 'shape',
+          shapeKind: 'double-frame',
+          x: 2,
+          y: 2,
+          w: wMm - 4,
+          h: hMm - 4,
+          strokeWidthMm: 0.4,
+          radiusMm: 1.5,
+        });
+      } else if (frameStyle === 'minimal') {
+        elements.push({
+          id: `n_fr_${pageIdx}`,
+          type: 'shape',
+          shapeKind: 'rect',
+          x: 1.8,
+          y: 1.8,
+          w: wMm - 3.6,
+          h: hMm - 3.6,
+          strokeWidthMm: 0.35,
+          radiusMm: 1.8,
+          filled: false,
+        });
+      }
+
+      let curY = padTop;
+
+      // Header on page 1
+      if (isFirst && (title || subtitle)) {
+        if (title) {
+          elements.push({
+            id: `n_t_${pageIdx}`,
+            type: 'text',
+            x: padX,
+            y: curY,
+            w: textW,
+            h: titleFontMm * 1.35,
+            text: title,
+            fontFamily,
+            fontSizeMm: titleFontMm,
+            bold: true,
+            align: 'left',
+          });
+          curY += titleFontMm * 1.3;
+        }
+        if (subtitle) {
+          elements.push({
+            id: `n_s_${pageIdx}`,
+            type: 'text',
+            x: padX,
+            y: curY,
+            w: textW,
+            h: subFontMm * 1.35,
+            text: subtitle,
+            fontFamily: 'PT Mono',
+            fontSizeMm: subFontMm,
+            italic: true,
+            align: 'left',
+          });
+          curY += subFontMm * 1.35;
+        }
+        elements.push({
+          id: `n_d_${pageIdx}`,
+          type: 'divider',
+          dividerKind: frameStyle === 'vintage' ? 'double' : 'solid',
+          x: padX,
+          y: curY + 0.3,
+          w: textW,
+          h: 1.4,
+          strokeWidthMm: 0.32,
+        });
+        curY += 2.6;
+      } else if (!isFirst && repeatHeader && title) {
+        elements.push({
+          id: `n_rt_${pageIdx}`,
+          type: 'text',
+          x: padX,
+          y: curY,
+          w: textW,
+          h: subFontMm * 1.35,
+          text: `${title} (продолжение)`,
+          fontFamily,
+          fontSizeMm: subFontMm,
+          bold: true,
+          align: 'left',
+        });
+        elements.push({
+          id: `n_rd_${pageIdx}`,
+          type: 'divider',
+          dividerKind: 'dashed',
+          x: padX,
+          y: curY + subFontMm * 1.35 + 0.3,
+          w: textW,
+          h: 1.2,
+          strokeWidthMm: 0.28,
+        });
+        curY += nextPageHeaderH;
+      }
+
+      // Main body text (pre-wrapped exact lines joined by \n)
+      const bodyH = hMm - curY - padBottom - footerH + 0.6;
+      elements.push({
+        id: `n_b_${pageIdx}`,
+        type: 'text',
+        x: padX,
+        y: curY,
+        w: textW + 0.8, // slight right slack so pre-wrapped lines never double-wrap
+        h: Math.max(4, bodyH),
+        text: pageLines.join('\n'),
+        fontFamily,
+        fontSizeMm,
+        lineHeight,
+        align: 'left',
+      });
+
+      // Footer page number
+      if (showPageNums) {
+        const footerText = totalPages > 1 ? `${pageIdx + 1} / ${totalPages}` : '1 / 1';
+        elements.push({
+          id: `n_f_${pageIdx}`,
+          type: 'text',
+          x: padX,
+          y: hMm - padBottom - 3.6,
+          w: textW,
+          h: 3.6,
+          text: footerText,
+          fontFamily: 'JetBrains Mono',
+          fontSizeMm: 2.2,
+          bold: true,
+          align: 'right',
+          valign: 'bottom',
+        });
+      }
+
+      return {
+        name: `${title || 'Заметка'}_${pageIdx + 1}_из_${totalPages}`,
+        widthMm: wMm,
+        heightMm: hMm,
+        gapMm: hMm >= 100 ? 3 : 2,
+        paperTheme: opts.paperTheme || 'white',
+        printer: {
+          ditherMode: 'threshold',
+          threshold: 150,
+          invert: false,
+          offsetXMm: offx,
+          offsetYMm: offy,
+          density,
+          speed: 4,
+          direction: 1,
+        },
+        elements,
+      };
+    });
+  }
+
+  global.StickerStudio = global.StickerStudio || {};
+  global.StickerStudio.Notes = {
+    wrapNoteParagraphs,
+    buildNoteStickerDocs,
+  };
+})(window);
+
+
 // === exporters.js ===
 // Exporters for Xprinter XP-365B: 203 DPI PNG, exact-mm 1-bit PDF, Native TSPL binary, Windows Driver Print
 (function (global) {
@@ -4042,6 +4545,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   const { ICONS, iconToSvgData } = global.StickerStudio.Icons;
   const { analyzeScannability } = global.StickerStudio.Barcode;
   const { renderElement, renderDocumentAt203DPI } = global.StickerStudio.Renderer;
+  const { buildNoteStickerDocs } = global.StickerStudio.Notes;
   const {
     exportPng203DPI,
     exportPdf203DPI,
@@ -6068,12 +6572,147 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     });
   }
 
+  // ==================== MULTI-STICKER NOTES STUDIO (1 -> N) ====================
+  const NOTES_PREFS_KEY = 'xp365b_notes_prefs_v1';
+
+  function loadNotesPrefs() {
+    try {
+      const raw = localStorage.getItem(NOTES_PREFS_KEY);
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (p.size) $('note-size').value = p.size;
+      if (p.fontFamily) $('note-font').value = p.fontFamily;
+      if (p.frameStyle) $('note-frame').value = p.frameStyle;
+      if (p.fontSizeMm) {
+        $('note-fontsize').value = p.fontSizeMm;
+        $('note-fs-val').textContent = `${p.fontSizeMm} мм`;
+      }
+      if (p.lineHeight) $('note-lh').value = p.lineHeight;
+      if (p.density) $('note-density').value = p.density;
+      if (typeof p.showPageNums === 'boolean') $('note-pagenums').checked = p.showPageNums;
+      if (typeof p.repeatHeader === 'boolean') $('note-repeat-hdr').checked = p.repeatHeader;
+    } catch (e) {}
+  }
+
+  function getNotesOpts() {
+    return {
+      title: $('note-title').value,
+      subtitle: $('note-subtitle').value,
+      body: $('note-body').value,
+      size: $('note-size').value,
+      fontFamily: $('note-font').value,
+      frameStyle: $('note-frame').value,
+      fontSizeMm: parseFloat($('note-fontsize').value) || 2.8,
+      lineHeight: parseFloat($('note-lh').value) || 1.32,
+      density: parseInt($('note-density').value, 10) || 9,
+      showPageNums: $('note-pagenums').checked,
+      repeatHeader: $('note-repeat-hdr').checked,
+      offx: state.doc && state.doc.printer ? state.doc.printer.offsetXMm || 0 : 0,
+      offy: state.doc && state.doc.printer ? state.doc.printer.offsetYMm || 0 : 0,
+    };
+  }
+
+  function saveNotesPrefs(opts) {
+    try {
+      localStorage.setItem(
+        NOTES_PREFS_KEY,
+        JSON.stringify({
+          size: opts.size,
+          fontFamily: opts.fontFamily,
+          frameStyle: opts.frameStyle,
+          fontSizeMm: opts.fontSizeMm,
+          lineHeight: opts.lineHeight,
+          density: opts.density,
+          showPageNums: opts.showPageNums,
+          repeatHeader: opts.repeatHeader,
+        })
+      );
+    } catch (e) {}
+  }
+
+  function updateNotesPreview() {
+    const opts = getNotesOpts();
+    $('note-fs-val').textContent = `${opts.fontSizeMm} мм`;
+    saveNotesPrefs(opts);
+
+    const docs = buildNoteStickerDocs(opts);
+    const badge = $('note-pages-badge');
+    badge.textContent = `Получится наклеек: ${docs.length} шт. (${opts.size.replace('x', '×')} мм)`;
+
+    const strip = $('note-preview-strip');
+    strip.innerHTML = '';
+
+    docs.forEach((doc, idx) => {
+      const card = document.createElement('div');
+      card.className = 'note-page-card';
+
+      const res = renderDocumentAt203DPI(doc, {
+        applyCalibration: true,
+        inkColor: '#000000',
+        bgColor: '#ffffff',
+      });
+      const c = document.createElement('canvas');
+      c.width = res.widthDots;
+      c.height = res.heightDots;
+      c.getContext('2d').drawImage(res.canvas, 0, 0);
+
+      const lbl = document.createElement('div');
+      lbl.className = 'note-page-label';
+      lbl.textContent = `Наклейка ${idx + 1} из ${docs.length}`;
+
+      card.appendChild(c);
+      card.appendChild(lbl);
+      strip.appendChild(card);
+    });
+  }
+
+  function initNotesModal() {
+    loadNotesPrefs();
+
+    $('btn-open-notes').addEventListener('click', () => {
+      $('notes-modal').classList.remove('hidden');
+      updateNotesPreview();
+    });
+    $('btn-close-notes').addEventListener('click', () => $('notes-modal').classList.add('hidden'));
+    $('notes-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'notes-modal') $('notes-modal').classList.add('hidden');
+    });
+
+    ['note-title', 'note-subtitle', 'note-body', 'note-size', 'note-font', 'note-frame', 'note-fontsize', 'note-lh', 'note-density', 'note-pagenums', 'note-repeat-hdr'].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      const evt = el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input';
+      el.addEventListener(evt, updateNotesPreview);
+    });
+
+    const getNoteJobs = () => buildNoteStickerDocs(getNotesOpts()).map((doc) => ({ doc, copies: 1 }));
+
+    $('btn-note-print').addEventListener('click', () => printViaWindowsDriver(getNoteJobs()));
+    $('btn-note-tspl').addEventListener('click', () => {
+      const jobs = getNoteJobs();
+      exportTspl(jobs, $('note-title').value || 'Zametka');
+      showToast(`TSPL на ${jobs.length} накл. сохранён`);
+    });
+    $('btn-note-pdf').addEventListener('click', () => {
+      const jobs = getNoteJobs();
+      exportPdf203DPI(jobs, $('note-title').value || 'Zametka');
+      showToast(`PDF на ${jobs.length} стр. сохранён`);
+    });
+
+    const noteShare = $('btn-note-share');
+    if (noteShare && typeof navigator !== 'undefined' && navigator.share) {
+      noteShare.classList.remove('hidden');
+      noteShare.addEventListener('click', () => sharePdfMobile(getNoteJobs(), $('note-title').value || 'Zametka'));
+    }
+  }
+
   // ==================== BOOTSTRAP ====================
   initState();
   initTopBar();
   initLeftTabs();
   initPrintModal();
   initOzonBarcodeModal();
+  initNotesModal();
   initMobileNav();
 
   subscribe((_st, opts) => {
