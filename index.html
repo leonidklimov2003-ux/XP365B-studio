@@ -41,8 +41,10 @@
 
 html, body {
   width: 100%;
+  max-width: 100vw;
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
   background: var(--bg-app);
   color: var(--text);
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
@@ -1233,39 +1235,98 @@ input, textarea {
     background: var(--ok);
   }
 
-  /* Print Modal responsive */
+  /* Print / Notes / Ozon Modals responsive for iPhone & Android PWA */
   .modal-backdrop {
-    padding: 10px;
+    padding: calc(10px + env(safe-area-inset-top)) 8px calc(10px + env(safe-area-inset-bottom));
+    align-items: stretch;
   }
-  .modal-card {
-    max-height: 92vh;
+  .modal-card,
+  .modal-wide {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    overflow-x: hidden;
+  }
+  .modal-header {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+  .modal-header h2 {
+    font-size: 14.5px;
+    line-height: 1.25;
+  }
+  .modal-body {
+    padding: 12px 14px;
+    overflow-x: hidden;
   }
   .modal-grid,
   .notes-layout {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
+  }
+  .modal-controls-col,
+  .modal-preview-col,
+  .notes-editor-col,
+  .notes-preview-col,
+  .field,
+  .grid-2 > *,
+  .grid-3 > *,
+  .grid-4 > * {
+    min-width: 0;
+  }
+  .modal-card .grid-2,
+  .modal-card .grid-3,
+  .modal-card .grid-4 {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .bc-action-grid {
+    grid-template-columns: 1fr;
+  }
+  .bc-action-grid .btn,
+  .batch-footer .btn {
+    width: 100%;
+    white-space: normal;
+  }
+  .copies-picker {
+    flex-wrap: wrap;
   }
   .note-preview-strip {
     flex-direction: row;
     overflow-x: auto;
     overflow-y: hidden;
-    max-height: 260px;
+    max-height: 250px;
+    max-width: 100%;
   }
   .note-page-card {
     flex: 0 0 auto;
-    width: 150px;
+    width: 145px;
   }
   .modal-preview-box {
-    min-height: 160px;
+    min-height: 150px;
   }
   .modal-preview-box canvas {
-    max-height: 180px;
+    max-height: 170px;
   }
   .batch-footer {
     flex-wrap: wrap;
   }
   .toast {
     bottom: calc(74px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 600px) {
+  /* Prevent iOS Safari auto-zoom on input focus */
+  input[type="text"],
+  input[type="number"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  .modal-card .grid-2,
+  .modal-card .grid-3 {
+    grid-template-columns: 1fr;
   }
 }
 
