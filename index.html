@@ -31,7 +31,8 @@
   --accent: #6366f1;
   --accent-2: #8b5cf6;
   --accent-hover: #4f46e5;
-  --accent-soft: rgba(99, 102, 241, 0.22);
+  --accent-soft: rgba(99, 102, 241, 0.24);
+  --accent-text: #e0e7ff;
   --danger: #ef4444;
   --warn: #f59e0b;
   --ok: #10b981;
@@ -51,32 +52,33 @@
 }
 
 body.theme-light {
-  --bg-app: #e9edf5;
-  --bg-panel: rgba(255, 255, 255, 0.88);
+  --bg-app: #d5dde9;
+  --bg-panel: rgba(255, 255, 255, 0.94);
   --bg-panel-solid: #ffffff;
-  --bg-panel-glass: rgba(255, 255, 255, 0.88);
-  --bg-elevated: rgba(15, 23, 42, 0.045);
-  --bg-elevated-solid: #f1f5f9;
-  --bg-hover: rgba(15, 23, 42, 0.09);
-  --border: rgba(15, 23, 42, 0.10);
-  --border-strong: rgba(15, 23, 42, 0.16);
+  --bg-panel-glass: rgba(255, 255, 255, 0.94);
+  --bg-elevated: #f1f5f9;
+  --bg-elevated-solid: #ffffff;
+  --bg-hover: #e2e8f0;
+  --border: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.22);
   --text: #0f172a;
-  --text-muted: #64748b;
+  --text-muted: #475569;
   --accent: #4f46e5;
   --accent-2: #7c3aed;
   --accent-hover: #4338ca;
-  --accent-soft: rgba(79, 70, 229, 0.12);
-  --canvas-bg: #e6ebf4;
-  --canvas-dot: rgba(15, 23, 42, 0.10);
-  --ruler-bg: #f8fafc;
-  --ruler-tick: #94a3b8;
-  --ruler-text: #475569;
-  --island-shadow: 0 10px 30px rgba(15, 23, 42, 0.10), 0 1px 2px rgba(15, 23, 42, 0.06);
+  --accent-soft: rgba(79, 70, 229, 0.15);
+  --accent-text: #3730a3;
+  --canvas-bg: #d3dbe7;
+  --canvas-dot: rgba(15, 23, 42, 0.15);
+  --ruler-bg: #e2e8f0;
+  --ruler-tick: #64748b;
+  --ruler-text: #1e293b;
+  --island-shadow: 0 12px 32px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.08);
   --ozon-bg: #dbeafe;
-  --ozon-border: #60a5fa;
-  --ozon-text: #1d4ed8;
+  --ozon-border: #3b82f6;
+  --ozon-text: #1e40af;
   --notes-bg: #d1fae5;
-  --notes-border: #34d399;
+  --notes-border: #10b981;
   --notes-text: #065f46;
 }
 
@@ -368,7 +370,7 @@ input, textarea {
   background: var(--bg-elevated);
 }
 .tab-btn.active {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
   background: var(--accent-soft);
 }
@@ -467,7 +469,7 @@ input, textarea {
 .page-pill.active {
   background: var(--accent-soft);
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 .page-pill.dragging {
@@ -547,34 +549,109 @@ input, textarea {
   display: grid;
   grid-template-columns: 22px auto;
   grid-template-rows: 22px auto;
-  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55);
-  border-radius: 4px;
+  gap: 8px;
+  overflow: visible;
 }
 
 .ruler-corner {
   width: 22px;
   height: 22px;
   background: var(--ruler-bg);
-  border-right: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
   font-size: 9px;
+  font-weight: 600;
   color: var(--ruler-text);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.ruler-top, .ruler-left {
+.ruler-top {
   background: var(--ruler-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  display: block;
+}
+
+.ruler-left {
+  background: var(--ruler-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
   display: block;
 }
 
 .label-stage {
   position: relative;
   background: #ffffff;
-  border-radius: 6px;
+  border-radius: 10px;
   overflow: hidden;
   cursor: default;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.42), 0 0 0 1px var(--border-strong);
+  transition: box-shadow 0.35s ease;
+}
+
+/* Mode 1: Pulsating Neon Backlight */
+@keyframes neonPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(165, 180, 252, 0.5),
+      0 0 22px rgba(99, 102, 241, 0.42),
+      0 0 46px rgba(139, 92, 246, 0.22),
+      0 22px 46px -6px rgba(0, 0, 0, 0.65);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1.5px rgba(199, 210, 254, 0.78),
+      0 0 48px rgba(99, 102, 241, 0.68),
+      0 0 96px rgba(139, 92, 246, 0.42),
+      0 30px 60px -6px rgba(0, 0, 0, 0.78);
+  }
+}
+.label-stage.glow-neon {
+  animation: neonPulse 3.2s ease-in-out infinite;
+}
+
+/* Mode 2: Flowing Multi-Color Aurora Shimmer */
+@keyframes auroraFlow {
+  0% {
+    box-shadow:
+      0 0 0 1px rgba(165, 180, 252, 0.55),
+      -18px -10px 44px rgba(99, 102, 241, 0.58),
+      18px 10px 44px rgba(16, 185, 129, 0.46),
+      0 26px 52px -6px rgba(0, 0, 0, 0.72);
+  }
+  25% {
+    box-shadow:
+      0 0 0 1px rgba(125, 211, 252, 0.62),
+      14px -14px 48px rgba(56, 189, 248, 0.58),
+      -14px 14px 48px rgba(168, 85, 247, 0.50),
+      0 28px 56px -6px rgba(0, 0, 0, 0.74);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(244, 114, 182, 0.58),
+      18px 10px 52px rgba(236, 72, 153, 0.52),
+      -18px -10px 52px rgba(56, 189, 248, 0.52),
+      0 30px 58px -6px rgba(0, 0, 0, 0.76);
+  }
+  75% {
+    box-shadow:
+      0 0 0 1px rgba(110, 231, 183, 0.6),
+      -14px 14px 48px rgba(16, 185, 129, 0.54),
+      14px -14px 48px rgba(139, 92, 246, 0.52),
+      0 28px 54px -6px rgba(0, 0, 0, 0.74);
+  }
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(165, 180, 252, 0.55),
+      -18px -10px 44px rgba(99, 102, 241, 0.58),
+      18px 10px 44px rgba(16, 185, 129, 0.46),
+      0 26px 52px -6px rgba(0, 0, 0, 0.72);
+  }
+}
+.label-stage.glow-aurora {
+  animation: auroraFlow 6.5s ease-in-out infinite;
 }
 
 .main-canvas, .overlay-canvas {
@@ -1229,6 +1306,36 @@ input, textarea {
 .btn-ozon:hover {
   filter: brightness(1.06);
 }
+.btn-ozon.drop-hover {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.55), 0 0 24px rgba(59, 130, 246, 0.5);
+  transform: scale(1.05);
+}
+
+.ozon-dropzone {
+  border: 1.5px dashed var(--ozon-border);
+  background: var(--ozon-bg);
+  color: var(--ozon-text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+.ozon-dropzone:hover,
+.ozon-dropzone.drop-hover {
+  filter: brightness(1.06);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.45);
+}
+.ozon-dz-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+.ozon-dz-sub {
+  font-size: 11px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
 
 .btn-notes {
   background: var(--notes-bg);
@@ -1680,6 +1787,7 @@ input, textarea {
       </div>
 
       <div class="topbar-group actions-group">
+        <button id="btn-glow-toggle" class="btn btn-icon" title="Подсветка этикетки: Неон / Aurora / Выкл">✨</button>
         <button id="btn-theme-toggle" class="btn btn-icon" title="Переключить тёмную / светлую тему">☀️</button>
         <button id="btn-open-notes" class="btn btn-notes" title="Печать длинных заметок на 1, 2, 3... наклейки подряд">📝 Заметка</button>
         <button id="btn-open-ozon-bc" class="btn btn-ozon" title="Быстрая точная печать штрихкодов Ozon вместо BarTender">||| Ozon</button>
@@ -1774,6 +1882,7 @@ input, textarea {
   <!-- Hidden file inputs -->
   <input id="file-image-input" type="file" accept="image/*" hidden />
   <input id="file-json-input" type="file" accept=".json,application/json" hidden />
+  <input id="file-ozon-input" type="file" accept=".pdf,image/*" hidden />
 
   <!-- Print & Export Modal -->
   <div id="print-modal" class="modal-backdrop hidden">
@@ -1899,6 +2008,11 @@ input, textarea {
         </div>
 
         <div class="modal-controls-col">
+          <div id="ozon-dropzone" class="ozon-dropzone" title="Перетащите файл с Ozon или нажмите для выбора">
+            <div class="ozon-dz-title">📥 Перетащите PDF или картинку этикетки с Ozon сюда (или нажмите)</div>
+            <div id="ozon-dz-status" class="ozon-dz-sub">Автоматически вытащит код OZN / EAN-13, определит размер и уберёт размытие</div>
+          </div>
+
           <div class="grid-2">
             <div class="field">
               <label>Штрихкод Ozon (OZN... или 13 цифр)</label>
@@ -2915,6 +3029,364 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     encodeBarcode,
     analyzeScannability,
     drawBarcode,
+  };
+})(window);
+
+
+// === ozon-import.js ===
+// Offline Ozon Label Importer: full PDF ToUnicode CMap decoder (CID fonts, Cyrillic + OZN/EAN13 + SKU + Title) & Image BarcodeDetector
+(function (global) {
+  function bytesToLatin1(u8) {
+    let out = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < u8.length; i += chunk) {
+      out += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
+    }
+    return out;
+  }
+
+  async function inflateBytes(u8) {
+    if (typeof DecompressionStream === 'undefined') return null;
+    for (const fmt of ['deflate', 'deflate-raw']) {
+      try {
+        const ds = new DecompressionStream(fmt);
+        const writer = ds.writable.getWriter();
+        writer.write(u8);
+        writer.close();
+        const resp = new Response(ds.readable);
+        const buf = await resp.arrayBuffer();
+        return new Uint8Array(buf);
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function pickClosestOzonSize(wMm, hMm) {
+    const presets = [
+      { id: '43x25', w: 43, h: 25 },
+      { id: '58x30', w: 58, h: 30 },
+      { id: '58x40', w: 58, h: 40 },
+      { id: '75x120', w: 75, h: 120 },
+    ];
+    let best = presets[2];
+    let bestDist = Infinity;
+    for (const p of presets) {
+      const d1 = Math.abs(p.w - wMm) + Math.abs(p.h - hMm);
+      const d2 = Math.abs(p.w - hMm) + Math.abs(p.h - wMm);
+      const d = Math.min(d1, d2);
+      if (d < bestDist) {
+        bestDist = d;
+        best = p;
+      }
+    }
+    return best.id;
+  }
+
+  function hexToUnicodeString(hex) {
+    const clean = hex.replace(/\s+/g, '');
+    let out = '';
+    for (let i = 0; i + 4 <= clean.length; i += 4) {
+      const cp = parseInt(clean.slice(i, i + 4), 16);
+      if (cp >= 32 && cp < 0xd800) out += String.fromCharCode(cp);
+    }
+    if (!out && clean.length === 2) {
+      const b = parseInt(clean, 16);
+      if (b >= 32 && b <= 126) out = String.fromCharCode(b);
+    }
+    return out;
+  }
+
+  // Parse PDF ToUnicode CMap (beginbfchar / beginbfrange) into a glyphHex -> unicodeStr map
+  function parseToUnicodeCMap(text, cmap) {
+    // 1. beginbfchar ... endbfchar
+    const bfCharRe = /beginbfchar([\s\S]*?)endbfchar/g;
+    let m;
+    while ((m = bfCharRe.exec(text)) !== null) {
+      const body = m[1];
+      const pairRe = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g;
+      let pm;
+      while ((pm = pairRe.exec(body)) !== null) {
+        const srcHex = pm[1].toUpperCase();
+        const dstStr = hexToUnicodeString(pm[2]);
+        if (dstStr) cmap.set(srcHex, dstStr);
+      }
+    }
+
+    // 2. beginbfrange ... endbfrange
+    const bfRangeRe = /beginbfrange([\s\S]*?)endbfrange/g;
+    while ((m = bfRangeRe.exec(text)) !== null) {
+      const body = m[1];
+      const lines = body.split(/\r?\n/);
+      for (const line of lines) {
+        const arrMatch = line.match(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*\[([^\]]+)\]/);
+        if (arrMatch) {
+          const start = parseInt(arrMatch[1], 16);
+          const hexLen = arrMatch[1].length;
+          const targets = arrMatch[3].match(/<([0-9A-Fa-f]+)>/g) || [];
+          targets.forEach((t, idx) => {
+            const key = (start + idx).toString(16).toUpperCase().padStart(hexLen, '0');
+            const dstStr = hexToUnicodeString(t.slice(1, -1));
+            if (dstStr) cmap.set(key, dstStr);
+          });
+          continue;
+        }
+        const seqMatch = line.match(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/);
+        if (seqMatch) {
+          const start = parseInt(seqMatch[1], 16);
+          const end = parseInt(seqMatch[2], 16);
+          const hexLen = seqMatch[1].length;
+          const dstStart = parseInt(seqMatch[3], 16);
+          if (end - start <= 512) {
+            for (let c = start; c <= end; c++) {
+              const key = c.toString(16).toUpperCase().padStart(hexLen, '0');
+              const cp = dstStart + (c - start);
+              if (cp >= 32 && cp < 0xd800) cmap.set(key, String.fromCharCode(cp));
+            }
+          }
+        }
+      }
+    }
+  }
+
+  function decodeHexWithCMap(hexStr, cmap, keyLen) {
+    const clean = hexStr.replace(/\s+/g, '').toUpperCase();
+    if (!clean || clean.length % 2 !== 0) return '';
+    if (cmap && cmap.size > 0) {
+      const step = keyLen || 4;
+      if (clean.length % step === 0) {
+        let res = '';
+        let hits = 0;
+        for (let i = 0; i < clean.length; i += step) {
+          const k = clean.slice(i, i + step);
+          if (cmap.has(k)) {
+            res += cmap.get(k);
+            hits++;
+          }
+        }
+        if (hits > 0) return res;
+      }
+    }
+    // Fallback: plain ASCII or UTF-16BE
+    let ascii = '';
+    let okAscii = 0;
+    for (let i = 0; i < clean.length; i += 2) {
+      const b = parseInt(clean.slice(i, i + 2), 16);
+      if (b >= 32 && b <= 126) {
+        ascii += String.fromCharCode(b);
+        okAscii++;
+      }
+    }
+    if (okAscii === clean.length / 2 && ascii.trim()) return ascii;
+    return hexToUnicodeString(clean);
+  }
+
+  // Extract decoded text lines from a PDF page content stream (Tj / TJ operators)
+  function extractLinesFromContentStream(streamText, cmap, keyLen) {
+    const lines = [];
+    // Match TJ arrays [...] TJ or single (...) Tj / <...> Tj
+    const opRe = /(\[[\s\S]*?\]\s*TJ|<[0-9A-Fa-f\s]+>\s*Tj|\((?:[^()\\]|\\.)*\)\s*Tj)/g;
+    let m;
+    while ((m = opRe.exec(streamText)) !== null) {
+      const token = m[1];
+      let line = '';
+      if (token.endsWith('TJ')) {
+        const innerRe = /<([0-9A-Fa-f\s]+)>|\(([^()\\]*(?:\\.[^()\\]*)*)\)|(-?\d+(?:\.\d+)?)/g;
+        let im;
+        while ((im = innerRe.exec(token)) !== null) {
+          if (im[1]) line += decodeHexWithCMap(im[1], cmap, keyLen);
+          else if (im[2]) line += im[2].replace(/\\([()\\])/g, '$1');
+          else if (im[3] && parseFloat(im[3]) < -180) line += ' ';
+        }
+      } else if (token.startsWith('<')) {
+        const hex = token.slice(1, token.lastIndexOf('>'));
+        line = decodeHexWithCMap(hex, cmap, keyLen);
+      } else if (token.startsWith('(')) {
+        const lit = token.slice(1, token.lastIndexOf(')'));
+        line = lit.replace(/\\([()\\])/g, '$1');
+      }
+      const cleaned = line.replace(/\s+/g, ' ').trim();
+      if (cleaned) lines.push(cleaned);
+    }
+    return lines;
+  }
+
+  function extractBarcodeFromLines(lines) {
+    const joined = lines.join('\n');
+
+    // 1. Ozon native barcode: OZN + digits/letters
+    const ozn = joined.match(/OZN[0-9A-Z]{5,16}/i);
+    if (ozn) return { code: ozn[0].toUpperCase(), format: 'CODE128' };
+
+    // 2. Valid 13-digit EAN-13 (reject all-zeros or repeated single digit)
+    const eanMatches = joined.match(/(?:^|[^0-9])(\d{13})(?:[^0-9]|$)/g);
+    if (eanMatches) {
+      for (const m of eanMatches) {
+        const d = m.replace(/\D/g, '');
+        if (!/^(\d)\1+$/.test(d)) return { code: d, format: 'EAN13' };
+      }
+    }
+
+    // 3. Fallback 10..12 digit numeric code (reject all-zeros!)
+    const numMatches = joined.match(/(?:^|[^0-9])(\d{10,12})(?:[^0-9]|$)/g);
+    if (numMatches) {
+      for (const m of numMatches) {
+        const d = m.replace(/\D/g, '');
+        if (!/^(\d)\1+$/.test(d)) return { code: d, format: 'CODE128' };
+      }
+    }
+
+    return null;
+  }
+
+  async function parseOzonPdf(file) {
+    const buf = await file.arrayBuffer();
+    const u8 = new Uint8Array(buf);
+    const raw = bytesToLatin1(u8);
+
+    // 1. Detect page size from MediaBox
+    let size = '58x40';
+    let detectedMm = null;
+    const mb = raw.match(/\/MediaBox\s*\[\s*([0-9.\-]+)\s+([0-9.\-]+)\s+([0-9.\-]+)\s+([0-9.\-]+)\s*\]/);
+    if (mb) {
+      const wPt = Math.abs(parseFloat(mb[3]) - parseFloat(mb[1]));
+      const hPt = Math.abs(parseFloat(mb[4]) - parseFloat(mb[2]));
+      const wMm = Math.round((wPt * 25.4) / 72);
+      const hMm = Math.round((hPt * 25.4) / 72);
+      if (wMm >= 15 && hMm >= 15) {
+        detectedMm = { wMm, hMm };
+        size = pickClosestOzonSize(wMm, hMm);
+      }
+    }
+
+    // 2. Decompress all PDF streams
+    const streams = [];
+    const streamToken = 'stream';
+    const endToken = 'endstream';
+    let pos = 0;
+    while (pos < raw.length && streams.length < 60) {
+      const sIdx = raw.indexOf(streamToken, pos);
+      if (sIdx < 0) break;
+      let dataStart = sIdx + streamToken.length;
+      if (raw[dataStart] === '\r' && raw[dataStart + 1] === '\n') dataStart += 2;
+      else if (raw[dataStart] === '\n' || raw[dataStart] === '\r') dataStart += 1;
+
+      const eIdx = raw.indexOf(endToken, dataStart);
+      if (eIdx < 0) break;
+      pos = eIdx + endToken.length;
+
+      let dataEnd = eIdx;
+      while (dataEnd > dataStart && (u8[dataEnd - 1] === 10 || u8[dataEnd - 1] === 13)) dataEnd--;
+      const slice = u8.subarray(dataStart, dataEnd);
+      if (slice.length > 4 && slice.length < 3 * 1024 * 1024) {
+        const inflated = await inflateBytes(slice);
+        streams.push(inflated ? bytesToLatin1(inflated) : bytesToLatin1(slice));
+      }
+    }
+
+    // 3. Build ToUnicode CMap from all streams containing begincmap / beginbfchar / beginbfrange
+    const cmap = new Map();
+    for (const st of streams) {
+      if (st.includes('beginbfchar') || st.includes('beginbfrange')) {
+        parseToUnicodeCMap(st, cmap);
+      }
+    }
+    let keyLen = 4;
+    for (const k of cmap.keys()) {
+      keyLen = k.length;
+      break;
+    }
+
+    // 4. Decode text lines from content streams (skip CMap streams)
+    const decodedLines = [];
+    for (const st of streams) {
+      if (st.includes('begincmap') || st.includes('beginbfchar')) continue;
+      if (st.includes('Tj') || st.includes('TJ')) {
+        const ls = extractLinesFromContentStream(st, cmap, keyLen);
+        decodedLines.push(...ls);
+      }
+    }
+
+    const found = extractBarcodeFromLines(decodedLines);
+
+    // 5. Extract SKU & Product Title from remaining decoded lines!
+    let title = '';
+    let sku = '';
+    if (decodedLines.length) {
+      const otherLines = decodedLines.filter((l) => !found || !l.toUpperCase().includes(found.code));
+      if (otherLines.length >= 2 && otherLines[0].length <= 24 && !/\s{2,}/.test(otherLines[0])) {
+        // Ozon puts short Article/SKU right under the barcode (e.g. "2106"), followed by product title lines
+        sku = otherLines[0];
+        title = otherLines.slice(1).join(' ').replace(/\s+/g, ' ').trim();
+      } else if (otherLines.length >= 1) {
+        title = otherLines.join(' ').replace(/\s+/g, ' ').trim();
+      }
+    }
+
+    return {
+      kind: 'pdf',
+      filename: file.name,
+      code: found ? found.code : null,
+      format: found ? found.format : 'AUTO',
+      title,
+      sku,
+      size,
+      detectedMm,
+      debugLines: decodedLines,
+    };
+  }
+
+  async function parseOzonImage(file) {
+    const dataUrl = await new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+
+    let detectedCode = null;
+    let detectedFormat = 'AUTO';
+
+    if (typeof BarcodeDetector !== 'undefined') {
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = dataUrl;
+        });
+        const det = new BarcodeDetector({ formats: ['code_128', 'ean_13', 'ean_8', 'code_39'] });
+        const results = await det.detect(img);
+        if (results && results.length) {
+          detectedCode = results[0].rawValue;
+          detectedFormat = results[0].format === 'ean_13' ? 'EAN13' : 'CODE128';
+        }
+      } catch (e) {}
+    }
+
+    return {
+      kind: 'image',
+      filename: file.name,
+      dataUrl,
+      code: detectedCode,
+      format: detectedFormat,
+    };
+  }
+
+  async function importOzonFile(file) {
+    if (!file) return null;
+    const name = (file.name || '').toLowerCase();
+    if (name.endsWith('.pdf') || file.type === 'application/pdf') {
+      return await parseOzonPdf(file);
+    }
+    if (file.type.startsWith('image/') || /\.(png|jpe?g|webp|bmp)$/.test(name)) {
+      return await parseOzonImage(file);
+    }
+    return { kind: 'unsupported', filename: file.name };
+  }
+
+  global.StickerStudio = global.StickerStudio || {};
+  global.StickerStudio.OzonImport = {
+    importOzonFile,
   };
 })(window);
 
@@ -5624,6 +6096,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   } = global.StickerStudio.Constants;
   const { ICONS, ICON_CATEGORIES, KAOMOJI_SYMBOLS, iconToSvgData } = global.StickerStudio.Icons;
   const { analyzeScannability } = global.StickerStudio.Barcode;
+  const { importOzonFile } = global.StickerStudio.OzonImport;
   const { renderBackgroundPattern, renderElement, renderDocumentAt203DPI } = global.StickerStudio.Renderer;
   const { buildNoteStickerDocs } = global.StickerStudio.Notes;
   const {
@@ -6498,6 +6971,39 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
     $('btn-open-print').addEventListener('click', openPrintModal);
 
+    // Sticker Levitation / Glow mode toggle (aurora -> neon -> none)
+    const glowBtn = $('btn-glow-toggle');
+    const GLOW_LABELS = {
+      aurora: 'Живое сияние (Aurora)',
+      neon: 'Неоновый просвет (пульсация)',
+      none: 'Без подсветки',
+    };
+    function applyGlowMode(mode) {
+      const m = mode === 'neon' || mode === 'none' ? mode : 'aurora';
+      state.glowMode = m;
+      labelStage.classList.remove('glow-neon', 'glow-aurora');
+      if (m === 'neon') labelStage.classList.add('glow-neon');
+      else if (m === 'aurora') labelStage.classList.add('glow-aurora');
+      if (glowBtn) {
+        glowBtn.classList.toggle('active', m !== 'none');
+        glowBtn.title = `Подсветка этикетки: ${GLOW_LABELS[m]} (клик для смены)`;
+      }
+      try { localStorage.setItem('xp365b_glow', m); } catch (e) {}
+    }
+    let savedGlow = 'aurora';
+    try { savedGlow = localStorage.getItem('xp365b_glow') || 'aurora'; } catch (e) {}
+    applyGlowMode(savedGlow);
+    if (glowBtn) {
+      glowBtn.addEventListener('click', () => {
+        const order = ['aurora', 'neon', 'none'];
+        const next = order[(order.indexOf(state.glowMode) + 1) % order.length];
+        applyGlowMode(next);
+        renderInspector();
+        showToast(`Подсветка: ${GLOW_LABELS[next]}`);
+      });
+    }
+    window.__applyGlowMode = applyGlowMode;
+
     // Light / Dark theme toggle
     const themeBtn = $('btn-theme-toggle');
     if (themeBtn) {
@@ -6519,11 +7025,23 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
   function fitZoom() {
     const vp = $('canvas-viewport');
-    const availW = Math.max(200, vp.clientWidth - 90);
-    const availH = Math.max(200, vp.clientHeight - 110);
+    let sidePad = 80;
+    let vertPad = 170;
+    if (window.innerWidth > 1440) {
+      sidePad = 620;
+      vertPad = 195;
+    } else if (window.innerWidth > 960) {
+      sidePad = 565;
+      vertPad = 190;
+    } else {
+      sidePad = 56;
+      vertPad = 210;
+    }
+    const availW = Math.max(160, vp.clientWidth - sidePad);
+    const availH = Math.max(160, vp.clientHeight - vertPad);
     const zW = availW / (state.doc.widthMm * state.basePxPerMm);
     const zH = availH / (state.doc.heightMm * state.basePxPerMm);
-    state.zoom = clamp(Math.round(Math.min(zW, zH) * 100) / 100, 0.35, 2.6);
+    state.zoom = clamp(Math.round(Math.min(zW, zH) * 100) / 100, 0.35, 2.2);
     notify();
   }
 
@@ -6580,7 +7098,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
   function renderTemplatesTab() {
     const categories = [...new Set(TEMPLATES.map((t) => t.category))];
-    let html = `<button id="btn-blank-label" class="btn btn-subtle" style="width:100%;margin-bottom:10px;">+ Чистая этикетка (текущий размер)</button>`;
+    let html = `<button id="btn-blank-label" class="btn btn-subtle" style="width:100%;margin-bottom:10px;white-space:normal;">+ Чистая этикетка</button>`;
     for (const cat of categories) {
       html += `<div class="cat-heading">${cat}</div>`;
       for (const tpl of TEMPLATES.filter((t) => t.category === cat)) {
@@ -7047,6 +7565,14 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
       <div class="prop-section">
         <div class="prop-title">Отображение редактора</div>
+        <div class="field">
+          <label>Подсветка парящей этикетки</label>
+          <select id="sel-glow-mode">
+            <option value="aurora" ${(state.glowMode || 'aurora') === 'aurora' ? 'selected' : ''}>✨ Живое сияние (перелив Aurora)</option>
+            <option value="neon" ${state.glowMode === 'neon' ? 'selected' : ''}>💜 Неоновый просвет (пульсация)</option>
+            <option value="none" ${state.glowMode === 'none' ? 'selected' : ''}>Без подсветки (только тень)</option>
+          </select>
+        </div>
         <label class="checkbox-row"><input type="checkbox" id="chk-grid" ${state.showGrid ? 'checked' : ''} /><span>Сетка 5 мм</span></label>
         <label class="checkbox-row"><input type="checkbox" id="chk-safe" ${state.showSafeMargin ? 'checked' : ''} /><span>Безопасные поля (2 мм)</span></label>
         <label class="checkbox-row"><input type="checkbox" id="chk-snap" ${state.snapToGrid ? 'checked' : ''} /><span>Привязка к шагу 0.5 мм</span></label>
@@ -7096,6 +7622,9 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       });
     });
 
+    $('sel-glow-mode').addEventListener('change', (e) => {
+      if (window.__applyGlowMode) window.__applyGlowMode(e.target.value);
+    });
     $('chk-grid').addEventListener('change', (e) => { state.showGrid = e.target.checked; renderCanvas(); });
     $('chk-safe').addEventListener('change', (e) => { state.showSafeMargin = e.target.checked; renderCanvas(); });
     $('chk-snap').addEventListener('change', (e) => { state.snapToGrid = e.target.checked; });
@@ -7915,6 +8444,111 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       $('ozon-bc-modal').classList.remove('hidden');
       updateOzonBcPreview();
       parseOzonBulkJobs();
+    });
+
+    // Handle dropped or selected Ozon PDF / Image file
+    async function handleOzonImportedFile(file) {
+      if (!file) return;
+      $('ozon-bc-modal').classList.remove('hidden');
+      const dzStatus = $('ozon-dz-status');
+      dzStatus.textContent = `Читаю ${file.name}...`;
+
+      const res = await importOzonFile(file);
+      if (!res || res.kind === 'unsupported') {
+        dzStatus.textContent = 'Поддерживаются файлы PDF, PNG и JPG с Ozon.';
+        showToast('Выберите PDF или картинку этикетки Ozon');
+        return;
+      }
+
+      if (res.kind === 'pdf') {
+        if (res.size) $('ozon-bc-size').value = res.size;
+        if (res.title) $('ozon-bc-title').value = res.title;
+        if (res.sku) $('ozon-bc-sku').value = res.sku;
+        if (res.code) {
+          $('ozon-bc-code').value = res.code;
+          $('ozon-bc-format').value = res.format || 'AUTO';
+          const mmInfo = res.detectedMm ? `${res.detectedMm.wMm}×${res.detectedMm.hMm} мм` : res.size;
+          dzStatus.textContent = `✓ Распознано: ${res.code}${res.sku ? ' · ' + res.sku : ''} (${mmInfo}) — готово к печати!`;
+          updateOzonBcPreview();
+          showToast(`Загружено с Ozon: ${res.code}`);
+        } else {
+          dzStatus.textContent = `PDF загружен (${file.name}), но штрихкод не найден текстом — введите код вручную.`;
+          updateOzonBcPreview();
+          showToast('Код в PDF не найден текстом — введите код вручную');
+        }
+      } else if (res.kind === 'image') {
+        if (res.code) {
+          $('ozon-bc-code').value = res.code;
+          $('ozon-bc-format').value = res.format || 'AUTO';
+          dzStatus.textContent = `✓ С картинки распознан код ${res.code}! Перерисован в 203 DPI без размытия.`;
+          updateOzonBcPreview();
+          showToast(`Распознан штрихкод с картинки: ${res.code}`);
+        } else {
+          // Embed full Ozon label image crisply onto the main sticker canvas
+          const [wMm, hMm] = ($('ozon-bc-size').value || '58x40').split('x').map(Number);
+          loadDoc({
+            name: file.name.replace(/\.[^.]+$/, ''),
+            widthMm: wMm,
+            heightMm: hMm,
+            gapMm: hMm >= 100 ? 3 : 2,
+            paperTheme: 'white',
+            printer: {
+              ditherMode: 'threshold',
+              threshold: 165,
+              invert: false,
+              offsetXMm: parseFloat($('ozon-bc-offx').value) || 0,
+              offsetYMm: parseFloat($('ozon-bc-offy').value) || 0,
+              density: parseInt($('ozon-bc-density').value, 10) || 7,
+              speed: 4,
+              direction: 1,
+            },
+            elements: [
+              {
+                id: 'oz_img_full',
+                type: 'image',
+                src: res.dataUrl,
+                x: 0.5,
+                y: 0.5,
+                w: wMm - 1,
+                h: hMm - 1,
+                fit: 'contain',
+                ditherMode: 'threshold',
+                threshold: 165,
+                invert: false,
+              },
+            ],
+          });
+          fitZoom();
+          $('ozon-bc-modal').classList.add('hidden');
+          showToast('Этикетка Ozon встроена на холст в чётком 203 DPI!');
+        }
+      }
+    }
+
+    function bindDropTarget(el) {
+      if (!el) return;
+      el.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        el.classList.add('drop-hover');
+      });
+      el.addEventListener('dragleave', () => el.classList.remove('drop-hover'));
+      el.addEventListener('drop', (e) => {
+        e.preventDefault();
+        el.classList.remove('drop-hover');
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleOzonImportedFile(file);
+      });
+    }
+
+    // Drop directly onto the topbar "||| Ozon" button OR onto the dropzone inside the modal!
+    bindDropTarget($('btn-open-ozon-bc'));
+    bindDropTarget($('ozon-dropzone'));
+
+    $('ozon-dropzone').addEventListener('click', () => $('file-ozon-input').click());
+    $('file-ozon-input').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (f) handleOzonImportedFile(f);
+      e.target.value = '';
     });
     $('btn-close-ozon-bc').addEventListener('click', () => $('ozon-bc-modal').classList.add('hidden'));
     $('ozon-bc-modal').addEventListener('click', (e) => {
