@@ -920,6 +920,68 @@ input, textarea {
   border-color: var(--ok);
 }
 
+.btn-ozon {
+  background: rgba(0, 91, 255, 0.22);
+  border-color: #3b82f6;
+  color: #dbeafe;
+  font-weight: 600;
+}
+.btn-ozon:hover {
+  background: rgba(0, 91, 255, 0.36);
+}
+
+.modal-wide {
+  max-width: 880px;
+}
+
+.scan-status {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+}
+.scan-status.good {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #6ee7b7;
+}
+.scan-status.warn {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+}
+.scan-status.error {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+}
+
+.antifat-box {
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.28);
+  border-radius: 8px;
+  padding: 9px 11px 4px;
+  margin-top: 4px;
+}
+.antifat-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #c7d2fe;
+  margin-bottom: 6px;
+}
+
+.bc-action-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.bc-action-grid .btn {
+  padding: 9px 10px;
+}
+
 /* ==================== MOBILE / TABLET PWA LAYOUT ==================== */
 @media (max-width: 960px), (pointer: coarse) and (max-height: 540px) {
   .topbar {
@@ -1149,6 +1211,7 @@ input, textarea {
       </div>
 
       <div class="topbar-group actions-group">
+        <button id="btn-open-ozon-bc" class="btn btn-ozon" title="Быстрая точная печать штрихкодов Ozon вместо BarTender">||| Штрихкод Ozon</button>
         <button id="btn-save-lib" class="btn btn-subtle" title="Сохранить в «Мои макеты»">Сохранить</button>
         <button id="btn-open-print" class="btn btn-primary">Печать / XP-365B</button>
       </div>
@@ -1314,6 +1377,141 @@ input, textarea {
           <button id="btn-batch-print" class="btn btn-primary">🖨 Печать набора (Windows)</button>
           <button id="btn-batch-pdf" class="btn btn-subtle">📄 Скачать набор в PDF</button>
           <button id="btn-batch-tspl" class="btn btn-subtle">⚡ Скачать набор в TSPL</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ozon Express Barcode Modal (Replaces BarTender) -->
+  <div id="ozon-bc-modal" class="modal-backdrop hidden">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <div>
+          <h2>||| Быстрая печать штрихкодов Ozon (вместо BarTender)</h2>
+          <p class="modal-sub">Точный 1-битный рендер 203 DPI без размытия + режим «Анти-жир» для сканеров склада Ozon</p>
+        </div>
+        <button id="btn-close-ozon-bc" class="btn btn-icon">✕</button>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-bctab="single">1 товар (Экспресс)</button>
+        <button class="modal-tab" data-bctab="bulk">Список товаров (Пакет)</button>
+      </div>
+
+      <div id="bc-tab-single" class="modal-body modal-grid">
+        <div class="modal-preview-col">
+          <div class="modal-preview-box">
+            <canvas id="ozon-bc-preview"></canvas>
+          </div>
+          <div id="ozon-bc-scan-status" class="scan-status good">Идеально для сканера Ozon ✓</div>
+          <div id="ozon-bc-meta" class="preview-meta"></div>
+          <button id="btn-ozon-to-editor" class="btn btn-subtle" style="width:100%;margin-top:8px;">✏️ Открыть на холсте редактора</button>
+        </div>
+
+        <div class="modal-controls-col">
+          <div class="grid-2">
+            <div class="field">
+              <label>Штрихкод Ozon (OZN... или 13 цифр)</label>
+              <input id="ozon-bc-code" type="text" value="OZN1234567890" placeholder="OZN... или 2000000000012" />
+            </div>
+            <div class="field">
+              <label>Размер этикетки</label>
+              <select id="ozon-bc-size">
+                <option value="58x40" selected>58×40 мм (Стандарт Ozon)</option>
+                <option value="43x25">43×25 мм (Мини)</option>
+                <option value="58x30">58×30 мм (Компакт)</option>
+                <option value="75x120">75×120 мм (Крупная)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Название товара</label>
+              <input id="ozon-bc-title" type="text" value="Набор термонаклеек Планер 50 шт." placeholder="Название на этикетке" />
+            </div>
+            <div class="field">
+              <label>Артикул / Цвет / Размер</label>
+              <input id="ozon-bc-sku" type="text" value="Арт: PLAN-50 · Белый" placeholder="Артикул или цвет" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Доп. строка (ИП / состав / опц.)</label>
+              <input id="ozon-bc-extra" type="text" value="" placeholder="Например: ИП Иванов · РФ" />
+            </div>
+            <div class="field">
+              <label>Формат штрихкода</label>
+              <select id="ozon-bc-format">
+                <option value="AUTO" selected>Авто (EAN-13 / Code 128)</option>
+                <option value="CODE128">Code 128 (стандарт Ozon)</option>
+                <option value="EAN13">EAN-13 (13 цифр)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="antifat-box">
+            <div class="antifat-title">⚙ Настройка XP-365B «Анти-жир» (сохраняется автоматически)</div>
+            <div class="grid-4">
+              <div class="field">
+                <label>Нагрев (5–12)</label>
+                <input id="ozon-bc-density" type="number" min="4" max="15" value="7" title="Для штрихкодов идеально 6–8, чтобы не было жирных полос" />
+              </div>
+              <div class="field">
+                <label>Анти-жир</label>
+                <select id="ozon-bc-thin">
+                  <option value="0">Выкл</option>
+                  <option value="0.2" selected>Лёгкий</option>
+                  <option value="0.4">Сильный</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Сдвиг X (мм)</label>
+                <input id="ozon-bc-offx" type="number" step="0.5" min="-8" max="8" value="0" />
+              </div>
+              <div class="field">
+                <label>Сдвиг Y (мм)</label>
+                <input id="ozon-bc-offy" type="number" step="0.5" min="-8" max="8" value="0" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row-inline" style="margin-top:10px;">
+            <label>Копий:</label>
+            <div class="copies-picker">
+              <input id="ozon-bc-copies" type="number" min="1" max="1000" value="10" />
+              <button class="btn btn-chip" data-bccopies="1">1</button>
+              <button class="btn btn-chip" data-bccopies="10">10</button>
+              <button class="btn btn-chip" data-bccopies="25">25</button>
+              <button class="btn btn-chip" data-bccopies="50">50</button>
+              <button class="btn btn-chip" data-bccopies="100">100</button>
+            </div>
+          </div>
+
+          <div class="bc-action-grid">
+            <button id="btn-ozon-tspl" class="btn btn-primary">⚡ Скачать TSPL (как BarTender)</button>
+            <button id="btn-ozon-print" class="btn btn-subtle">🖨 Печать (Windows)</button>
+            <button id="btn-ozon-pdf" class="btn btn-subtle">📄 Скачать PDF (203 DPI)</button>
+            <button id="btn-ozon-share" class="btn btn-subtle hidden">📤 Поделиться PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="bc-tab-bulk" class="modal-body hidden">
+        <p class="muted" style="margin-bottom:8px;">
+          Вставьте список товаров (по одной строке на товар) в формате: <code>Штрихкод; Название; Артикул; Копий</code> (можно копировать прямо из Excel — табуляция тоже понимается!). Размер и настройки «Анти-жир» берутся из первой вкладки.
+        </p>
+        <div class="field">
+          <textarea id="ozon-bc-bulk-text" style="min-height:170px;font-family:'JetBrains Mono',monospace;font-size:12px;">OZN1000001234; Набор планеров 50 шт; PLAN-50; 10
+OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
+2000123456789; Чек-лист дня 50 шт; TODO-50; 10</textarea>
+        </div>
+        <div id="ozon-bc-bulk-summary" class="muted" style="margin-bottom:12px;"></div>
+        <div class="batch-footer">
+          <button id="btn-ozon-bulk-tspl" class="btn btn-primary">⚡ Весь список в TSPL (XP-365B)</button>
+          <button id="btn-ozon-bulk-pdf" class="btn btn-subtle">📄 Весь список в PDF (203 DPI)</button>
+          <button id="btn-ozon-bulk-print" class="btn btn-subtle">🖨 Печать всех (Windows)</button>
         </div>
       </div>
     </div>
@@ -1717,6 +1915,288 @@ input, textarea {
 })(window);
 
 
+// === barcode.js ===
+// Pure-JS Pixel-Exact Barcode Engine (Code 128 Auto B/C + EAN-13) for Xprinter XP-365B (203 DPI)
+(function (global) {
+  // Code 128 bar-space patterns (indices 0..106)
+  const C128_PATTERNS = [
+    '212222','222122','222221','121223','121322','131222','122213','122312','132212','221213',
+    '221312','231212','112232','122132','122231','113222','123122','123221','223211','221132',
+    '221231','213212','223112','312131','311222','321122','321221','312212','322112','322211',
+    '212123','212321','232121','111323','131123','131321','112313','132113','132311','211313',
+    '231113','231311','112133','112331','132131','113123','113321','133121','313121','211331',
+    '231131','213113','213311','213131','311123','311321','331121','312113','312311','332111',
+    '314111','221411','431111','111224','111422','121124','121421','141122','141221','112214',
+    '112412','122114','122411','142112','142211','241211','221114','413111','241112','134111',
+    '111242','121142','121241','114212','124112','124211','411212','421112','421211','212141',
+    '214121','412121','111143','111341','131141','114113','114311','411113','411311','113141',
+    '114131','311141','411131','211412','211214','211232','2331112',
+  ];
+
+  const CODE_B_START = 104;
+  const CODE_C_START = 105;
+  const CODE_B_SWITCH = 100;
+  const CODE_C_SWITCH = 99;
+  const STOP_CODE = 106;
+
+  function encodeCode128(rawText) {
+    // Strip unsupported non-ASCII chars cleanly for Code 128
+    const text = String(rawText || 'OZN123456789').replace(/[^\x20-\x7E]/g, '').trim() || 'OZN123456789';
+    const codes = [];
+    let i = 0;
+
+    // Count consecutive digits from index
+    function digitRun(pos) {
+      let c = 0;
+      while (pos + c < text.length && text.charCodeAt(pos + c) >= 48 && text.charCodeAt(pos + c) <= 57) c++;
+      return c;
+    }
+
+    let mode = digitRun(0) >= 4 || (digitRun(0) === text.length && text.length >= 2 && text.length % 2 === 0) ? 'C' : 'B';
+    codes.push(mode === 'C' ? CODE_C_START : CODE_B_START);
+
+    while (i < text.length) {
+      if (mode === 'C') {
+        const run = digitRun(i);
+        if (run >= 2) {
+          codes.push(parseInt(text.slice(i, i + 2), 10));
+          i += 2;
+        } else {
+          codes.push(CODE_B_SWITCH);
+          mode = 'B';
+        }
+      } else {
+        const run = digitRun(i);
+        if (run >= 4 && run % 2 === 0) {
+          codes.push(CODE_C_SWITCH);
+          mode = 'C';
+        } else if (run >= 5) {
+          // Encode one digit in B so remaining even run can use C
+          codes.push(text.charCodeAt(i) - 32);
+          i++;
+          codes.push(CODE_C_SWITCH);
+          mode = 'C';
+        } else {
+          codes.push(text.charCodeAt(i) - 32);
+          i++;
+        }
+      }
+    }
+
+    // Checksum
+    let sum = codes[0];
+    for (let k = 1; k < codes.length; k++) sum += codes[k] * k;
+    codes.push(sum % 103);
+    codes.push(STOP_CODE);
+
+    // Expand to binary modules (1 = black bar, 0 = white space)
+    const modules = [];
+    for (const code of codes) {
+      const pat = C128_PATTERNS[code];
+      for (let p = 0; p < pat.length; p++) {
+        const bit = p % 2 === 0 ? 1 : 0;
+        const count = parseInt(pat[p], 10);
+        for (let r = 0; r < count; r++) modules.push(bit);
+      }
+    }
+
+    return {
+      format: 'CODE128',
+      text,
+      modules,
+      guardMask: null,
+    };
+  }
+
+  // EAN-13 tables
+  const EAN_L = [
+    '0001101','0011001','0010011','0111101','0100011',
+    '0110001','0101111','0111011','0110111','0001011',
+  ];
+  const EAN_G = [
+    '0100111','0110011','0011011','0100001','0011101',
+    '0111001','0000101','0010001','0001001','0010111',
+  ];
+  const EAN_R = [
+    '1110010','1100110','1101100','1000010','1011100',
+    '1001110','1010000','1000100','1001000','1110100',
+  ];
+  const EAN_PARITY = [
+    'LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG',
+    'LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL',
+  ];
+
+  function computeEan13CheckDigit(digits12) {
+    let sum = 0;
+    for (let i = 0; i < 12; i++) {
+      sum += parseInt(digits12[i], 10) * (i % 2 === 0 ? 1 : 3);
+    }
+    return String((10 - (sum % 10)) % 10);
+  }
+
+  function encodeEan13(rawText) {
+    let digits = String(rawText || '').replace(/\D/g, '');
+    if (digits.length < 12) digits = digits.padEnd(12, '0');
+    const d12 = digits.slice(0, 12);
+    const full13 = d12 + computeEan13CheckDigit(d12);
+
+    const modules = [];
+    const guardMask = []; // 1 for tall guard bars
+
+    function pushBits(str, isGuard) {
+      for (let i = 0; i < str.length; i++) {
+        modules.push(str[i] === '1' ? 1 : 0);
+        guardMask.push(isGuard ? 1 : 0);
+      }
+    }
+
+    pushBits('101', true); // Left guard
+    const parity = EAN_PARITY[parseInt(full13[0], 10)];
+    for (let i = 1; i <= 6; i++) {
+      const d = parseInt(full13[i], 10);
+      pushBits(parity[i - 1] === 'L' ? EAN_L[d] : EAN_G[d], false);
+    }
+    pushBits('01010', true); // Center guard
+    for (let i = 7; i <= 12; i++) {
+      const d = parseInt(full13[i], 10);
+      pushBits(EAN_R[d], false);
+    }
+    pushBits('101', true); // Right guard
+
+    return {
+      format: 'EAN13',
+      text: full13,
+      modules,
+      guardMask,
+    };
+  }
+
+  function encodeBarcode(value, format) {
+    const clean = String(value || '').trim();
+    if (format === 'EAN13' || (format === 'AUTO' && /^\d{12,13}$/.test(clean))) {
+      return encodeEan13(clean || '200000000001');
+    }
+    return encodeCode128(clean || 'OZN123456789');
+  }
+
+  // Evaluates 203 DPI scannability for a given barcode & box width in mm
+  function analyzeScannability(value, format, widthMm) {
+    const encoded = encodeBarcode(value, format || 'AUTO');
+    const totalDots = Math.round((widthMm || 50) * 8);
+    const quietModules = 10; // min quiet zone on each side
+    const totalModules = encoded.modules.length + quietModules * 2;
+    const moduleDots = Math.floor(totalDots / totalModules);
+
+    if (moduleDots < 1) {
+      return {
+        ok: false,
+        level: 'error',
+        moduleDots: 0,
+        quietMm: 0,
+        format: encoded.format,
+        text: encoded.text,
+        message: 'Штрихкод слишком узкий для 203 DPI! Увеличьте ширину или выберите Code 128.',
+      };
+    }
+
+    const usedDots = encoded.modules.length * moduleDots;
+    const quietDots = Math.floor((totalDots - usedDots) / 2);
+    const quietMm = Math.round((quietDots / 8) * 10) / 10;
+
+    if (moduleDots === 1) {
+      return {
+        ok: true,
+        level: 'warn',
+        moduleDots: 1,
+        quietMm,
+        format: encoded.format,
+        text: encoded.text,
+        message: `Тонкий модуль: 1 точка (0.125 мм). Ставьте нагрев DENSITY 6–7, чтобы штрихи не слились.`,
+      };
+    }
+
+    return {
+      ok: true,
+      level: 'good',
+      moduleDots,
+      quietMm,
+      format: encoded.format,
+      text: encoded.text,
+      message: `Идеально для сканера Ozon ✓ Модуль ${moduleDots} тчк (${(moduleDots / 8).toFixed(2)} мм), поля ${quietMm} мм`,
+    };
+  }
+
+  // Draws pixel-exact barcode (zero anti-aliasing blur!) onto Canvas 2D context
+  function drawBarcode(ctx, el, pxPerMm, getFontCss) {
+    const x = el.x * pxPerMm;
+    const y = el.y * pxPerMm;
+    const w = el.w * pxPerMm;
+    const h = el.h * pxPerMm;
+
+    const encoded = encodeBarcode(el.value || 'OZN123456789', el.format || 'AUTO');
+    const showText = el.showText !== false;
+    const textH = showText ? Math.max(8, Math.min(h * 0.28, (el.fontSizeMm || 2.8) * pxPerMm * 1.25)) : 0;
+    const barAreaH = Math.max(6, h - textH);
+
+    // Pure white quiet zone background
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x, y, w, h);
+
+    // Calculate EXACT integer module width in target pixels!
+    // When rendering at 203 DPI (pxPerMm === 8), this guarantees every bar is an exact integer number of thermal dots!
+    const quietMinModules = 8;
+    const totalMods = encoded.modules.length + quietMinModules * 2;
+    let modPx = Math.floor(w / totalMods);
+    if (modPx < 1) {
+      // Fallback if box is very small on screen zoom
+      modPx = w / totalMods;
+    }
+
+    const barsWidth = encoded.modules.length * modPx;
+    const startX = Math.round(x + (w - barsWidth) / 2);
+
+    // Optional thermal anti-bleed thinning (reduces black bar width slightly on screen/203dpi if enabled)
+    const thinPx = (el.barThinning || 0) * Math.min(modPx * 0.35, 0.45 * (pxPerMm / 8));
+
+    ctx.fillStyle = '#000000';
+    let runStart = -1;
+    for (let i = 0; i <= encoded.modules.length; i++) {
+      const bit = i < encoded.modules.length ? encoded.modules[i] : 0;
+      const isGuard = encoded.guardMask && i < encoded.modules.length ? encoded.guardMask[i] : 0;
+      const prevGuard = encoded.guardMask && runStart >= 0 ? encoded.guardMask[runStart] : 0;
+
+      if (bit === 1 && runStart < 0) {
+        runStart = i;
+      } else if ((bit === 0 || isGuard !== prevGuard) && runStart >= 0) {
+        const bx = startX + runStart * modPx + thinPx / 2;
+        const bw = Math.max(1, (i - runStart) * modPx - thinPx);
+        const bh = prevGuard ? barAreaH + textH * 0.28 : barAreaH;
+        ctx.fillRect(Math.round(bx), Math.round(y), Math.max(1, Math.round(bw)), Math.round(bh));
+        runStart = bit === 1 ? i : -1;
+      }
+    }
+
+    if (showText) {
+      const fontSizePx = Math.min(textH * 0.85, (el.fontSizeMm || 2.8) * pxPerMm);
+      ctx.font = `700 ${fontSizePx}px ${getFontCss ? getFontCss('JetBrains Mono') : 'Consolas, monospace'}`;
+      ctx.fillStyle = '#000000';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText(encoded.text, x + w / 2, y + h, w - 2);
+    }
+  }
+
+  global.StickerStudio = global.StickerStudio || {};
+  global.StickerStudio.Barcode = {
+    encodeCode128,
+    encodeEan13,
+    encodeBarcode,
+    analyzeScannability,
+    drawBarcode,
+  };
+})(window);
+
+
 // === thermal.js ===
 // 203 DPI 1-bit monochrome conversion & dithering algorithms for Xprinter XP-365B
 (function (global) {
@@ -1868,6 +2348,7 @@ input, textarea {
   const { DOTS_PER_MM, FONT_FAMILIES } = global.StickerStudio.Constants;
   const { getIcon } = global.StickerStudio.Icons;
   const { encodeQR } = global.StickerStudio.QR;
+  const { drawBarcode } = global.StickerStudio.Barcode;
   const { imageDataToMonoBits, monoBitsToImageData } = global.StickerStudio.Thermal;
 
   // Cache loaded user images (data URLs)
@@ -2446,6 +2927,11 @@ input, textarea {
             }
           }
         }
+        break;
+      }
+
+      case 'barcode': {
+        drawBarcode(ctx, el, pxPerMm, getFontCss);
         break;
       }
     }
@@ -3554,6 +4040,7 @@ input, textarea {
     roundMm,
   } = global.StickerStudio.Constants;
   const { ICONS, iconToSvgData } = global.StickerStudio.Icons;
+  const { analyzeScannability } = global.StickerStudio.Barcode;
   const { renderElement, renderDocumentAt203DPI } = global.StickerStudio.Renderer;
   const {
     exportPng203DPI,
@@ -4543,6 +5030,10 @@ input, textarea {
     } else if (kind === 'qrcode') {
       const sz = Math.min(18, w - 6, h - 6);
       addElement({ type: 'qrcode', x: roundMm(cx - sz / 2), y: roundMm(cy - sz / 2), w: sz, h: sz, text: 'https://www.ozon.ru' });
+    } else if (kind === 'barcode') {
+      const bw = Math.max(24, roundMm(w - 4));
+      const bh = Math.min(18, roundMm(h * 0.48));
+      addElement({ type: 'barcode', x: roundMm((w - bw) / 2), y: roundMm(cy - bh / 2), w: bw, h: bh, value: 'OZN1234567890', format: 'AUTO', showText: true, fontSizeMm: 2.8, barThinning: 0.2 });
     } else if (kind === 'image') {
       $('file-image-input').click();
     }
@@ -4561,6 +5052,7 @@ input, textarea {
         <button class="el-add-btn" data-add="divider"><span class="el-add-icon">✂</span>Разделитель</button>
         <button class="el-add-btn" data-add="retrowin"><span class="el-add-icon">🗔</span>Окно Win95</button>
         <button class="el-add-btn" data-add="qrcode"><span class="el-add-icon">⊞</span>QR-код</button>
+        <button class="el-add-btn" data-add="barcode"><span class="el-add-icon">|||</span>Штрихкод Ozon</button>
         <button class="el-add-btn" data-add="image"><span class="el-add-icon">🖼</span>Картинка</button>
       </div>
       <div class="cat-heading">Векторные иконки (чёткие 203 DPI)</div>
@@ -4604,6 +5096,7 @@ input, textarea {
       icon: `Иконка: ${el.iconId}`,
       image: `Картинка`,
       qrcode: `QR-код`,
+      barcode: `Штрихкод: ${(el.value || '').slice(0, 14)}`,
     };
     return map[el.type] || el.type;
   }
@@ -4653,6 +5146,7 @@ input, textarea {
 
   function renderSavedTab() {
     let html = `
+      <button id="btn-save-lib-mobile" class="btn btn-primary" style="width:100%;margin-bottom:8px;">+ Сохранить текущую этикетку</button>
       <div style="display:flex;gap:6px;margin-bottom:10px;">
         <button id="btn-export-json" class="btn btn-subtle" style="flex:1;">Экспорт .json</button>
         <button id="btn-import-json" class="btn btn-subtle" style="flex:1;">Импорт .json</button>
@@ -4678,6 +5172,10 @@ input, textarea {
     }
     leftContent.innerHTML = html;
 
+    $('btn-save-lib-mobile').addEventListener('click', () => {
+      const saved = saveCurrentToLibrary(state.doc.name);
+      showToast(`Сохранено: ${saved.name}`);
+    });
     $('btn-export-json').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state.doc, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -5017,6 +5515,34 @@ input, textarea {
           <div class="field"><label>Ссылка или текст</label><textarea data-prop="text">${el.text || ''}</textarea></div>
           <p class="muted">Рекомендуемый размер QR на 203 DPI — от 14×14 мм для уверенного сканирования.</p>
         </div>`;
+    } else if (el.type === 'barcode') {
+      const scan = analyzeScannability(el.value, el.format, el.w);
+      specificHtml = `
+        <div class="prop-section">
+          <div class="prop-title">Штрихкод Ozon (203 DPI)</div>
+          <div class="field"><label>Код (OZN... или 13 цифр)</label><input type="text" data-prop="value" value="${el.value || ''}" /></div>
+          <div class="field">
+            <label>Формат</label>
+            <select data-prop="format">
+              <option value="AUTO" ${!el.format || el.format === 'AUTO' ? 'selected' : ''}>Авто (EAN-13 / Code 128)</option>
+              <option value="CODE128" ${el.format === 'CODE128' ? 'selected' : ''}>Code 128</option>
+              <option value="EAN13" ${el.format === 'EAN13' ? 'selected' : ''}>EAN-13</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Анти-жир</label>
+              <select data-num="barThinning">
+                <option value="0" ${!el.barThinning ? 'selected' : ''}>Выкл</option>
+                <option value="0.2" ${el.barThinning === 0.2 ? 'selected' : ''}>Лёгкий</option>
+                <option value="0.4" ${el.barThinning === 0.4 ? 'selected' : ''}>Сильный</option>
+              </select>
+            </div>
+            <div class="field"><label>Цифры (мм)</label><input type="number" step="0.2" min="1.6" max="6" data-num="fontSizeMm" value="${el.fontSizeMm || 2.8}" /></div>
+          </div>
+          <label class="checkbox-row"><input type="checkbox" data-bool="showText" ${el.showText !== false ? 'checked' : ''} /><span>Показывать цифры под штрихкодом</span></label>
+          <div class="scan-status ${scan.level}" style="margin-top:6px;">${scan.message}</div>
+        </div>`;
     }
 
     inspectorContent.innerHTML = `
@@ -5263,11 +5789,291 @@ input, textarea {
     });
   }
 
+  // ==================== OZON EXPRESS BARCODE STUDIO (REPLACES BARTENDER) ====================
+  const OZON_BC_STORAGE = 'xp365b_ozon_bc_cal_v1';
+
+  function loadOzonBcCalibration() {
+    try {
+      const raw = localStorage.getItem(OZON_BC_STORAGE);
+      if (!raw) return;
+      const c = JSON.parse(raw);
+      if (c.density) $('ozon-bc-density').value = c.density;
+      if (c.thin !== undefined) $('ozon-bc-thin').value = String(c.thin);
+      if (c.offx !== undefined) $('ozon-bc-offx').value = c.offx;
+      if (c.offy !== undefined) $('ozon-bc-offy').value = c.offy;
+      if (c.size) $('ozon-bc-size').value = c.size;
+    } catch (e) {}
+  }
+
+  function saveOzonBcCalibration() {
+    try {
+      localStorage.setItem(
+        OZON_BC_STORAGE,
+        JSON.stringify({
+          density: parseInt($('ozon-bc-density').value, 10) || 7,
+          thin: parseFloat($('ozon-bc-thin').value) || 0,
+          offx: parseFloat($('ozon-bc-offx').value) || 0,
+          offy: parseFloat($('ozon-bc-offy').value) || 0,
+          size: $('ozon-bc-size').value,
+        })
+      );
+    } catch (e) {}
+  }
+
+  function buildOzonBarcodeDoc(params) {
+    const [wMm, hMm] = (params.size || '58x40').split('x').map(Number);
+    const isMini = hMm <= 26;
+    const isBig = hMm >= 100;
+    const elements = [];
+
+    const bcPadX = isMini ? 1.5 : 2;
+    const bcY = isMini ? 1.5 : isBig ? 14 : 2.5;
+    const bcH = isMini ? 14.5 : isBig ? 40 : 19;
+
+    elements.push({
+      id: 'oz_bc',
+      type: 'barcode',
+      x: bcPadX,
+      y: bcY,
+      w: wMm - bcPadX * 2,
+      h: bcH,
+      value: params.code || 'OZN1234567890',
+      format: params.format || 'AUTO',
+      showText: true,
+      fontSizeMm: isMini ? 2.4 : isBig ? 4.2 : 3.0,
+      barThinning: params.thin || 0,
+    });
+
+    let curY = bcY + bcH + (isMini ? 0.8 : 1.5);
+
+    if (params.title) {
+      const titleH = isMini ? 4.2 : isBig ? 22 : 8.5;
+      elements.push({
+        id: 'oz_title',
+        type: 'text',
+        x: 2.5,
+        y: curY,
+        w: wMm - 5,
+        h: titleH,
+        text: params.title,
+        fontFamily: 'Inter',
+        fontSizeMm: isMini ? 2.1 : isBig ? 4.4 : 2.7,
+        bold: true,
+        align: 'left',
+        lineHeight: 1.18,
+      });
+      curY += titleH + (isMini ? 0.2 : 0.8);
+    }
+
+    if (params.sku && curY < hMm - 2.5) {
+      elements.push({
+        id: 'oz_sku',
+        type: 'text',
+        x: 2.5,
+        y: curY,
+        w: wMm - 5,
+        h: isMini ? 3.2 : isBig ? 12 : 4.2,
+        text: params.sku,
+        fontFamily: 'JetBrains Mono',
+        fontSizeMm: isMini ? 1.9 : isBig ? 3.2 : 2.3,
+        bold: false,
+        align: 'left',
+      });
+      curY += isMini ? 3.2 : isBig ? 13 : 4.4;
+    }
+
+    if (params.extra && curY < hMm - 2.5) {
+      elements.push({
+        id: 'oz_extra',
+        type: 'text',
+        x: 2.5,
+        y: curY,
+        w: wMm - 5,
+        h: Math.max(3, hMm - curY - 1.2),
+        text: params.extra,
+        fontFamily: 'Inter',
+        fontSizeMm: isBig ? 2.8 : 2.0,
+        align: 'left',
+      });
+    }
+
+    return {
+      name: `Ozon_${params.code || 'barcode'}`,
+      widthMm: wMm,
+      heightMm: hMm,
+      gapMm: hMm >= 100 ? 3 : 2,
+      paperTheme: 'white',
+      printer: {
+        ditherMode: 'threshold',
+        threshold: 165, // Crisp 1-bit threshold for razor-sharp bars
+        invert: false,
+        offsetXMm: params.offx || 0,
+        offsetYMm: params.offy || 0,
+        density: params.density || 7,
+        speed: 4,
+        direction: 1,
+      },
+      elements,
+    };
+  }
+
+  function getCurrentOzonParams() {
+    return {
+      code: $('ozon-bc-code').value.trim() || 'OZN1234567890',
+      size: $('ozon-bc-size').value,
+      title: $('ozon-bc-title').value.trim(),
+      sku: $('ozon-bc-sku').value.trim(),
+      extra: $('ozon-bc-extra').value.trim(),
+      format: $('ozon-bc-format').value,
+      density: parseInt($('ozon-bc-density').value, 10) || 7,
+      thin: parseFloat($('ozon-bc-thin').value) || 0,
+      offx: parseFloat($('ozon-bc-offx').value) || 0,
+      offy: parseFloat($('ozon-bc-offy').value) || 0,
+      copies: Math.max(1, parseInt($('ozon-bc-copies').value, 10) || 1),
+    };
+  }
+
+  function updateOzonBcPreview() {
+    saveOzonBcCalibration();
+    const p = getCurrentOzonParams();
+    const doc = buildOzonBarcodeDoc(p);
+    const res = renderDocumentAt203DPI(doc, {
+      applyCalibration: true,
+      inkColor: '#000000',
+      bgColor: '#ffffff',
+    });
+    const pc = $('ozon-bc-preview');
+    pc.width = res.widthDots;
+    pc.height = res.heightDots;
+    pc.getContext('2d').drawImage(res.canvas, 0, 0);
+
+    const bcEl = doc.elements[0];
+    const scan = analyzeScannability(p.code, p.format, bcEl.w);
+    const stEl = $('ozon-bc-scan-status');
+    stEl.className = `scan-status ${scan.level}`;
+    stEl.textContent = scan.message;
+
+    $('ozon-bc-meta').textContent =
+      `${doc.widthMm}×${doc.heightMm} мм · ${res.widthDots}×${res.heightDots} тчк (203 DPI) · DENSITY ${p.density}`;
+  }
+
+  function parseOzonBulkJobs() {
+    const base = getCurrentOzonParams();
+    const lines = ($('ozon-bc-bulk-text').value || '')
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const jobs = [];
+    let totalLabels = 0;
+    for (const line of lines) {
+      const sep = line.includes('\t') ? '\t' : ';';
+      const parts = line.split(sep).map((s) => s.trim());
+      const code = parts[0];
+      if (!code) continue;
+      const title = parts[1] || '';
+      const sku = parts[2] || '';
+      const copies = Math.max(1, parseInt(parts[3], 10) || 1);
+      totalLabels += copies;
+      jobs.push({
+        doc: buildOzonBarcodeDoc(Object.assign({}, base, { code, title, sku })),
+        copies,
+      });
+    }
+    $('ozon-bc-bulk-summary').textContent = `Распознано товаров: ${jobs.length} · Всего этикеток к печати: ${totalLabels} шт.`;
+    return jobs;
+  }
+
+  function initOzonBarcodeModal() {
+    loadOzonBcCalibration();
+
+    $('btn-open-ozon-bc').addEventListener('click', () => {
+      $('ozon-bc-modal').classList.remove('hidden');
+      updateOzonBcPreview();
+      parseOzonBulkJobs();
+    });
+    $('btn-close-ozon-bc').addEventListener('click', () => $('ozon-bc-modal').classList.add('hidden'));
+    $('ozon-bc-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'ozon-bc-modal') $('ozon-bc-modal').classList.add('hidden');
+    });
+
+    document.querySelectorAll('[data-bctab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.bctab;
+        document.querySelectorAll('[data-bctab]').forEach((b) => b.classList.toggle('active', b === btn));
+        $('bc-tab-single').classList.toggle('hidden', t !== 'single');
+        $('bc-tab-bulk').classList.toggle('hidden', t !== 'bulk');
+        if (t === 'bulk') parseOzonBulkJobs();
+      });
+    });
+
+    ['ozon-bc-code', 'ozon-bc-size', 'ozon-bc-title', 'ozon-bc-sku', 'ozon-bc-extra', 'ozon-bc-format', 'ozon-bc-density', 'ozon-bc-thin', 'ozon-bc-offx', 'ozon-bc-offy'].forEach((id) => {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', updateOzonBcPreview);
+    });
+
+    $('ozon-bc-bulk-text').addEventListener('input', parseOzonBulkJobs);
+
+    document.querySelectorAll('[data-bccopies]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('ozon-bc-copies').value = btn.dataset.bccopies;
+      });
+    });
+
+    $('btn-ozon-to-editor').addEventListener('click', () => {
+      const doc = buildOzonBarcodeDoc(getCurrentOzonParams());
+      loadDoc(doc);
+      fitZoom();
+      $('ozon-bc-modal').classList.add('hidden');
+      showToast('Этикетка Ozon перенесена в редактор');
+    });
+
+    const getSingle = () => {
+      const p = getCurrentOzonParams();
+      return [{ doc: buildOzonBarcodeDoc(p), copies: p.copies }];
+    };
+
+    $('btn-ozon-tspl').addEventListener('click', () => {
+      exportTspl(getSingle());
+      showToast('TSPL-штрихкод сохранён (режим Анти-жир)');
+    });
+    $('btn-ozon-print').addEventListener('click', () => printViaWindowsDriver(getSingle()));
+    $('btn-ozon-pdf').addEventListener('click', () => {
+      exportPdf203DPI(getSingle());
+      showToast('Чёткий 203 DPI PDF сохранён');
+    });
+
+    const ozShare = $('btn-ozon-share');
+    if (ozShare && typeof navigator !== 'undefined' && navigator.share) {
+      ozShare.classList.remove('hidden');
+      ozShare.addEventListener('click', () => sharePdfMobile(getSingle()));
+    }
+
+    $('btn-ozon-bulk-tspl').addEventListener('click', () => {
+      const jobs = parseOzonBulkJobs();
+      if (!jobs.length) return showToast('Список пуст');
+      exportTspl(jobs, 'Ozon_Barcodes_Batch');
+      showToast(`TSPL на ${jobs.length} товаров сохранён`);
+    });
+    $('btn-ozon-bulk-pdf').addEventListener('click', () => {
+      const jobs = parseOzonBulkJobs();
+      if (!jobs.length) return showToast('Список пуст');
+      exportPdf203DPI(jobs, 'Ozon_Barcodes_Batch');
+      showToast(`PDF на ${jobs.length} товаров сохранён`);
+    });
+    $('btn-ozon-bulk-print').addEventListener('click', () => {
+      const jobs = parseOzonBulkJobs();
+      if (!jobs.length) return showToast('Список пуст');
+      printViaWindowsDriver(jobs);
+    });
+  }
+
   // ==================== BOOTSTRAP ====================
   initState();
   initTopBar();
   initLeftTabs();
   initPrintModal();
+  initOzonBarcodeModal();
   initMobileNav();
 
   subscribe((_st, opts) => {
