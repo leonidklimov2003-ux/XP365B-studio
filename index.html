@@ -17,20 +17,67 @@
   <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Bad+Script&family=Caveat:wght@600;700&family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;700&family=Inter:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&family=Kelly+Slab&family=Manrope:wght@500;700&family=Marck+Script&family=Montserrat:ital,wght@0,500;0,700;0,800;1,500&family=Neucha&family=Oswald:wght@500;700&family=PT+Mono&family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poiret+One&family=Press+Start+2P&family=Rubik+Mono+One&family=Rubik:wght@400;600;700&family=Ruslan+Display&family=Unbounded:wght@500;700&family=Yeseva+One&display=swap" rel="stylesheet" />
   <style>
 :root {
-  --bg-app: #111318;
-  --bg-panel: #181b22;
-  --bg-elevated: #222631;
-  --bg-hover: #2a2f3d;
-  --border: #2c313e;
-  --text: #eef1f7;
-  --text-muted: #939bb0;
+  --bg-app: #0b0e14;
+  --bg-panel: rgba(20, 24, 34, 0.86);
+  --bg-panel-solid: #141822;
+  --bg-panel-glass: rgba(20, 24, 34, 0.86);
+  --bg-elevated: rgba(255, 255, 255, 0.055);
+  --bg-elevated-solid: #1c2130;
+  --bg-hover: rgba(255, 255, 255, 0.10);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
   --accent: #6366f1;
+  --accent-2: #8b5cf6;
   --accent-hover: #4f46e5;
-  --accent-soft: rgba(99, 102, 241, 0.16);
+  --accent-soft: rgba(99, 102, 241, 0.22);
   --danger: #ef4444;
   --warn: #f59e0b;
   --ok: #10b981;
-  --radius: 8px;
+  --canvas-bg: #0b0e14;
+  --canvas-dot: rgba(255, 255, 255, 0.07);
+  --ruler-bg: #151924;
+  --ruler-tick: #475569;
+  --ruler-text: #94a3b8;
+  --island-shadow: 0 12px 36px rgba(0, 0, 0, 0.48), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  --ozon-bg: rgba(59, 130, 246, 0.18);
+  --ozon-border: rgba(59, 130, 246, 0.45);
+  --ozon-text: #bfdbfe;
+  --notes-bg: rgba(16, 185, 129, 0.16);
+  --notes-border: rgba(16, 185, 129, 0.42);
+  --notes-text: #a7f3d0;
+  --radius: 12px;
+}
+
+body.theme-light {
+  --bg-app: #e9edf5;
+  --bg-panel: rgba(255, 255, 255, 0.88);
+  --bg-panel-solid: #ffffff;
+  --bg-panel-glass: rgba(255, 255, 255, 0.88);
+  --bg-elevated: rgba(15, 23, 42, 0.045);
+  --bg-elevated-solid: #f1f5f9;
+  --bg-hover: rgba(15, 23, 42, 0.09);
+  --border: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --accent: #4f46e5;
+  --accent-2: #7c3aed;
+  --accent-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.12);
+  --canvas-bg: #e6ebf4;
+  --canvas-dot: rgba(15, 23, 42, 0.10);
+  --ruler-bg: #f8fafc;
+  --ruler-tick: #94a3b8;
+  --ruler-text: #475569;
+  --island-shadow: 0 10px 30px rgba(15, 23, 42, 0.10), 0 1px 2px rgba(15, 23, 42, 0.06);
+  --ozon-bg: #dbeafe;
+  --ozon-border: #60a5fa;
+  --ozon-text: #1d4ed8;
+  --notes-bg: #d1fae5;
+  --notes-border: #34d399;
+  --notes-text: #065f46;
 }
 
 * {
@@ -75,71 +122,75 @@ input, textarea {
   overflow-x: hidden;
 }
 
-/* Topbar */
+/* Topbar — Figma Pro Floating Top Island */
 .topbar {
-  min-height: 48px;
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  right: 14px;
+  min-height: 46px;
   height: auto;
-  background: var(--bg-panel);
-  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: var(--island-shadow);
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 10px;
-  gap: 6px 10px;
-  flex-shrink: 0;
+  padding: 5px 10px;
+  gap: 8px;
+  z-index: 25;
 }
 
 .topbar-group {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 5px;
+  min-width: 0;
 }
 
 .brand-badge {
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #fff;
   font-weight: 700;
-  font-size: 11px;
-  letter-spacing: 0.5px;
+  font-size: 10.5px;
+  letter-spacing: 0.6px;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: 8px;
   white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35);
 }
 
 .doc-name-input {
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 6px;
-  padding: 5px 8px;
+  border-radius: 8px;
+  padding: 4px 7px;
   font-weight: 600;
-  width: 170px;
+  width: 135px;
   transition: border-color 0.15s, background 0.15s;
 }
 .doc-name-input:hover, .doc-name-input:focus {
   background: var(--bg-elevated);
-  border-color: var(--border);
+  border-color: var(--border-strong);
   outline: none;
 }
 
 .select-compact {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 5px 8px;
+  background: var(--bg-elevated-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 4px 7px;
+  max-width: 165px;
   cursor: pointer;
 }
 
 .dpi-pill {
-  font-family: "JetBrains Mono", Consolas, monospace;
-  font-size: 11px;
-  color: var(--text-muted);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 4px 7px;
-  white-space: nowrap;
+  display: none;
 }
 
 .sep {
@@ -178,12 +229,13 @@ input, textarea {
   border-color: var(--border);
 }
 .btn-primary {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #fff;
   font-weight: 600;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.3);
 }
 .btn-primary:hover {
-  background: var(--accent-hover);
+  filter: brightness(1.08);
 }
 .btn-danger {
   background: rgba(239, 68, 68, 0.15);
@@ -245,55 +297,80 @@ input, textarea {
   transform: scale(1.15);
 }
 
-/* Main Workspace */
+/* Main Workspace — Full-bleed Canvas with Floating Figma Islands */
 .workspace {
   flex: 1;
+  position: relative;
   display: flex;
+  width: 100%;
+  height: 100%;
   min-height: 0;
   overflow: hidden;
 }
 
 .sidebar-left {
-  width: 270px;
-  background: var(--bg-panel);
-  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 70px;
+  left: 14px;
+  bottom: 14px;
+  width: 256px;
+  background: var(--bg-panel-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: var(--island-shadow);
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
+  overflow: hidden;
+  z-index: 20;
 }
 
 .sidebar-right {
-  width: 295px;
-  background: var(--bg-panel);
-  border-left: 1px solid var(--border);
+  position: fixed;
+  top: 70px;
+  right: 14px;
+  bottom: 14px;
+  width: 274px;
+  background: var(--bg-panel-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  box-shadow: var(--island-shadow);
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
+  overflow: hidden;
+  z-index: 20;
 }
 
 .left-tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  padding: 6px;
   border-bottom: 1px solid var(--border);
-  background: var(--bg-app);
+  background: transparent;
 }
 .tab-btn {
   background: transparent;
   border: none;
-  border-bottom: 2px solid transparent;
-  padding: 10px 4px;
+  border-radius: 8px;
+  padding: 6px 4px;
   cursor: pointer;
   color: var(--text-muted);
   font-weight: 500;
-  font-size: 12px;
+  font-size: 11.5px;
+  transition: background 0.15s, color 0.15s;
 }
 .tab-btn:hover {
   color: var(--text);
+  background: var(--bg-elevated);
 }
 .tab-btn.active {
-  color: var(--text);
-  border-bottom-color: var(--accent);
-  background: var(--bg-panel);
+  color: var(--accent);
+  font-weight: 600;
+  background: var(--accent-soft);
 }
 
 .panel-scroll {
@@ -312,35 +389,43 @@ input, textarea {
 /* Center Canvas Viewport */
 .canvas-viewport {
   flex: 1;
+  width: 100%;
+  height: 100%;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   background:
-    radial-gradient(circle at 1px 1px, #232733 1px, transparent 0);
-  background-size: 20px 20px;
-  background-color: #12151c;
+    radial-gradient(circle at 50% 45%, rgba(99, 102, 241, 0.09), transparent 58%),
+    radial-gradient(circle at 1px 1px, var(--canvas-dot) 1.2px, transparent 0);
+  background-size: 100% 100%, 20px 20px;
+  background-color: var(--canvas-bg);
   overflow: auto;
-  padding: 24px 24px 96px;
+  padding: 78px 296px 76px 280px;
 }
 
-/* Multi-sticker Pages Bar */
+/* Multi-sticker Pages Bar — Floating Bottom Pill Island */
 .pages-bar {
   position: fixed;
-  bottom: 28px;
-  left: 270px;
-  right: 295px;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 580px);
+  min-width: 340px;
   height: 44px;
-  background: rgba(24, 27, 34, 0.96);
-  border-top: 1px solid var(--border);
+  background: var(--bg-panel-glass);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  box-shadow: var(--island-shadow);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 10px;
   gap: 8px;
-  z-index: 12;
-  backdrop-filter: blur(6px);
+  z-index: 22;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 .pages-pills {
@@ -382,8 +467,17 @@ input, textarea {
 .page-pill.active {
   background: var(--accent-soft);
   border-color: var(--accent);
-  color: #e0e7ff;
+  color: var(--accent);
   font-weight: 600;
+}
+.page-pill.dragging {
+  opacity: 0.45;
+  cursor: grabbing;
+}
+.page-pill.drag-over {
+  border-color: var(--ok);
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+  transform: translateY(-1px);
 }
 .page-pill-del {
   background: transparent;
@@ -460,18 +554,18 @@ input, textarea {
 .ruler-corner {
   width: 22px;
   height: 22px;
-  background: #1a1e28;
+  background: var(--ruler-bg);
   border-right: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   font-size: 9px;
-  color: var(--text-muted);
+  color: var(--ruler-text);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .ruler-top, .ruler-left {
-  background: #1a1e28;
+  background: var(--ruler-bg);
   display: block;
 }
 
@@ -495,20 +589,7 @@ input, textarea {
 }
 
 .viewport-footer {
-  position: fixed;
-  bottom: 0;
-  left: 270px;
-  right: 295px;
-  height: 28px;
-  background: rgba(17, 19, 24, 0.9);
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 14px;
-  font-size: 11px;
-  color: var(--text-muted);
-  z-index: 10;
+  display: none;
 }
 
 /* Templates list */
@@ -718,19 +799,74 @@ input, textarea {
   padding: 11px 14px;
   font-weight: 600;
   border-bottom: 1px solid var(--border);
-  background: var(--bg-app);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
 .prop-section {
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+  padding: 11px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 .prop-section:last-child {
-  border-bottom: none;
+  margin-bottom: 0;
+}
+
+/* Clean collapsible accordions in Elements panel */
+.el-accordion {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 9px;
+  overflow: hidden;
+}
+.el-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 9px 11px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+.el-accordion summary::-webkit-details-marker {
+  display: none;
+}
+.el-accordion summary::after {
+  content: '▾';
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: transform 0.18s;
+}
+.el-accordion:not([open]) summary::after {
+  transform: rotate(-90deg);
+}
+.el-accordion-body {
+  padding: 2px 9px 10px;
+}
+
+.frame-svg-icon {
+  width: 26px;
+  height: 18px;
+  display: block;
+  color: var(--text);
+  opacity: 0.9;
+}
+
+.modal-card {
+  animation: modalPop 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.97) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 .prop-title {
   font-size: 11px;
@@ -755,9 +891,9 @@ input, textarea {
 .field select,
 .field textarea {
   width: 100%;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  background: var(--bg-elevated-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
   padding: 6px 8px;
   outline: none;
 }
@@ -835,13 +971,13 @@ input, textarea {
   width: 100%;
   max-width: 820px;
   max-height: 90vh;
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  background: var(--bg-panel-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
 }
 .modal-header {
   padding: 16px 20px;
@@ -1085,23 +1221,23 @@ input, textarea {
 }
 
 .btn-ozon {
-  background: rgba(0, 91, 255, 0.22);
-  border-color: #3b82f6;
-  color: #dbeafe;
+  background: var(--ozon-bg);
+  border-color: var(--ozon-border);
+  color: var(--ozon-text);
   font-weight: 600;
 }
 .btn-ozon:hover {
-  background: rgba(0, 91, 255, 0.36);
+  filter: brightness(1.06);
 }
 
 .btn-notes {
-  background: rgba(16, 185, 129, 0.18);
-  border-color: #10b981;
-  color: #d1fae5;
+  background: var(--notes-bg);
+  border-color: var(--notes-border);
+  color: var(--notes-text);
   font-weight: 600;
 }
 .btn-notes:hover {
-  background: rgba(16, 185, 129, 0.32);
+  filter: brightness(1.06);
 }
 
 .notes-layout {
@@ -1196,30 +1332,36 @@ input, textarea {
   padding: 9px 10px;
 }
 
-/* Compact laptop screens (1280px - 1480px) */
-@media (max-width: 1480px) and (min-width: 961px) {
+/* Compact laptop screens (961px - 1440px) — keeps Figma top bar on 1 crisp row! */
+@media (max-width: 1440px) and (min-width: 961px) {
   .doc-name-input {
-    width: 125px;
-  }
-  .select-compact {
-    max-width: 165px;
-  }
-  .sidebar-left {
-    width: 240px;
-  }
-  .sidebar-right {
-    width: 265px;
-  }
-  .viewport-footer,
-  .pages-bar {
-    left: 240px;
-    right: 265px;
-  }
-  .topbar .btn {
-    padding: 5px 8px;
+    width: 105px;
     font-size: 12px;
   }
-  .dpi-pill {
+  .select-compact {
+    max-width: 135px;
+    font-size: 12px;
+  }
+  .sidebar-left {
+    width: 236px;
+  }
+  .sidebar-right {
+    width: 254px;
+  }
+  .canvas-viewport {
+    padding: 74px 276px 72px 260px;
+  }
+  .pages-bar {
+    max-width: calc(100vw - 536px);
+  }
+  .topbar .btn {
+    padding: 5px 7px;
+    font-size: 11.5px;
+  }
+  .paper-swatches {
+    display: none;
+  }
+  #btn-zoom-fit {
     display: none;
   }
 }
@@ -1227,11 +1369,20 @@ input, textarea {
 /* ==================== MOBILE / TABLET PWA LAYOUT ==================== */
 @media (max-width: 960px), (pointer: coarse) and (max-height: 540px) {
   .topbar {
+    position: relative;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: none;
     height: auto;
     min-height: 50px;
     padding: calc(6px + env(safe-area-inset-top)) 10px 6px;
     flex-wrap: wrap;
     gap: 6px;
+    box-shadow: none;
   }
 
   .brand-badge {
@@ -1274,19 +1425,20 @@ input, textarea {
   .pages-bar {
     left: 0;
     right: 0;
+    transform: none;
+    max-width: 100%;
+    min-width: 0;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
     bottom: calc(58px + env(safe-area-inset-bottom));
     height: 42px;
     padding: 0 8px;
   }
 
-  .viewport-footer {
-    display: none;
-  }
-
-  /* Slide-up Bottom Sheets for Left & Right Sidebars */
   .sidebar-left,
   .sidebar-right {
-    position: fixed;
+    top: auto;
     left: 0;
     right: 0;
     bottom: calc(58px + env(safe-area-inset-bottom));
@@ -1296,6 +1448,7 @@ input, textarea {
     z-index: 60;
     border-left: none;
     border-right: none;
+    border-bottom: none;
     border-top: 1px solid var(--border);
     border-radius: 16px 16px 0 0;
     box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.55);
@@ -1527,10 +1680,11 @@ input, textarea {
       </div>
 
       <div class="topbar-group actions-group">
-        <button id="btn-open-notes" class="btn btn-notes" title="Печать длинных заметок на 1, 2, 3... наклейки подряд">📝 Заметка (1→N)</button>
-        <button id="btn-open-ozon-bc" class="btn btn-ozon" title="Быстрая точная печать штрихкодов Ozon вместо BarTender">||| Штрихкод Ozon</button>
+        <button id="btn-theme-toggle" class="btn btn-icon" title="Переключить тёмную / светлую тему">☀️</button>
+        <button id="btn-open-notes" class="btn btn-notes" title="Печать длинных заметок на 1, 2, 3... наклейки подряд">📝 Заметка</button>
+        <button id="btn-open-ozon-bc" class="btn btn-ozon" title="Быстрая точная печать штрихкодов Ozon вместо BarTender">||| Ozon</button>
         <button id="btn-save-lib" class="btn btn-subtle" title="Сохранить в «Мои макеты»">Сохранить</button>
-        <button id="btn-open-print" class="btn btn-primary">Печать / XP-365B</button>
+        <button id="btn-open-print" class="btn btn-primary">🖨 Печать</button>
       </div>
     </header>
 
@@ -5286,6 +5440,16 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     notify();
   }
 
+  function reorderPage(fromIdx, toIdx) {
+    if (fromIdx === toIdx || fromIdx < 0 || toIdx < 0 || fromIdx >= state.pages.length || toIdx >= state.pages.length) return;
+    const activeDoc = state.pages[state.currentPageIndex];
+    const [moved] = state.pages.splice(fromIdx, 1);
+    state.pages.splice(toIdx, 0, moved);
+    state.currentPageIndex = state.pages.indexOf(activeDoc);
+    pushHistory();
+    notify();
+  }
+
   function undo() {
     if (state.historyIndex > 0) {
       state.historyIndex--;
@@ -5424,6 +5588,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     addBlankPage,
     duplicateCurrentPage,
     deletePage,
+    reorderPage,
     undo,
     redo,
     selectElement,
@@ -5481,6 +5646,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     addBlankPage,
     duplicateCurrentPage,
     deletePage,
+    reorderPage,
     undo,
     redo,
     selectElement,
@@ -5539,6 +5705,10 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   // ==================== CANVAS & RULERS RENDERING ====================
   function renderRulers(pxPerMm, wPx, hPx) {
     const dpr = window.devicePixelRatio || 1;
+    const cs = getComputedStyle(document.body);
+    const rulerBg = (cs.getPropertyValue('--ruler-bg') || '#151924').trim();
+    const rulerTick = (cs.getPropertyValue('--ruler-tick') || '#475569').trim();
+    const rulerText = (cs.getPropertyValue('--ruler-text') || '#94a3b8').trim();
 
     // Top ruler
     rulerTop.width = Math.ceil(wPx * dpr);
@@ -5547,10 +5717,10 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     rulerTop.style.height = '22px';
     const tctx = rulerTop.getContext('2d');
     tctx.scale(dpr, dpr);
-    tctx.fillStyle = '#1a1e28';
+    tctx.fillStyle = rulerBg;
     tctx.fillRect(0, 0, wPx, 22);
-    tctx.strokeStyle = '#475569';
-    tctx.fillStyle = '#94a3b8';
+    tctx.strokeStyle = rulerTick;
+    tctx.fillStyle = rulerText;
     tctx.font = '9px "JetBrains Mono", monospace';
     tctx.textAlign = 'left';
     for (let mm = 0; mm <= state.doc.widthMm; mm++) {
@@ -5574,10 +5744,10 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     rulerLeft.style.height = hPx + 'px';
     const lctx = rulerLeft.getContext('2d');
     lctx.scale(dpr, dpr);
-    lctx.fillStyle = '#1a1e28';
+    lctx.fillStyle = rulerBg;
     lctx.fillRect(0, 0, 22, hPx);
-    lctx.strokeStyle = '#475569';
-    lctx.fillStyle = '#94a3b8';
+    lctx.strokeStyle = rulerTick;
+    lctx.fillStyle = rulerText;
     lctx.font = '9px "JetBrains Mono", monospace';
     for (let mm = 0; mm <= state.doc.heightMm; mm++) {
       const y = Math.round(mm * pxPerMm) + 0.5;
@@ -6327,6 +6497,24 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     });
 
     $('btn-open-print').addEventListener('click', openPrintModal);
+
+    // Light / Dark theme toggle
+    const themeBtn = $('btn-theme-toggle');
+    if (themeBtn) {
+      const applyTheme = (mode) => {
+        document.body.classList.toggle('theme-light', mode === 'light');
+        themeBtn.textContent = mode === 'light' ? '🌙' : '☀️';
+        try { localStorage.setItem('xp365b_theme', mode); } catch (e) {}
+        if (state.doc) renderCanvas();
+      };
+      let savedTheme = 'dark';
+      try { savedTheme = localStorage.getItem('xp365b_theme') || 'dark'; } catch (e) {}
+      applyTheme(savedTheme);
+      themeBtn.addEventListener('click', () => {
+        const next = document.body.classList.contains('theme-light') ? 'dark' : 'light';
+        applyTheme(next);
+      });
+    }
   }
 
   function fitZoom() {
@@ -6500,54 +6688,86 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     { label: '👑 Любимой', stampStyle: 'round-gear', topText: 'САМОЙ ЛУЧШЕЙ', centerText: '♡ 100% ♡', bottomText: 'С ТЕПЛОМ', rotation: -5 },
   ];
 
+  const FRAME_SVGS = {
+    rect: '<svg class="frame-svg-icon" viewBox="0 0 28 20"><rect x="2" y="2" width="24" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+    'double-frame': '<svg class="frame-svg-icon" viewBox="0 0 28 20"><rect x="2" y="2" width="24" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="5" y="5" width="18" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>',
+    ticket: '<svg class="frame-svg-icon" viewBox="0 0 28 20"><path d="M2 2h24v5a3 3 0 0 0 0 6v5H2v-5a3 3 0 0 0 0-6V2z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
+    stamp: '<svg class="frame-svg-icon" viewBox="0 0 28 20"><rect x="2" y="2" width="24" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.5 2"/><rect x="5" y="5" width="18" height="10" fill="none" stroke="currentColor" stroke-width="1"/></svg>',
+    corners: '<svg class="frame-svg-icon" viewBox="0 0 28 20"><path d="M6 2h16a4 4 0 0 0 4 4v8a4 4 0 0 0-4 4H6a4 4 0 0 0-4-4V6a4 4 0 0 0 4-4z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
+    bracket: '<svg class="frame-svg-icon" viewBox="0 0 28 20"><path d="M2 7V2h5M21 2h5v5M26 13v5h-5M7 18H2v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    'shadow-box': '<svg class="frame-svg-icon" viewBox="0 0 28 20"><rect x="5" y="5" width="21" height="13" rx="2" fill="currentColor" opacity="0.45"/><rect x="2" y="2" width="21" height="13" rx="2" fill="var(--bg-elevated)" stroke="currentColor" stroke-width="1.7"/></svg>',
+    'speech-bubble': '<svg class="frame-svg-icon" viewBox="0 0 28 20"><path d="M4 2h20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H11l-5 4v-4H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>',
+    circle: '<svg class="frame-svg-icon" viewBox="0 0 28 20"><ellipse cx="14" cy="10" rx="11" ry="8" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
+  };
+
   let activeIconCat = 'all';
 
   function renderElementsTab() {
     const filteredIcons = activeIconCat === 'all' ? ICONS : ICONS.filter((ic) => ic.cat === activeIconCat);
     leftContent.innerHTML = `
-      <div class="cat-heading">Основные блоки</div>
-      <div class="el-grid">
-        <button class="el-add-btn" data-add="text"><span class="el-add-icon">T</span>Текст</button>
-        <button class="el-add-btn" data-add="badge"><span class="el-add-icon">⬛</span>Плашка</button>
-        <button class="el-add-btn" data-add="checklist"><span class="el-add-icon">☑</span>Чек-лист</button>
-        <button class="el-add-btn" data-add="grid"><span class="el-add-icon">▦</span>Таблица / Сетка</button>
-        <button class="el-add-btn" data-add="divider"><span class="el-add-icon">✂</span>Разделитель</button>
-        <button class="el-add-btn" data-add="retrowin"><span class="el-add-icon">🗔</span>Окно Win95</button>
-        <button class="el-add-btn" data-add="qrcode"><span class="el-add-icon">⊞</span>QR-код</button>
-        <button class="el-add-btn" data-add="barcode"><span class="el-add-icon">|||</span>Штрихкод Ozon</button>
-        <button class="el-add-btn" data-add="image" style="grid-column:span 2;"><span class="el-add-icon">🖼</span>Загрузить картинку (авто ч/б)</button>
-      </div>
+      <details class="el-accordion" open>
+        <summary>Основные блоки</summary>
+        <div class="el-accordion-body">
+          <div class="el-grid" style="margin-bottom:0;">
+            <button class="el-add-btn" data-add="text"><span class="el-add-icon">T</span>Текст</button>
+            <button class="el-add-btn" data-add="badge"><span class="el-add-icon">⬛</span>Плашка</button>
+            <button class="el-add-btn" data-add="checklist"><span class="el-add-icon">☑</span>Чек-лист</button>
+            <button class="el-add-btn" data-add="grid"><span class="el-add-icon">▦</span>Таблица</button>
+            <button class="el-add-btn" data-add="divider"><span class="el-add-icon">✂</span>Линия</button>
+            <button class="el-add-btn" data-add="retrowin"><span class="el-add-icon">🗔</span>Win95</button>
+            <button class="el-add-btn" data-add="qrcode"><span class="el-add-icon">⊞</span>QR-код</button>
+            <button class="el-add-btn" data-add="barcode"><span class="el-add-icon">|||</span>Штрихкод</button>
+            <button class="el-add-btn" data-add="image" style="grid-column:span 2;"><span class="el-add-icon">🖼</span>Загрузить фото (авто ч/б)</button>
+          </div>
+        </div>
+      </details>
 
-      <div class="cat-heading">Фигурные рамки и формы</div>
-      <div class="el-grid">
-        <button class="el-add-btn el-btn-sm" data-add="rect"><span class="el-add-icon">▢</span>Обычная</button>
-        <button class="el-add-btn el-btn-sm" data-add="double-frame"><span class="el-add-icon">▣</span>Двойная</button>
-        <button class="el-add-btn el-btn-sm" data-add="ticket"><span class="el-add-icon">🎟</span>Билет / Купон</button>
-        <button class="el-add-btn el-btn-sm" data-add="stamp"><span class="el-add-icon">❖</span>Почтовая марка</button>
-        <button class="el-add-btn el-btn-sm" data-add="corners"><span class="el-add-icon">✧</span>Винтаж уголки</button>
-        <button class="el-add-btn el-btn-sm" data-add="bracket"><span class="el-add-icon">⌜⌟</span>Уголки-рамка</button>
-        <button class="el-add-btn el-btn-sm" data-add="shadow-box"><span class="el-add-icon">❐</span>Стикер с тенью</button>
-        <button class="el-add-btn el-btn-sm" data-add="speech-bubble"><span class="el-add-icon">💬</span>Облачко речи</button>
-        <button class="el-add-btn el-btn-sm" data-add="circle" style="grid-column:span 2;"><span class="el-add-icon">◯</span>Круг / Овал</button>
-      </div>
+      <details class="el-accordion" open>
+        <summary>Фигурные рамки (9)</summary>
+        <div class="el-accordion-body">
+          <div class="el-grid" style="margin-bottom:0;">
+            <button class="el-add-btn el-btn-sm" data-add="rect">${FRAME_SVGS.rect}<span>Обычная</span></button>
+            <button class="el-add-btn el-btn-sm" data-add="double-frame">${FRAME_SVGS['double-frame']}<span>Двойная</span></button>
+            <button class="el-add-btn el-btn-sm" data-add="ticket">${FRAME_SVGS.ticket}<span>Билет</span></button>
+            <button class="el-add-btn el-btn-sm" data-add="stamp">${FRAME_SVGS.stamp}<span>Марка</span></button>
+            <button class="el-add-btn el-btn-sm" data-add="corners">${FRAME_SVGS.corners}<span>Винтаж</span></button>
+            <button class="el-add-btn el-btn-sm" data-add="bracket">${FRAME_SVGS.bracket}<span>Уголки</span></button>
+            <button class="el-add-btn el-btn-sm" data-add="shadow-box">${FRAME_SVGS['shadow-box']}<span>С тенью</span></button>
+            <button class="el-add-btn el-btn-sm" data-add="speech-bubble">${FRAME_SVGS['speech-bubble']}<span>Облачко</span></button>
+            <button class="el-add-btn el-btn-sm" data-add="circle" style="grid-column:span 2;">${FRAME_SVGS.circle}<span>Круг / Овал</span></button>
+          </div>
+        </div>
+      </details>
 
-      <div class="cat-heading">Печати и штампы (текст редактируется!)</div>
-      <div class="el-grid">
-        ${STAMP_PRESETS.map((st, idx) => `<button class="el-add-btn el-btn-sm" data-stamp-idx="${idx}">${st.label}</button>`).join('')}
-      </div>
+      <details class="el-accordion">
+        <summary>Печати и штампы (10)</summary>
+        <div class="el-accordion-body">
+          <div class="el-grid" style="margin-bottom:0;">
+            ${STAMP_PRESETS.map((st, idx) => `<button class="el-add-btn el-btn-sm" data-stamp-idx="${idx}">${st.label}</button>`).join('')}
+          </div>
+        </div>
+      </details>
 
-      <div class="cat-heading">Иконки и смайлы (${filteredIcons.length})</div>
-      <div class="icon-cat-pills">
-        ${ICON_CATEGORIES.map((c) => `<button class="cat-pill ${activeIconCat === c.id ? 'active' : ''}" data-icat="${c.id}">${c.label}</button>`).join('')}
-      </div>
-      <div class="icon-grid">
-        ${filteredIcons.map((ic) => `<button class="icon-pick-btn" data-icon="${ic.id}" title="${ic.name}">${iconToSvgData(ic, 1.9)}</button>`).join('')}
-      </div>
+      <details class="el-accordion" open>
+        <summary>Иконки и смайлы (${filteredIcons.length})</summary>
+        <div class="el-accordion-body">
+          <div class="icon-cat-pills">
+            ${ICON_CATEGORIES.map((c) => `<button class="cat-pill ${activeIconCat === c.id ? 'active' : ''}" data-icat="${c.id}">${c.label}</button>`).join('')}
+          </div>
+          <div class="icon-grid">
+            ${filteredIcons.map((ic) => `<button class="icon-pick-btn" data-icon="${ic.id}" title="${ic.name}">${iconToSvgData(ic, 1.9)}</button>`).join('')}
+          </div>
+        </div>
+      </details>
 
-      <div class="cat-heading" style="margin-top:14px;">Символы и каомодзи (1 клик)</div>
-      <div class="kaomoji-grid">
-        ${KAOMOJI_SYMBOLS.map((sym) => `<button class="kaomoji-btn" data-sym="${sym.replace(/"/g, '&quot;')}">${sym}</button>`).join('')}
-      </div>
+      <details class="el-accordion">
+        <summary>Символы и каомодзи</summary>
+        <div class="el-accordion-body">
+          <div class="kaomoji-grid">
+            ${KAOMOJI_SYMBOLS.map((sym) => `<button class="kaomoji-btn" data-sym="${sym.replace(/"/g, '&quot;')}">${sym}</button>`).join('')}
+          </div>
+        </div>
+      </details>
     `;
 
     leftContent.querySelectorAll('.el-add-btn[data-add]').forEach((btn) => {
@@ -7269,7 +7489,9 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     e.target.value = '';
   });
 
-  // ==================== MULTI-PAGE BAR ====================
+  // ==================== MULTI-PAGE BAR (WITH DRAG & DROP REORDERING) ====================
+  let dragPageIdx = null;
+
   function renderPagesBar() {
     const pills = $('pages-pills');
     if (!pills) return;
@@ -7281,7 +7503,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
           state.pages.length > 1
             ? `<button class="page-pill-del" data-pdel="${idx}" title="Удалить эту этикетку">✕</button>`
             : '';
-        return `<div class="page-pill ${active}" data-pidx="${idx}"><span>#${idx + 1} ${shortName}</span>${delBtn}</div>`;
+        return `<div class="page-pill ${active}" data-pidx="${idx}" draggable="true" title="Перетащите, чтобы поменять порядок"><span>#${idx + 1} ${shortName}</span>${delBtn}</div>`;
       })
       .join('');
 
@@ -7294,6 +7516,40 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
           return;
         }
         switchPage(idx);
+      });
+
+      pill.addEventListener('dragstart', (e) => {
+        dragPageIdx = idx;
+        pill.classList.add('dragging');
+        if (e.dataTransfer) {
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', String(idx));
+        }
+      });
+
+      pill.addEventListener('dragend', () => {
+        dragPageIdx = null;
+        pills.querySelectorAll('.page-pill').forEach((p) => p.classList.remove('dragging', 'drag-over'));
+      });
+
+      pill.addEventListener('dragover', (e) => {
+        if (dragPageIdx === null || dragPageIdx === idx) return;
+        e.preventDefault();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+        pill.classList.add('drag-over');
+      });
+
+      pill.addEventListener('dragleave', () => {
+        pill.classList.remove('drag-over');
+      });
+
+      pill.addEventListener('drop', (e) => {
+        e.preventDefault();
+        pill.classList.remove('drag-over');
+        if (dragPageIdx !== null && dragPageIdx !== idx) {
+          reorderPage(dragPageIdx, idx);
+        }
+        dragPageIdx = null;
       });
     });
   }
