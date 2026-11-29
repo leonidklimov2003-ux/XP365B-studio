@@ -14,7 +14,7 @@
   <link rel="apple-touch-icon" href="icons/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Inter:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&family=PT+Mono&family=Press+Start+2P&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Bad+Script&family=Caveat:wght@600;700&family=Comfortaa:wght@500;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;700&family=Inter:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;700&family=Kelly+Slab&family=Manrope:wght@500;700&family=Marck+Script&family=Montserrat:ital,wght@0,500;0,700;0,800;1,500&family=Neucha&family=Oswald:wght@500;700&family=PT+Mono&family=Pacifico&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poiret+One&family=Press+Start+2P&family=Rubik+Mono+One&family=Rubik:wght@400;600;700&family=Ruslan+Display&family=Unbounded:wght@500;700&family=Yeseva+One&display=swap" rel="stylesheet" />
   <style>
 :root {
   --bg-app: #111318;
@@ -322,22 +322,130 @@ input, textarea {
   background-size: 20px 20px;
   background-color: #12151c;
   overflow: auto;
-  padding: 36px 24px 44px;
+  padding: 24px 24px 96px;
+}
+
+/* Multi-sticker Pages Bar */
+.pages-bar {
+  position: fixed;
+  bottom: 28px;
+  left: 270px;
+  right: 295px;
+  height: 44px;
+  background: rgba(24, 27, 34, 0.96);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  gap: 8px;
+  z-index: 12;
+  backdrop-filter: blur(6px);
+}
+
+.pages-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  flex: 1;
+  padding: 2px 0;
+}
+.pages-pills::-webkit-scrollbar {
+  height: 4px;
+}
+.pages-pills::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
+}
+
+.page-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.page-pill:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+.page-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: #e0e7ff;
+  font-weight: 600;
+}
+.page-pill-del {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 11px;
+  padding: 0 2px;
+  line-height: 1;
+}
+.page-pill-del:hover {
+  color: #fca5a5;
+}
+
+.pages-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.btn-xs {
+  padding: 4px 9px;
+  font-size: 11.5px;
+}
+
+.print-scope-box {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  background: rgba(99, 102, 241, 0.12);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.scope-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.scope-opt input {
+  accent-color: var(--accent);
 }
 
 .warning-banner {
-  position: fixed;
-  top: 60px;
-  left: 50%;
-  transform: translateX(-50%);
   background: rgba(245, 158, 11, 0.15);
   border: 1px solid var(--warn);
   color: #fde68a;
-  padding: 6px 14px;
+  padding: 5px 12px;
   border-radius: 999px;
-  font-size: 12px;
-  z-index: 20;
-  backdrop-filter: blur(6px);
+  font-size: 11.5px;
+  margin-bottom: 12px;
+  text-align: center;
+  max-width: 92%;
+}
+.warning-banner.info-mode {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: var(--ok);
+  color: #a7f3d0;
 }
 
 .stage-wrapper {
@@ -490,11 +598,60 @@ input, textarea {
   font-size: 18px;
   line-height: 1;
 }
+.el-btn-sm {
+  padding: 8px 5px;
+  font-size: 11.5px;
+}
+
+.icon-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.cat-pill {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 11px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.cat-pill:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+.cat-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: #e0e7ff;
+  font-weight: 600;
+}
 
 .icon-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
+}
+
+.kaomoji-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.kaomoji-btn {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--text);
+}
+.kaomoji-btn:hover {
+  border-color: var(--accent);
+  background: var(--bg-hover);
 }
 .icon-pick-btn {
   display: flex;
@@ -1053,7 +1210,8 @@ input, textarea {
   .sidebar-right {
     width: 265px;
   }
-  .viewport-footer {
+  .viewport-footer,
+  .pages-bar {
     left: 240px;
     right: 265px;
   }
@@ -1109,16 +1267,20 @@ input, textarea {
   }
 
   .canvas-viewport {
-    padding: 16px 12px calc(86px + env(safe-area-inset-bottom));
+    padding: 16px 12px calc(130px + env(safe-area-inset-bottom));
     touch-action: pan-x pan-y;
   }
 
-  .viewport-footer {
+  .pages-bar {
     left: 0;
     right: 0;
     bottom: calc(58px + env(safe-area-inset-bottom));
-    justify-content: center;
-    font-size: 10.5px;
+    height: 42px;
+    padding: 0 8px;
+  }
+
+  .viewport-footer {
+    display: none;
   }
 
   /* Slide-up Bottom Sheets for Left & Right Sidebars */
@@ -1403,6 +1565,14 @@ input, textarea {
             <canvas id="overlay-canvas" class="overlay-canvas"></canvas>
           </div>
         </div>
+        <div id="pages-bar" class="pages-bar">
+          <div id="pages-pills" class="pages-pills"></div>
+          <div class="pages-controls">
+            <button id="btn-open-setgen" class="btn btn-notes btn-xs" title="Сгенерировать сразу 20–50 этикеток из списка цитат/специй по текущему дизайну">⚡ Набор</button>
+            <button id="btn-page-dup" class="btn btn-subtle btn-xs" title="Создать копию текущей этикетки (сохранит рамку и шрифты)">⧉ Дубль</button>
+            <button id="btn-page-add" class="btn btn-primary btn-xs" title="Добавить новую пустую этикетку в проект">+ Новая</button>
+          </div>
+        </div>
         <div class="viewport-footer">
           <span id="status-coords">Готово · Xprinter XP-365B (203 DPI = 8 точек/мм)</span>
           <span class="shortcuts-hint">Стрелки: сдвиг 0.5 мм · Shift+Стрелки: 2 мм · Ctrl+D: дубль · Del: удалить</span>
@@ -1476,8 +1646,19 @@ input, textarea {
         </div>
 
         <div class="modal-controls-col">
+          <div id="print-scope-box" class="print-scope-box hidden">
+            <label class="scope-opt">
+              <input type="radio" name="print-scope" value="all" checked />
+              <span id="print-scope-all-label">Весь проект: все этикетки подряд</span>
+            </label>
+            <label class="scope-opt">
+              <input type="radio" name="print-scope" value="current" />
+              <span id="print-scope-cur-label">Только текущую этикетку</span>
+            </label>
+          </div>
+
           <div class="form-row-inline">
-            <label>Количество копий</label>
+            <label id="print-copies-label">Количество копий</label>
             <div class="copies-picker">
               <input id="print-copies-input" type="number" min="1" max="500" value="1" />
               <button class="btn btn-chip" data-copies="10">10</button>
@@ -1723,11 +1904,17 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
             <div class="field">
               <label>Шрифт</label>
               <select id="note-font">
-                <option value="Inter" selected>Inter (Чистый)</option>
-                <option value="Cormorant Garamond">Cormorant (Книжный)</option>
-                <option value="PT Mono">PT Mono (Печатный)</option>
-                <option value="Rubik">Rubik (Мягкий)</option>
-                <option value="Caveat">Caveat (Рукописный)</option>
+                <option value="Inter" selected>Inter — Чистый</option>
+                <option value="Cormorant Garamond">Cormorant — Книжный</option>
+                <option value="Playfair Display">Playfair — Журнальный</option>
+                <option value="Montserrat">Montserrat — Геометричный</option>
+                <option value="PT Mono">PT Mono — Печатный</option>
+                <option value="Rubik">Rubik — Мягкий</option>
+                <option value="Caveat">Caveat — Рукописный</option>
+                <option value="Marck Script">Marck Script — Каллиграфия</option>
+                <option value="Bad Script">Bad Script — Почерк</option>
+                <option value="Neucha">Neucha — Маркер</option>
+                <option value="Poiret One">Poiret One — Ар-деко</option>
               </select>
             </div>
             <div class="field">
@@ -1780,6 +1967,42 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     </div>
   </div>
 
+  <!-- Auto Set Generator Modal (Quotes / Spices / Coupons -> 10..50 pages in 1 click) -->
+  <div id="setgen-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2>⚡ Авто-генератор наборов (Цитаты / Специи / Купоны)</h2>
+          <p class="modal-sub">Берёт текущий дизайн этикетки и мгновенно создаёт десятки страниц, подставляя каждую строчку из списка</p>
+        </div>
+        <button id="btn-close-setgen" class="btn btn-icon">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field">
+          <label>Какой текстовый блок на этикетке заменять?</label>
+          <select id="setgen-target-select"></select>
+        </div>
+
+        <div class="field">
+          <label>Готовые списки (можно вставить в 1 клик или написать свой):</label>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <button id="btn-setgen-quotes" class="btn btn-subtle btn-xs">✨ 20 мотивационных цитат</button>
+            <button id="btn-setgen-spices" class="btn btn-subtle btn-xs">🌿 30 специй для кухни</button>
+            <button id="btn-setgen-coupons" class="btn btn-subtle btn-xs">♡ 15 купонов (14 фев)</button>
+          </div>
+          <textarea id="setgen-list" style="min-height:175px;font-size:12.5px;line-height:1.45;" placeholder="По одной надписи на каждой строке..."></textarea>
+        </div>
+
+        <div id="setgen-count-info" class="muted" style="margin-bottom:12px;"></div>
+
+        <div class="batch-footer">
+          <button id="btn-setgen-run" class="btn btn-primary">⚡ Сгенерировать набор страниц</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast notification -->
   <div id="toast" class="toast hidden"></div>
 
@@ -1814,14 +2037,34 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   ];
 
   const FONT_FAMILIES = [
-    { id: 'Inter', label: 'Inter (Чистый гротеск)', css: '"Inter", "Segoe UI", Arial, sans-serif' },
-    { id: 'JetBrains Mono', label: 'JetBrains Mono (Чековый)', css: '"JetBrains Mono", Consolas, monospace' },
-    { id: 'PT Mono', label: 'PT Mono (Печатная машинка)', css: '"PT Mono", "Courier New", monospace' },
-    { id: 'Rubik', label: 'Rubik (Мягкий округлый)', css: '"Rubik", "Segoe UI", sans-serif' },
-    { id: 'Cormorant Garamond', label: 'Cormorant (Винтаж / Антиква)', css: '"Cormorant Garamond", Georgia, serif' },
-    { id: 'Caveat', label: 'Caveat (Рукописный)', css: '"Caveat", "Comic Sans MS", cursive' },
-    { id: 'Press Start 2P', label: 'Pixel / Win95 (Ретро)', css: '"Press Start 2P", Consolas, monospace' },
-    { id: 'Arial', label: 'Arial (Системный чёткий)', css: 'Arial, Helvetica, sans-serif' },
+    // Современные и минимализм
+    { id: 'Inter', label: 'Inter — Чистый минимализм', css: '"Inter", "Segoe UI", Arial, sans-serif' },
+    { id: 'Montserrat', label: 'Montserrat — Стильный геометричный', css: '"Montserrat", Arial, sans-serif' },
+    { id: 'Manrope', label: 'Manrope — Мягкий современный', css: '"Manrope", "Segoe UI", sans-serif' },
+    { id: 'Rubik', label: 'Rubik — Округлый дружелюбный', css: '"Rubik", "Segoe UI", sans-serif' },
+    { id: 'Comfortaa', label: 'Comfortaa — Воздушный круглый', css: '"Comfortaa", sans-serif' },
+    { id: 'Oswald', label: 'Oswald — Высокий узкий (хит!)', css: '"Oswald", Impact, sans-serif' },
+    { id: 'Unbounded', label: 'Unbounded — Трендовый широкий', css: '"Unbounded", sans-serif' },
+    { id: 'Rubik Mono One', label: 'Rubik Mono One — Жирный плакатный', css: '"Rubik Mono One", sans-serif' },
+    // Рукописные и каллиграфия
+    { id: 'Caveat', label: '✎ Caveat — Живой рукописный', css: '"Caveat", cursive' },
+    { id: 'Marck Script', label: '✎ Marck Script — Каллиграфия', css: '"Marck Script", cursive' },
+    { id: 'Bad Script', label: '✎ Bad Script — Аккуратный почерк', css: '"Bad Script", cursive' },
+    { id: 'Pacifico', label: '✎ Pacifico — Мягкий кистевой', css: '"Pacifico", cursive' },
+    { id: 'Amatic SC', label: '✎ Amatic SC — Высокий скетч', css: '"Amatic SC", cursive' },
+    { id: 'Neucha', label: '✎ Neucha — Маркер / тетрадь', css: '"Neucha", cursive' },
+    // Винтаж, ар-деко и книжные
+    { id: 'Playfair Display', label: '✦ Playfair — Журнальный люкс', css: '"Playfair Display", Georgia, serif' },
+    { id: 'Cormorant Garamond', label: '✦ Cormorant — Книжный винтаж', css: '"Cormorant Garamond", Georgia, serif' },
+    { id: 'Poiret One', label: '✦ Poiret One — Тонкий ар-деко', css: '"Poiret One", sans-serif' },
+    { id: 'Yeseva One', label: '✦ Yeseva One — Выразительная антиква', css: '"Yeseva One", Georgia, serif' },
+    { id: 'Ruslan Display', label: '✦ Ruslan — Славянский ретро', css: '"Ruslan Display", serif' },
+    { id: 'Kelly Slab', label: '✦ Kelly Slab — Брутальный штамп', css: '"Kelly Slab", serif' },
+    // Чековые, печатные и ретро-пиксель
+    { id: 'JetBrains Mono', label: '⌨ JetBrains Mono — Чёткий чековый', css: '"JetBrains Mono", Consolas, monospace' },
+    { id: 'PT Mono', label: '⌨ PT Mono — Печатная машинка', css: '"PT Mono", "Courier New", monospace' },
+    { id: 'IBM Plex Mono', label: '⌨ IBM Plex Mono — Техно-чек', css: '"IBM Plex Mono", monospace' },
+    { id: 'Press Start 2P', label: '👾 Pixel / Win95 — 8-бит ретро', css: '"Press Start 2P", monospace' },
   ];
 
   const DITHER_MODES = [
@@ -1871,33 +2114,95 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
 
 // === icons.js ===
-// Built-in crisp monochrome vector icons (24x24 viewBox) for thermal stickers
+// 60+ Crisp 203 DPI Monochrome Vector Icons & Smiles (24x24 viewBox) categorized for thermal stickers
 (function (global) {
+  const ICON_CATEGORIES = [
+    { id: 'all', label: 'Все' },
+    { id: 'smiles', label: 'Смайлы' },
+    { id: 'holidays', label: 'Праздники' },
+    { id: 'nature', label: 'Эстетика' },
+    { id: 'home', label: 'Дом' },
+    { id: 'work', label: 'Учёба/Ozon' },
+  ];
+
   const ICONS = [
-    { id: 'star', name: 'Звезда', paths: ['M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'] },
-    { id: 'heart', name: 'Сердце', paths: ['M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'] },
-    { id: 'sparkles', name: 'Искры', paths: ['M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2z', 'M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z'] },
-    { id: 'check-circle', name: 'Галочка', paths: ['M22 11.08V12a10 10 0 1 1-5.93-9.14', 'M22 4L12 14.01l-3-3'] },
-    { id: 'sun', name: 'Солнце', paths: ['M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z', 'M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42'] },
-    { id: 'moon', name: 'Луна', paths: ['M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'] },
-    { id: 'coffee', name: 'Кофе', paths: ['M18 8h1a4 4 0 0 1 0 8h-1', 'M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z', 'M6 1v3M10 1v3M14 1v3'] },
-    { id: 'leaf', name: 'Лист / Специи', paths: ['M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z', 'M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'] },
-    { id: 'droplet', name: 'Капля воды', paths: ['M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z'] },
-    { id: 'clock', name: 'Часы', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M12 6v6l4 2'] },
-    { id: 'calendar', name: 'Календарь', paths: ['M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z', 'M16 2v4M8 2v4M3 10h18'] },
-    { id: 'book', name: 'Книга', paths: ['M4 19.5A2.5 2.5 0 0 1 6.5 17H20', 'M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'] },
-    { id: 'gift', name: 'Подарок', paths: ['M20 12v10H4V12', 'M2 7h20v5H2z', 'M12 22V7', 'M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z', 'M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z'] },
-    { id: 'package', name: 'Посылка', paths: ['M16.5 9.4l-9-5.19', 'M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z', 'M3.27 6.96L12 12.01l8.73-5.05', 'M12 22.08V12'] },
-    { id: 'scissors', name: 'Ножницы', paths: ['M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 'M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 'M20 4L8.12 15.88', 'M14.47 14.48L20 20', 'M8.12 8.12L12 12'] },
-    { id: 'battery', name: 'Батарейка', paths: ['M2 7h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z', 'M22 11v2', 'M6 10v4M10 10v4M14 10v4'] },
-    { id: 'flame', name: 'Огонь', paths: ['M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'] },
-    { id: 'smile', name: 'Смайл', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M8 14s1.5 2 4 2 4-2 4-2', 'M9 9h.01M15 9h.01'] },
-    { id: 'flower', name: 'Цветок', paths: ['M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', 'M12 2a3 3 0 0 1 3 3c0 1.5-1.5 3-3 4-1.5-1-3-2.5-3-4a3 3 0 0 1 3-3z', 'M12 22a3 3 0 0 1-3-3c0-1.5 1.5-3 3-4 1.5 1 3 2.5 3 4a3 3 0 0 1-3 3z', 'M2 12a3 3 0 0 1 3-3c1.5 0 3 1.5 4 3-1 1.5-2.5 3-4 3a3 3 0 0 1-3-3z', 'M22 12a3 3 0 0 1-3 3c-1.5 0-3-1.5-4-3 1-1.5 2.5-3 4-3a3 3 0 0 1 3 3z'] },
-    { id: 'alert', name: 'Внимание', paths: ['M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z', 'M12 9v4', 'M12 17h.01'] },
-    { id: 'camera', name: 'Видеосъёмка', paths: ['M23 7l-7 5 7 5V7z', 'M1 5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'] },
-    { id: 'snowflake', name: 'Заморозка', paths: ['M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07'] },
-    { id: 'music', name: 'Музыка', paths: ['M9 18V5l12-2v13', 'M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', 'M18 13a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'] },
-    { id: 'crown', name: 'Корона', paths: ['M2 18h20L19 7l-4 5-3-7-3 7-4-5-3 11z', 'M2 21h20'] },
+    // === СМАЙЛЫ И ЭМОЦИИ ===
+    { id: 'smile', cat: 'smiles', name: 'Улыбка', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M8 14s1.5 2 4 2 4-2 4-2', 'M9 9h.01M15 9h.01'] },
+    { id: 'laugh', cat: 'smiles', name: 'Радость', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M8 13h8a4 4 0 0 1-8 0z', 'M9 9h.01M15 9h.01'] },
+    { id: 'wink', cat: 'smiles', name: 'Подмигивание', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M8 14s1.5 2 4 2 4-2 4-2', 'M9 9h.01', 'M14 9.5c.5-.8 1.5-.8 2 0'] },
+    { id: 'cool', cat: 'smiles', name: 'Крутой (очки)', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M6 9h5v3H6zM13 9h5v3h-5zM11 10h2', 'M9 16c1 .8 5 .8 6 0'] },
+    { id: 'heart-eyes', cat: 'smiles', name: 'Влюблённый', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M8 15s1.5 2 4 2 4-2 4-2', 'M7.5 9.5l1.5 1.5 1.5-1.5a1 1 0 0 0-1.5-1.3 1 1 0 0 0-1.5 1.3z', 'M13.5 9.5l1.5 1.5 1.5-1.5a1 1 0 0 0-1.5-1.3 1 1 0 0 0-1.5 1.3z'] },
+    { id: 'meh', cat: 'smiles', name: 'Спокойный', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M9 15h6', 'M9 9h.01M15 9h.01'] },
+    { id: 'sad', cat: 'smiles', name: 'Грустный', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M16 16s-1.5-2-4-2-4 2-4 2', 'M9 9h.01M15 9h.01'] },
+    { id: 'sleep', cat: 'smiles', name: 'Сонный', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M7 10c1 1 2 1 3 0M14 10c1 1 2 1 3 0', 'M10 16a2 2 0 1 0 4 0 2 2 0 1 0-4 0'] },
+    { id: 'angry', cat: 'smiles', name: 'Злой', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M16 16s-1.5-2-4-2-4 2-4 2', 'M7.5 8l3 1.5M16.5 8l-3 1.5', 'M9 10.5h.01M15 10.5h.01'] },
+    { id: 'thumbs-up', cat: 'smiles', name: 'Класс!', paths: ['M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3', 'M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3z'] },
+
+    // === ПРАЗДНИКИ ===
+    { id: 'gift', cat: 'holidays', name: 'Подарок', paths: ['M20 12v10H4V12', 'M2 7h20v5H2z', 'M12 22V7', 'M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z', 'M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z'] },
+    { id: 'tree', cat: 'holidays', name: 'Ёлка (НГ)', paths: ['M12 2L6 10h4l-5 7h5l-4 5h12l-4-5h5l-5-7h4L12 2z', 'M12 22v-3'] },
+    { id: 'snowflake', cat: 'holidays', name: 'Снежинка', paths: ['M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07', 'M9 4l3 3 3-3M9 20l3-3 3 3M4 9l3 3-3 3M20 9l-3 3 3 3'] },
+    { id: 'cake', cat: 'holidays', name: 'Торт (ДР)', paths: ['M4 13h16v8H4z', 'M4 17c2-1.5 4 1.5 6 0s4 1.5 6 0 2-1.5 4 0', 'M8 13V9M12 13V9M16 13V9', 'M8 6v1M12 6v1M16 6v1'] },
+    { id: 'balloon', cat: 'holidays', name: 'Шарик', paths: ['M12 2a7 8.5 0 1 0 0 17 7 8.5 0 1 0 0-17z', 'M12 19l-1.5 2h3L12 19z', 'M12 21c0 1.5 2 1.5 2 3'] },
+    { id: 'bell', cat: 'holidays', name: 'Колокольчик', paths: ['M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9', 'M13.73 21a2 2 0 0 1-3.46 0'] },
+    { id: 'wine', cat: 'holidays', name: 'Бокал', paths: ['M8 22h8M12 15v7', 'M6 3h12l-1.5 7.5a4.5 4.5 0 0 1-9 0L6 3z'] },
+    { id: 'mail', cat: 'holidays', name: 'Письмо', paths: ['M3 5h18v14H3z', 'M3 7l9 6 9-6'] },
+    { id: 'candle', cat: 'holidays', name: 'Свеча', paths: ['M9 11h6v11H9z', 'M12 3c-1.5 2-2 3.5-2 4.5a2 2 0 1 0 4 0c0-1-.5-2.5-2-4.5z'] },
+    { id: 'bowtie', cat: 'holidays', name: 'Бантик', paths: ['M12 12L4 7v10l8-5z', 'M12 12l8-5v10l-8-5z', 'M10.5 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0'] },
+
+    // === ЭСТЕТИКА И ПРИРОДА ===
+    { id: 'star', cat: 'nature', name: 'Звезда', paths: ['M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'] },
+    { id: 'heart', cat: 'nature', name: 'Сердце', paths: ['M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'] },
+    { id: 'sparkles', cat: 'nature', name: 'Искры', paths: ['M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2z', 'M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z'] },
+    { id: 'sun', cat: 'nature', name: 'Солнце', paths: ['M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z', 'M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42'] },
+    { id: 'moon', cat: 'nature', name: 'Луна', paths: ['M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z'] },
+    { id: 'cloud', cat: 'nature', name: 'Облако', paths: ['M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z'] },
+    { id: 'leaf', cat: 'nature', name: 'Лист / Специи', paths: ['M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z', 'M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'] },
+    { id: 'flower', cat: 'nature', name: 'Цветок', paths: ['M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', 'M12 2a3 3 0 0 1 3 3c0 1.5-1.5 3-3 4-1.5-1-3-2.5-3-4a3 3 0 0 1 3-3z', 'M12 22a3 3 0 0 1-3-3c0-1.5 1.5-3 3-4 1.5 1 3 2.5 3 4a3 3 0 0 1-3 3z', 'M2 12a3 3 0 0 1 3-3c1.5 0 3 1.5 4 3-1 1.5-2.5 3-4 3a3 3 0 0 1-3-3z', 'M22 12a3 3 0 0 1-3 3c-1.5 0-3-1.5-4-3 1-1.5 2.5-3 4-3a3 3 0 0 1 3 3z'] },
+    { id: 'butterfly', cat: 'nature', name: 'Бабочка', paths: ['M12 5v14', 'M12 11C9 5 3 4 3 9c0 3 3 4 5 4-2 1-4 3-2 6 2 2 5 0 6-4', 'M12 11c3-6 9-7 9-2 0 3-3 4-5 4 2 1 4 3 2 6-2 2-5 0-6-4'] },
+    { id: 'mountain', cat: 'nature', name: 'Горы', paths: ['M3 20l6-12 4 7 3-4 5 9H3z'] },
+    { id: 'flame', cat: 'nature', name: 'Огонь', paths: ['M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z'] },
+    { id: 'droplet', cat: 'nature', name: 'Капля воды', paths: ['M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z'] },
+    { id: 'crown', cat: 'nature', name: 'Корона', paths: ['M2 18h20L19 7l-4 5-3-7-3 7-4-5-3 11z', 'M2 21h20'] },
+    { id: 'gem', cat: 'nature', name: 'Алмаз', paths: ['M6 3h12l4 6-10 13L2 9l4-6z', 'M2 9h20M12 22L8 9l4-6 4 6-4 13'] },
+    { id: 'feather', cat: 'nature', name: 'Перо', paths: ['M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z', 'M16 8L2 22', 'M17.5 15H9'] },
+    { id: 'cross', cat: 'nature', name: 'Крест', paths: ['M12 2v20', 'M6 8h12'] },
+    { id: 'music', cat: 'nature', name: 'Музыка', paths: ['M9 18V5l12-2v13', 'M6 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6z', 'M18 13a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'] },
+    { id: 'plane', cat: 'nature', name: 'Самолёт', paths: ['M22 2L11 13', 'M22 2l-7 20-4-9-9-4 20-7z'] },
+
+    // === ДОМ И КУХНЯ ===
+    { id: 'coffee', cat: 'home', name: 'Кофе', paths: ['M18 8h1a4 4 0 0 1 0 8h-1', 'M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z', 'M6 1v3M10 1v3M14 1v3'] },
+    { id: 'home', cat: 'home', name: 'Дом', paths: ['M3 10.5L12 3l9 7.5', 'M5 9.5V21h14V9.5', 'M9 21v-6h6v6'] },
+    { id: 'paw', cat: 'home', name: 'Лапка питомца', paths: ['M12 13c-2.5 0-4.5 2-4.5 4.2 0 1.6 1.2 2.3 2.7 2.3h3.6c1.5 0 2.7-.7 2.7-2.3 0-2.2-2-4.2-4.5-4.2z', 'M6 11a1.6 2 0 1 0 0-4 1.6 2 0 1 0 0 4z', 'M18 11a1.6 2 0 1 0 0-4 1.6 2 0 1 0 0 4z', 'M10 8a1.5 2 0 1 0 0-4 1.5 2 0 1 0 0 4z', 'M14 8a1.5 2 0 1 0 0-4 1.5 2 0 1 0 0 4z'] },
+    { id: 'utensils', cat: 'home', name: 'Кухня', paths: ['M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2', 'M7 2v20', 'M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7'] },
+    { id: 'apple', cat: 'home', name: 'Фрукт / ЗОЖ', paths: ['M12 7c-3-2-7 0-7 5 0 5 3 9 5 9 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-4 5-9 0-5-4-7-7-5z', 'M12 7c0-2 1-4 3-4'] },
+    { id: 'bulb', cat: 'home', name: 'Идея / Лампа', paths: ['M9 18h6M10 22h4', 'M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z'] },
+    { id: 'key', cat: 'home', name: 'Ключ', paths: ['M7.5 15.5a4.5 4.5 0 1 1 3.9-6.7L22 8.8V12h-2v2h-2v-2h-5.6a4.5 4.5 0 0 1-4.9 3.5z'] },
+    { id: 'lock', cat: 'home', name: 'Замок', paths: ['M5 11h14v10H5z', 'M8 11V7a4 4 0 0 1 8 0v4'] },
+    { id: 'scissors', cat: 'home', name: 'Ножницы', paths: ['M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 'M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z', 'M20 4L8.12 15.88', 'M14.47 14.48L20 20', 'M8.12 8.12L12 12'] },
+    { id: 'bag', cat: 'home', name: 'Покупки', paths: ['M6 7h12l1 14H5L6 7z', 'M9 7V5a3 3 0 0 1 6 0v2'] },
+    { id: 'battery', cat: 'home', name: 'Батарейка', paths: ['M2 7h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z', 'M22 11v2', 'M6 10v4M10 10v4M14 10v4'] },
+
+    // === УЧЁБА, РАБОТА, OZON ===
+    { id: 'check-circle', cat: 'work', name: 'Галочка', paths: ['M22 11.08V12a10 10 0 1 1-5.93-9.14', 'M22 4L12 14.01l-3-3'] },
+    { id: 'clock', cat: 'work', name: 'Часы', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M12 6v6l4 2'] },
+    { id: 'calendar', cat: 'work', name: 'Календарь', paths: ['M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z', 'M16 2v4M8 2v4M3 10h18'] },
+    { id: 'book', cat: 'work', name: 'Книга', paths: ['M4 19.5A2.5 2.5 0 0 1 6.5 17H20', 'M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'] },
+    { id: 'pencil', cat: 'work', name: 'Карандаш', paths: ['M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z'] },
+    { id: 'grad', cat: 'work', name: 'Учёба / Диплом', paths: ['M2 10l10-5 10 5-10 5-10-5z', 'M6 12v5c3 3 9 3 12 0v-5', 'M22 10v6'] },
+    { id: 'target', cat: 'work', name: 'Цель', paths: ['M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z', 'M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z', 'M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z'] },
+    { id: 'zap', cat: 'work', name: 'Молния', paths: ['M13 2L3 14h9l-1 8 10-12h-9l1-8z'] },
+    { id: 'package', cat: 'work', name: 'Посылка', paths: ['M16.5 9.4l-9-5.19', 'M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z', 'M3.27 6.96L12 12.01l8.73-5.05', 'M12 22.08V12'] },
+    { id: 'truck', cat: 'work', name: 'Доставка', paths: ['M1 5h14v11H1z', 'M15 9h4l4 4v3h-8V9z', 'M5.5 18.5a2 2 0 1 0 0-4 2 2 0 1 0 0 4z', 'M18.5 18.5a2 2 0 1 0 0-4 2 2 0 1 0 0 4z'] },
+    { id: 'camera', cat: 'work', name: 'Видеосъёмка', paths: ['M23 7l-7 5 7 5V7z', 'M1 5h15a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H1a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z'] },
+    { id: 'shield', cat: 'work', name: 'Защита / Гарантия', paths: ['M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4z', 'M9 12l2 2 4-4'] },
+    { id: 'alert', cat: 'work', name: 'Внимание', paths: ['M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z', 'M12 9v4', 'M12 17h.01'] },
+    { id: 'pin', cat: 'work', name: 'Булавка', paths: ['M12 17v5', 'M9 3h6l-1 6 3 3v2H7v-2l3-3-1-6z'] },
+  ];
+
+  const KAOMOJI_SYMBOLS = [
+    '★', '☆', '♡', '♥', '✦', '✧', '❀', '✿', '☀', '☾', '✓', '✗', '→', '∞',
+    '(◕‿◕)', '(•‿•)', 'ʕ•ᴥ•ʔ', '(づ｡◕‿‿◕｡)づ', '☆*: .｡. o(≧▽≦)o .｡.:*☆', '★★★★★',
   ];
 
   function getIcon(id) {
@@ -1913,7 +2218,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   }
 
   global.StickerStudio = global.StickerStudio || {};
-  global.StickerStudio.Icons = { ICONS, getIcon, iconToSvgData };
+  global.StickerStudio.Icons = { ICONS, ICON_CATEGORIES, KAOMOJI_SYMBOLS, getIcon, iconToSvgData };
 })(window);
 
 
@@ -2608,7 +2913,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 // === renderer.js ===
 // Core Canvas 2D renderer for all sticker elements at any scale (screen or exact 203 DPI)
 (function (global) {
-  const { DOTS_PER_MM, FONT_FAMILIES } = global.StickerStudio.Constants;
+  const { DOTS_PER_MM, MAX_PRINT_WIDTH_MM, FONT_FAMILIES } = global.StickerStudio.Constants;
   const { getIcon } = global.StickerStudio.Icons;
   const { encodeQR } = global.StickerStudio.QR;
   const { drawBarcode } = global.StickerStudio.Barcode;
@@ -2722,6 +3027,150 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       lines.push(current);
     }
     return lines;
+  }
+
+  // Draws printable monochrome background pattern onto canvas
+  function renderBackgroundPattern(ctx, doc, pxPerMm) {
+    const pat = doc.bgPattern;
+    if (!pat || pat === 'none') return;
+    const w = doc.widthMm * pxPerMm;
+    const h = doc.heightMm * pxPerMm;
+    ctx.save();
+    ctx.fillStyle = '#000000';
+    ctx.strokeStyle = '#000000';
+
+    if (pat === 'dots') {
+      // Bullet Journal 4.5mm dot grid
+      const step = 4.5 * pxPerMm;
+      const r = Math.max(0.7, 0.22 * pxPerMm);
+      for (let y = step; y < h - 1.5 * pxPerMm; y += step) {
+        for (let x = step; x < w - 1.5 * pxPerMm; x += step) {
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    } else if (pat === 'grid') {
+      // Subtle dotted 5mm notebook grid
+      const step = 5 * pxPerMm;
+      ctx.lineWidth = Math.max(0.7, 0.16 * pxPerMm);
+      ctx.setLineDash([Math.max(1, 0.4 * pxPerMm), Math.max(1.5, 0.9 * pxPerMm)]);
+      for (let x = step; x < w - 1 * pxPerMm; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 2 * pxPerMm);
+        ctx.lineTo(x, h - 2 * pxPerMm);
+        ctx.stroke();
+      }
+      for (let y = step; y < h - 1 * pxPerMm; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(2 * pxPerMm, y);
+        ctx.lineTo(w - 2 * pxPerMm, y);
+        ctx.stroke();
+      }
+    } else if (pat === 'lines') {
+      // Ruled 6mm horizontal lines
+      const step = 6 * pxPerMm;
+      ctx.lineWidth = Math.max(0.8, 0.18 * pxPerMm);
+      ctx.setLineDash([Math.max(1, 0.6 * pxPerMm), Math.max(1.2, 0.8 * pxPerMm)]);
+      for (let y = step; y < h - 2 * pxPerMm; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(3 * pxPerMm, y);
+        ctx.lineTo(w - 3 * pxPerMm, y);
+        ctx.stroke();
+      }
+    } else if (pat === 'diagonal') {
+      // Retro diagonal hatch lines
+      const step = 5 * pxPerMm;
+      ctx.lineWidth = Math.max(0.7, 0.16 * pxPerMm);
+      ctx.setLineDash([Math.max(1, 0.5 * pxPerMm), Math.max(1.5, 1.2 * pxPerMm)]);
+      for (let d = -h; d < w + h; d += step) {
+        ctx.beginPath();
+        ctx.moveTo(d, 0);
+        ctx.lineTo(d + h, h);
+        ctx.stroke();
+      }
+    } else if (pat === 'stars-bg') {
+      // Tiny decorative sparkles/dots scattered deterministically
+      const step = 9 * pxPerMm;
+      let idx = 0;
+      for (let y = 4 * pxPerMm; y < h - 3 * pxPerMm; y += step) {
+        for (let x = 4 * pxPerMm; x < w - 3 * pxPerMm; x += step) {
+          idx++;
+          const ox = ((idx * 37) % 10 - 5) * 0.35 * pxPerMm;
+          const oy = ((idx * 53) % 10 - 5) * 0.35 * pxPerMm;
+          const cx = x + ox;
+          const cy = y + oy;
+          if (idx % 3 === 0) {
+            const s = 1.0 * pxPerMm;
+            ctx.lineWidth = Math.max(0.8, 0.22 * pxPerMm);
+            ctx.beginPath();
+            ctx.moveTo(cx - s, cy); ctx.lineTo(cx + s, cy);
+            ctx.moveTo(cx, cy - s); ctx.lineTo(cx, cy + s);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(cx, cy, Math.max(0.7, 0.25 * pxPerMm), 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+    }
+    ctx.restore();
+  }
+
+  // Helper: draw text along a circular arc (top or bottom) with automatic font-fit so it never overlaps stars or bottom arc
+  function drawArcText(ctx, text, cx, cy, radius, isBottom, baseFontPx, fontCss) {
+    const str = String(text || '').trim();
+    if (!str) return;
+    const maxAngle = Math.PI * 0.78; // 140 deg max -> leaves 20 deg clean gap around left/right stars!
+
+    ctx.save();
+    let fontPx = baseFontPx;
+    ctx.font = `700 ${fontPx}px ${fontCss}`;
+    const chars = Array.from(str);
+    let widths = chars.map((ch) => ctx.measureText(ch).width * 1.08);
+    let totalW = widths.reduce((a, b) => a + b, 0);
+    const maxArcLen = maxAngle * Math.max(8, radius);
+
+    if (totalW > maxArcLen && totalW > 0) {
+      fontPx = Math.max(4.5, fontPx * (maxArcLen / totalW));
+      ctx.font = `700 ${fontPx}px ${fontCss}`;
+      widths = chars.map((ch) => ctx.measureText(ch).width * 1.06);
+      totalW = widths.reduce((a, b) => a + b, 0);
+    }
+
+    const totalAngle = Math.min(maxAngle, totalW / Math.max(8, radius));
+    const scale = totalW > 0 ? totalAngle / totalW : 0;
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    if (!isBottom) {
+      let angle = -Math.PI / 2 - totalAngle / 2;
+      for (let i = 0; i < chars.length; i++) {
+        const charAngle = widths[i] * scale;
+        angle += charAngle / 2;
+        ctx.save();
+        ctx.translate(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+        ctx.rotate(angle + Math.PI / 2);
+        ctx.fillText(chars[i], 0, 0);
+        ctx.restore();
+        angle += charAngle / 2;
+      }
+    } else {
+      let angle = Math.PI / 2 + totalAngle / 2;
+      for (let i = 0; i < chars.length; i++) {
+        const charAngle = widths[i] * scale;
+        angle -= charAngle / 2;
+        ctx.save();
+        ctx.translate(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+        ctx.rotate(angle - Math.PI / 2);
+        ctx.fillText(chars[i], 0, 0);
+        ctx.restore();
+        angle -= charAngle / 2;
+      }
+    }
+    ctx.restore();
   }
 
   function renderElement(ctx, el, pxPerMm, onAsyncLoad) {
@@ -2957,6 +3406,112 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
             drawRoundedRect(ctx, x + inset, y + inset, w - inset * 2, h - inset * 2, Math.max(0, rad - inset * 0.5));
             ctx.stroke();
           }
+        } else if (shapeKind === 'ticket') {
+          // Ticket / Coupon frame with semicircular side notches
+          const notch = Math.min(h * 0.22, w * 0.12, 3.2 * pxPerMm);
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + w, y);
+          ctx.lineTo(x + w, y + h / 2 - notch);
+          ctx.arc(x + w, y + h / 2, notch, -Math.PI / 2, Math.PI / 2, true);
+          ctx.lineTo(x + w, y + h);
+          ctx.lineTo(x, y + h);
+          ctx.lineTo(x, y + h / 2 + notch);
+          ctx.arc(x, y + h / 2, notch, Math.PI / 2, -Math.PI / 2, true);
+          ctx.closePath();
+          if (el.filled) ctx.fill();
+          else ctx.stroke();
+        } else if (shapeKind === 'stamp') {
+          // Postage stamp scalloped/perforated border
+          const r = Math.max(1.2 * pxPerMm, Math.min(2.2 * pxPerMm, Math.min(w, h) * 0.08));
+          const step = r * 2.4;
+          const countX = Math.max(3, Math.floor((w - r * 2) / step));
+          const countY = Math.max(3, Math.floor((h - r * 2) / step));
+          const dx = (w - r * 2) / countX;
+          const dy = (h - r * 2) / countY;
+          ctx.beginPath();
+          ctx.moveTo(x + r, y + r);
+          for (let i = 0; i < countX; i++) {
+            ctx.arc(x + r + (i + 0.5) * dx, y + r, r * 0.72, Math.PI, 0, false);
+          }
+          for (let j = 0; j < countY; j++) {
+            ctx.arc(x + w - r, y + r + (j + 0.5) * dy, r * 0.72, -Math.PI / 2, Math.PI / 2, false);
+          }
+          for (let i = countX - 1; i >= 0; i--) {
+            ctx.arc(x + r + (i + 0.5) * dx, y + h - r, r * 0.72, 0, Math.PI, false);
+          }
+          for (let j = countY - 1; j >= 0; j--) {
+            ctx.arc(x + r, y + r + (j + 0.5) * dy, r * 0.72, Math.PI / 2, -Math.PI / 2, false);
+          }
+          ctx.closePath();
+          ctx.stroke();
+          // Inner thin frame
+          const ins = r * 1.35;
+          if (w > ins * 2 && h > ins * 2) {
+            ctx.lineWidth = Math.max(1, lw * 0.6);
+            ctx.strokeRect(x + ins, y + ins, w - ins * 2, h - ins * 2);
+          }
+        } else if (shapeKind === 'corners') {
+          // Vintage apothecary inverted concave corners
+          const c = Math.min(w * 0.16, h * 0.16, 4.2 * pxPerMm);
+          ctx.beginPath();
+          ctx.moveTo(x + c, y);
+          ctx.lineTo(x + w - c, y);
+          ctx.arc(x + w, y, c, Math.PI, Math.PI / 2, true);
+          ctx.lineTo(x + w, y + h - c);
+          ctx.arc(x + w, y + h, c, -Math.PI / 2, Math.PI, true);
+          ctx.lineTo(x + c, y + h);
+          ctx.arc(x, y + h, c, 0, -Math.PI / 2, true);
+          ctx.lineTo(x, y + c);
+          ctx.arc(x, y, c, Math.PI / 2, 0, true);
+          ctx.closePath();
+          if (el.filled) ctx.fill();
+          else ctx.stroke();
+        } else if (shapeKind === 'bracket') {
+          // Minimalist 4 corner viewfinder brackets
+          const len = Math.min(w * 0.24, h * 0.24, 6 * pxPerMm);
+          ctx.beginPath();
+          // TL
+          ctx.moveTo(x, y + len); ctx.lineTo(x, y); ctx.lineTo(x + len, y);
+          // TR
+          ctx.moveTo(x + w - len, y); ctx.lineTo(x + w, y); ctx.lineTo(x + w, y + len);
+          // BR
+          ctx.moveTo(x + w, y + h - len); ctx.lineTo(x + w, y + h); ctx.lineTo(x + w - len, y + h);
+          // BL
+          ctx.moveTo(x + len, y + h); ctx.lineTo(x, y + h); ctx.lineTo(x, y + h - len);
+          ctx.stroke();
+        } else if (shapeKind === 'shadow-box') {
+          // Neo-brutalist sticker card with hard black drop shadow
+          const sh = Math.max(1.5, 1.3 * pxPerMm);
+          const rad = (el.radiusMm ?? 1.5) * pxPerMm;
+          ctx.fillStyle = '#000000';
+          drawRoundedRect(ctx, x + sh, y + sh, w - sh, h - sh, rad);
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          drawRoundedRect(ctx, x, y, w - sh, h - sh, rad);
+          ctx.fill();
+          ctx.stroke();
+        } else if (shapeKind === 'speech-bubble') {
+          // Comic / Quote speech bubble
+          const tailH = Math.min(h * 0.22, 4.5 * pxPerMm);
+          const boxH = h - tailH;
+          const rad = Math.min((el.radiusMm ?? 2.5) * pxPerMm, boxH / 2, w / 2);
+          ctx.beginPath();
+          ctx.moveTo(x + rad, y);
+          ctx.lineTo(x + w - rad, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+          ctx.lineTo(x + w, y + boxH - rad);
+          ctx.quadraticCurveTo(x + w, y + boxH, x + w - rad, y + boxH);
+          ctx.lineTo(x + w * 0.35, y + boxH);
+          ctx.lineTo(x + w * 0.18, y + h);
+          ctx.lineTo(x + w * 0.22, y + boxH);
+          ctx.lineTo(x + rad, y + boxH);
+          ctx.quadraticCurveTo(x, y + boxH, x, y + boxH - rad);
+          ctx.lineTo(x, y + rad);
+          ctx.quadraticCurveTo(x, y, x + rad, y);
+          ctx.closePath();
+          if (el.filled) ctx.fill();
+          else ctx.stroke();
         } else {
           const rad = (el.radiusMm || 0) * pxPerMm;
           drawRoundedRect(ctx, x, y, w, h, rad);
@@ -3197,6 +3752,162 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
         drawBarcode(ctx, el, pxPerMm, getFontCss);
         break;
       }
+
+      case 'stamp': {
+        const style = el.stampStyle || 'round-double';
+        const lw = Math.max(1, (el.strokeWidthMm || 0.45) * pxPerMm);
+        const cx = x + w / 2;
+        const cy = y + h / 2;
+        const r = Math.min(w, h) / 2 - lw;
+        const fontCss = getFontCss(el.fontFamily || 'Montserrat');
+        const topText = (el.topText || '').toUpperCase();
+        const bottomText = (el.bottomText || '').toUpperCase();
+        const centerText = (el.centerText || '').toUpperCase();
+
+        ctx.strokeStyle = '#000000';
+        ctx.fillStyle = '#000000';
+        ctx.lineWidth = lw;
+
+        if (style === 'rect-approved') {
+          const rad = 1.6 * pxPerMm;
+          ctx.lineWidth = lw * 1.4;
+          drawRoundedRect(ctx, x + lw, y + lw, w - lw * 2, h - lw * 2, rad);
+          ctx.stroke();
+          const ins = Math.max(lw * 2.5, 1.3 * pxPerMm);
+          ctx.lineWidth = Math.max(1, lw * 0.7);
+          drawRoundedRect(ctx, x + ins, y + ins, w - ins * 2, h - ins * 2, Math.max(0, rad - 0.5));
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const mainFs = Math.min(h * 0.34, (el.fontSizeMm || 3.4) * pxPerMm);
+          ctx.font = `800 ${mainFs}px ${fontCss}`;
+          ctx.fillText(centerText || topText || 'ОДОБРЕНО', cx, bottomText ? cy - h * 0.1 : cy, w - ins * 2.4);
+          if (bottomText) {
+            ctx.font = `700 ${mainFs * 0.56}px ${fontCss}`;
+            ctx.fillText(bottomText, cx, cy + h * 0.24, w - ins * 2.4);
+          }
+        } else if (style === 'oval-stamp') {
+          const rx = w / 2 - lw;
+          const ry = h / 2 - lw;
+          const inset = Math.max(lw * 2.6, 1.4 * pxPerMm);
+          const irx = Math.max(4, rx - inset);
+          const iry = Math.max(4, ry - inset);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.lineWidth = Math.max(1, lw * 0.65);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, irx, iry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const fs = Math.min(iry * 0.36, (el.fontSizeMm || 2.5) * pxPerMm);
+          // Safe chord widths inside inner ellipse
+          const topMaxW = irx * 1.18;
+          const centerMaxW = irx * 1.56;
+          if (topText) {
+            ctx.font = `700 ${fs * 0.72}px ${fontCss}`;
+            ctx.fillText(topText, cx, cy - iry * 0.46, topMaxW);
+          }
+          ctx.font = `800 ${fs * 1.05}px ${fontCss}`;
+          ctx.fillText(centerText || '★', cx, cy, centerMaxW);
+          if (bottomText) {
+            ctx.font = `700 ${fs * 0.72}px ${fontCss}`;
+            ctx.fillText(bottomText, cx, cy + iry * 0.46, topMaxW);
+          }
+        } else if (style === 'starburst') {
+          const spikes = 18;
+          const outerR = r;
+          const innerR = r * 0.84;
+          ctx.beginPath();
+          for (let i = 0; i < spikes * 2; i++) {
+            const ang = (i * Math.PI) / spikes;
+            const rad = i % 2 === 0 ? outerR : innerR;
+            const px = cx + Math.cos(ang) * rad;
+            const py = cy + Math.sin(ang) * rad;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.stroke();
+          ctx.lineWidth = Math.max(1, lw * 0.65);
+          ctx.beginPath();
+          ctx.arc(cx, cy, innerR * 0.88, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const fs = Math.min(r * 0.32, (el.fontSizeMm || 2.8) * pxPerMm);
+          ctx.font = `800 ${fs}px ${fontCss}`;
+          const lines = (centerText || topText || '100%').split('\n');
+          const lh = fs * 1.15;
+          const sy = cy - ((lines.length - 1) * lh) / 2;
+          lines.forEach((ln, idx) => ctx.fillText(ln, cx, sy + idx * lh, innerR * 1.55));
+        } else {
+          // Circular stamps: round-double | round-gear | round-dashed
+          if (style === 'round-gear') {
+            const teeth = 28;
+            ctx.beginPath();
+            for (let i = 0; i < teeth * 2; i++) {
+              const ang = (i * Math.PI) / teeth;
+              const rad = i % 2 === 0 ? r : r * 0.92;
+              const px = cx + Math.cos(ang) * rad;
+              const py = cy + Math.sin(ang) * rad;
+              if (i === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.stroke();
+          } else {
+            ctx.lineWidth = lw * 1.25;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // Inner ring(s)
+          const midR = r * 0.86;
+          const innerR = r * 0.56;
+          ctx.save();
+          ctx.lineWidth = Math.max(1, lw * 0.7);
+          if (style === 'round-dashed') ctx.setLineDash([pxPerMm * 1.1, pxPerMm * 0.9]);
+          ctx.beginPath();
+          ctx.arc(cx, cy, midR, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, innerR, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // Arc top & bottom text (auto-fitted to 140 deg so it never overlaps stars)
+          const arcR = (midR + innerR) / 2;
+          const arcFs = Math.max(5.5, Math.min((midR - innerR) * 0.66, (el.fontSizeMm || 2.1) * pxPerMm));
+          drawArcText(ctx, topText, cx, cy, arcR, false, arcFs, fontCss);
+          drawArcText(ctx, bottomText, cx, cy, arcR, true, arcFs, fontCss);
+
+          // Side stars
+          if (topText || bottomText) {
+            ctx.font = `700 ${arcFs * 0.8}px ${fontCss}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('★', cx - arcR, cy);
+            ctx.fillText('★', cx + arcR, cy);
+          }
+
+          // Center text (supports \n, safely padded inside innerR)
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const cLines = (centerText || '★').split('\n');
+          const cFs = Math.min(innerR * 0.48, (el.fontSizeMm || 2.4) * pxPerMm * 1.05);
+          ctx.font = `800 ${cFs}px ${fontCss}`;
+          const cLh = cFs * 1.18;
+          const cStartY = cy - ((cLines.length - 1) * cLh) / 2;
+          cLines.forEach((ln, idx) => ctx.fillText(ln, cx, cStartY + idx * cLh, innerR * 1.58));
+        }
+        break;
+      }
     }
     ctx.restore();
   }
@@ -3222,6 +3933,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       const offY = (doc.printer.offsetYMm || 0) * DOTS_PER_MM;
       ctx.translate(offX, offY);
     }
+    renderBackgroundPattern(ctx, doc, DOTS_PER_MM);
     for (const el of doc.elements) {
       renderElement(ctx, el, DOTS_PER_MM, opts.onAsyncLoad);
     }
@@ -3235,24 +3947,65 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       !!doc.printer.invert
     );
 
+    let finalBits = bits;
+    let finalW = widthDots;
+    let finalH = heightDots;
+    let printWidthMm = doc.widthMm;
+    let printHeightMm = doc.heightMm;
+    let rotated90 = false;
+
+    // Auto-rotate landscape labels (e.g. 120x75, 80x58) by 90 deg CW for XP-365B 76mm print head!
+    if (
+      opts.forPrint &&
+      doc.widthMm > MAX_PRINT_WIDTH_MM &&
+      doc.heightMm <= MAX_PRINT_WIDTH_MM &&
+      doc.printer.autoRotateLandscape !== false
+    ) {
+      const rotW = heightDots;
+      const rotH = widthDots;
+      const rotBits = new Uint8Array(rotW * rotH);
+      for (let y = 0; y < heightDots; y++) {
+        const srcRow = y * widthDots;
+        const dstCol = heightDots - 1 - y;
+        for (let x = 0; x < widthDots; x++) {
+          rotBits[x * rotW + dstCol] = bits[srcRow + x];
+        }
+      }
+      finalBits = rotBits;
+      finalW = rotW;
+      finalH = rotH;
+      printWidthMm = doc.heightMm;
+      printHeightMm = doc.widthMm;
+      rotated90 = true;
+    }
+
     const monoCanvas = document.createElement('canvas');
-    monoCanvas.width = widthDots;
-    monoCanvas.height = heightDots;
+    monoCanvas.width = finalW;
+    monoCanvas.height = finalH;
     const mctx = monoCanvas.getContext('2d');
     const monoImg = monoBitsToImageData(
-      bits,
-      widthDots,
-      heightDots,
+      finalBits,
+      finalW,
+      finalH,
       opts.inkColor || '#000000',
       opts.bgColor !== undefined ? opts.bgColor : '#ffffff'
     );
     mctx.putImageData(monoImg, 0, 0);
 
-    return { canvas: monoCanvas, bits, widthDots, heightDots };
+    return {
+      canvas: monoCanvas,
+      bits: finalBits,
+      widthDots: finalW,
+      heightDots: finalH,
+      printWidthMm,
+      printHeightMm,
+      rotated90,
+    };
   }
 
   global.StickerStudio = global.StickerStudio || {};
   global.StickerStudio.Renderer = {
+    renderBackgroundPattern,
     renderElement,
     renderDocumentAt203DPI,
     getFontCss,
@@ -3589,14 +4342,15 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
   // 1. Exact 203 DPI 1-bit PNG
   function exportPng203DPI(doc) {
-    const { canvas } = renderDocumentAt203DPI(doc, {
+    const res = renderDocumentAt203DPI(doc, {
       applyCalibration: true,
+      forPrint: true,
       inkColor: '#000000',
       bgColor: '#ffffff',
     });
-    canvas.toBlob((blob) => {
+    res.canvas.toBlob((blob) => {
       if (blob) {
-        triggerDownload(blob, `${sanitizeFilename(doc.name)}_${doc.widthMm}x${doc.heightMm}mm_203dpi.png`);
+        triggerDownload(blob, `${sanitizeFilename(doc.name)}_${res.printWidthMm}x${res.printHeightMm}mm_203dpi.png`);
       }
     }, 'image/png');
   }
@@ -3618,16 +4372,19 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       byteLen += u8.length;
     }
 
-    // Prepare unique rendered bitmaps per job
+    // Prepare unique rendered bitmaps per job (with auto-rotate 90° for landscape XP-365B labels)
     const renderedJobs = jobs.map((job) => {
       const res = renderDocumentAt203DPI(job.doc, {
         applyCalibration: true,
+        forPrint: true,
         inkColor: '#000000',
         bgColor: '#ffffff',
       });
       const packed = packBitsZeroIsBlack(res.bits, res.widthDots, res.heightDots);
       return {
         doc: job.doc,
+        printWidthMm: res.printWidthMm,
+        printHeightMm: res.printHeightMm,
         copies: Math.max(1, parseInt(job.copies, 10) || 1),
         widthDots: res.widthDots,
         heightDots: res.heightDots,
@@ -3694,8 +4451,8 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
     // Pages & Content Streams
     pageRecords.forEach((p) => {
-      const ptW = ((p.rj.doc.widthMm * 72) / 25.4).toFixed(3);
-      const ptH = ((p.rj.doc.heightMm * 72) / 25.4).toFixed(3);
+      const ptW = ((p.rj.printWidthMm * 72) / 25.4).toFixed(3);
+      const ptH = ((p.rj.printHeightMm * 72) / 25.4).toFixed(3);
       const streamStr = `q\n${ptW} 0 0 ${ptH} 0 0 cm\n/Im0 Do\nQ\n`;
       const streamBytes = encoder.encode(streamStr);
 
@@ -3762,6 +4519,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       const copies = Math.max(1, parseInt(job.copies, 10) || 1);
       const res = renderDocumentAt203DPI(doc, {
         applyCalibration: true,
+        forPrint: true,
         inkColor: '#000000',
         bgColor: '#ffffff',
       });
@@ -3772,7 +4530,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       const direction = doc.printer.direction ?? 1;
 
       const header =
-        `SIZE ${doc.widthMm} mm, ${doc.heightMm} mm\r\n` +
+        `SIZE ${res.printWidthMm} mm, ${res.printHeightMm} mm\r\n` +
         `GAP ${gap} mm, 0 mm\r\n` +
         `DIRECTION ${direction},0\r\n` +
         `REFERENCE 0,0\r\n` +
@@ -3806,25 +4564,31 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   // 4. Print via standard Windows Driver with exact physical millimeter sizing
   function printViaWindowsDriver(jobs) {
     if (!jobs || !jobs.length) return;
-    const firstDoc = jobs[0].doc;
+    let firstW = jobs[0].doc.widthMm;
+    let firstH = jobs[0].doc.heightMm;
     const pagesHtml = [];
 
-    for (const job of jobs) {
+    jobs.forEach((job, idx) => {
       const res = renderDocumentAt203DPI(job.doc, {
         applyCalibration: true,
+        forPrint: true,
         inkColor: '#000000',
         bgColor: '#ffffff',
       });
+      if (idx === 0) {
+        firstW = res.printWidthMm;
+        firstH = res.printHeightMm;
+      }
       const dataUrl = res.canvas.toDataURL('image/png');
       const copies = Math.max(1, parseInt(job.copies, 10) || 1);
       for (let i = 0; i < copies; i++) {
         pagesHtml.push(
-          `<div class="label-page" style="width:${job.doc.widthMm}mm;height:${job.doc.heightMm}mm;">` +
-            `<img src="${dataUrl}" style="width:${job.doc.widthMm}mm;height:${job.doc.heightMm}mm;" />` +
+          `<div class="label-page" style="width:${res.printWidthMm}mm;height:${res.printHeightMm}mm;">` +
+            `<img src="${dataUrl}" style="width:${res.printWidthMm}mm;height:${res.printHeightMm}mm;" />` +
             `</div>`
         );
       }
-    }
+    });
 
     const html = `<!DOCTYPE html>
 <html lang="ru">
@@ -3833,7 +4597,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 <title>Печать XP-365B</title>
 <style>
   @page {
-    size: ${firstDoc.widthMm}mm ${firstDoc.heightMm}mm;
+    size: ${firstW}mm ${firstH}mm;
     margin: 0;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -4339,28 +5103,36 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
 
 // === state.js ===
-// Application state, undo/redo history, saved user designs & batch print queue
+// Application state: multi-page sticker project (1..N stickers), undo/redo, saved designs & batch queue
 (function (global) {
   const { uid } = global.StickerStudio.Constants;
   const { cloneTemplateDoc } = global.StickerStudio.Templates;
 
-  const STORAGE_KEY_CURRENT = 'xp365b_studio_current_v1';
+  const STORAGE_KEY_PROJECT = 'xp365b_studio_project_v2';
+  const STORAGE_KEY_CURRENT_OLD = 'xp365b_studio_current_v1';
   const STORAGE_KEY_SAVED = 'xp365b_studio_saved_v1';
 
   const state = {
-    doc: null,
+    pages: [], // Array of sticker docs in the current project!
+    currentPageIndex: 0,
+    get doc() {
+      return this.pages[this.currentPageIndex] || this.pages[0];
+    },
+    set doc(val) {
+      this.pages[this.currentPageIndex] = val;
+    },
     selectedId: null,
-    zoom: 1, // multiplier over base display px/mm (base = 5 px/mm)
+    zoom: 1,
     basePxPerMm: 5.5,
     thermalPreview: false,
     showGrid: true,
     showSafeMargin: true,
     snapToGrid: true,
-    activeLeftTab: 'templates', // 'templates' | 'elements' | 'layers' | 'saved'
+    activeLeftTab: 'templates',
     history: [],
     historyIndex: -1,
     savedDesigns: [],
-    batchQueue: [], // [{ id, name, doc, copies }]
+    batchQueue: [],
   };
 
   const listeners = new Set();
@@ -4380,10 +5152,14 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
   function persistCurrent() {
     try {
-      localStorage.setItem(STORAGE_KEY_CURRENT, JSON.stringify(state.doc));
-    } catch (e) {
-      // Ignore quota errors
-    }
+      localStorage.setItem(
+        STORAGE_KEY_PROJECT,
+        JSON.stringify({
+          pages: state.pages,
+          currentPageIndex: state.currentPageIndex,
+        })
+      );
+    } catch (e) {}
   }
 
   function loadSavedDesigns() {
@@ -4398,31 +5174,45 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   function persistSavedDesigns() {
     try {
       localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(state.savedDesigns));
-    } catch (e) {
-      // Ignore
-    }
+    } catch (e) {}
   }
 
   function pushHistory() {
-    const snap = deepClone(state.doc);
+    const snap = deepClone({ pages: state.pages, currentPageIndex: state.currentPageIndex });
     state.history = state.history.slice(0, state.historyIndex + 1);
     state.history.push(snap);
-    if (state.history.length > 50) state.history.shift();
+    if (state.history.length > 40) state.history.shift();
     state.historyIndex = state.history.length - 1;
     persistCurrent();
   }
 
   function initState() {
     loadSavedDesigns();
-    let loaded = null;
+    let loadedPages = null;
+    let loadedIdx = 0;
     try {
-      const raw = localStorage.getItem(STORAGE_KEY_CURRENT);
-      if (raw) loaded = JSON.parse(raw);
+      const rawProj = localStorage.getItem(STORAGE_KEY_PROJECT);
+      if (rawProj) {
+        const parsed = JSON.parse(rawProj);
+        if (parsed && Array.isArray(parsed.pages) && parsed.pages.length) {
+          loadedPages = parsed.pages;
+          loadedIdx = Math.min(parsed.currentPageIndex || 0, loadedPages.length - 1);
+        }
+      }
+      if (!loadedPages) {
+        const rawOld = localStorage.getItem(STORAGE_KEY_CURRENT_OLD);
+        if (rawOld) {
+          const oldDoc = JSON.parse(rawOld);
+          if (oldDoc && oldDoc.elements) loadedPages = [oldDoc];
+        }
+      }
     } catch (e) {
-      loaded = null;
+      loadedPages = null;
     }
-    state.doc = loaded && loaded.elements ? loaded : cloneTemplateDoc('tpl_weekly_75x120');
-    state.history = [deepClone(state.doc)];
+
+    state.pages = loadedPages || [cloneTemplateDoc('tpl_weekly_75x120')];
+    state.currentPageIndex = loadedIdx;
+    state.history = [deepClone({ pages: state.pages, currentPageIndex: state.currentPageIndex })];
     state.historyIndex = 0;
   }
 
@@ -4434,7 +5224,63 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   }
 
   function loadDoc(newDoc) {
-    state.doc = deepClone(newDoc);
+    // Replaces current page with loaded doc (or loads entire multi-page project if newDoc.pages exists)
+    if (newDoc && Array.isArray(newDoc.pages) && newDoc.pages.length) {
+      state.pages = deepClone(newDoc.pages);
+      state.currentPageIndex = 0;
+    } else {
+      state.pages[state.currentPageIndex] = deepClone(newDoc);
+    }
+    state.selectedId = null;
+    pushHistory();
+    notify();
+  }
+
+  // ==================== MULTI-PAGE PROJECT OPERATIONS ====================
+  function switchPage(idx) {
+    if (idx < 0 || idx >= state.pages.length) return;
+    state.currentPageIndex = idx;
+    state.selectedId = null;
+    persistCurrent();
+    notify();
+  }
+
+  function addBlankPage() {
+    const cur = state.doc;
+    const nextNum = state.pages.length + 1;
+    const blank = {
+      name: `Этикетка ${nextNum}`,
+      widthMm: cur.widthMm,
+      heightMm: cur.heightMm,
+      gapMm: cur.gapMm ?? 2,
+      paperTheme: cur.paperTheme || 'white',
+      printer: deepClone(cur.printer),
+      elements: [],
+    };
+    state.pages.push(blank);
+    state.currentPageIndex = state.pages.length - 1;
+    state.selectedId = null;
+    pushHistory();
+    notify();
+  }
+
+  function duplicateCurrentPage() {
+    const copy = deepClone(state.doc);
+    copy.name = `${copy.name.replace(/\s*#\d+$/, '')} #${state.pages.length + 1}`;
+    copy.elements = copy.elements.map((el) => Object.assign({}, el, { id: uid(el.type) }));
+    state.pages.splice(state.currentPageIndex + 1, 0, copy);
+    state.currentPageIndex = state.currentPageIndex + 1;
+    state.selectedId = null;
+    pushHistory();
+    notify();
+  }
+
+  function deletePage(idx) {
+    if (state.pages.length <= 1) return;
+    state.pages.splice(idx, 1);
+    if (state.currentPageIndex >= state.pages.length) {
+      state.currentPageIndex = state.pages.length - 1;
+    }
     state.selectedId = null;
     pushHistory();
     notify();
@@ -4443,7 +5289,9 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   function undo() {
     if (state.historyIndex > 0) {
       state.historyIndex--;
-      state.doc = deepClone(state.history[state.historyIndex]);
+      const snap = deepClone(state.history[state.historyIndex]);
+      state.pages = snap.pages;
+      state.currentPageIndex = Math.min(snap.currentPageIndex || 0, state.pages.length - 1);
       if (state.selectedId && !state.doc.elements.some((e) => e.id === state.selectedId)) {
         state.selectedId = null;
       }
@@ -4455,7 +5303,9 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   function redo() {
     if (state.historyIndex < state.history.length - 1) {
       state.historyIndex++;
-      state.doc = deepClone(state.history[state.historyIndex]);
+      const snap = deepClone(state.history[state.historyIndex]);
+      state.pages = snap.pages;
+      state.currentPageIndex = Math.min(snap.currentPageIndex || 0, state.pages.length - 1);
       persistCurrent();
       notify();
     }
@@ -4570,6 +5420,10 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     notify,
     mutateDoc,
     loadDoc,
+    switchPage,
+    addBlankPage,
+    duplicateCurrentPage,
+    deletePage,
     undo,
     redo,
     selectElement,
@@ -4603,9 +5457,9 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     clamp,
     roundMm,
   } = global.StickerStudio.Constants;
-  const { ICONS, iconToSvgData } = global.StickerStudio.Icons;
+  const { ICONS, ICON_CATEGORIES, KAOMOJI_SYMBOLS, iconToSvgData } = global.StickerStudio.Icons;
   const { analyzeScannability } = global.StickerStudio.Barcode;
-  const { renderElement, renderDocumentAt203DPI } = global.StickerStudio.Renderer;
+  const { renderBackgroundPattern, renderElement, renderDocumentAt203DPI } = global.StickerStudio.Renderer;
   const { buildNoteStickerDocs } = global.StickerStudio.Notes;
   const {
     exportPng203DPI,
@@ -4623,6 +5477,10 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     notify,
     mutateDoc,
     loadDoc,
+    switchPage,
+    addBlankPage,
+    duplicateCurrentPage,
+    deletePage,
     undo,
     redo,
     selectElement,
@@ -4776,6 +5634,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     } else {
       // Crisp vector preview
       ctx.save();
+      renderBackgroundPattern(ctx, doc, pxPerMm);
       for (const el of doc.elements) {
         renderElement(ctx, el, pxPerMm, renderCanvas);
       }
@@ -5492,7 +6351,20 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     zoomReadout.textContent = `${Math.round(state.zoom * 100)}%`;
 
     thermalBtn.classList.toggle('active', state.thermalPreview);
-    widthWarning.classList.toggle('hidden', doc.widthMm <= MAX_PRINT_WIDTH_MM);
+    // Only warn if BOTH width and height exceed XP-365B 76mm print width;
+    // if width > 76 and height <= 76, it auto-rotates 90 deg for printing!
+    const bothTooWide = doc.widthMm > MAX_PRINT_WIDTH_MM && doc.heightMm > MAX_PRINT_WIDTH_MM;
+    const autoLandscape = doc.widthMm > MAX_PRINT_WIDTH_MM && doc.heightMm <= MAX_PRINT_WIDTH_MM;
+    if (bothTooWide) {
+      widthWarning.textContent = '⚠ Обе стороны этикетки больше 76 мм — края могут быть обрезаны на XP-365B!';
+      widthWarning.classList.remove('hidden', 'info-mode');
+    } else if (autoLandscape) {
+      widthWarning.textContent = `↻ Горизонтальный режим (${doc.widthMm}×${doc.heightMm} мм) — при печати на XP-365B автоматически повернётся на 90° под рулон ${doc.heightMm}×${doc.widthMm} мм`;
+      widthWarning.classList.remove('hidden');
+      widthWarning.classList.add('info-mode');
+    } else {
+      widthWarning.classList.add('hidden');
+    }
 
     document.querySelectorAll('.paper-swatch').forEach((s) => {
       s.classList.toggle('active', s.dataset.paper === (doc.paperTheme || 'white'));
@@ -5584,10 +6456,21 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       addElement({ type: 'checklist', x: 4, y: Math.max(4, cy - 14), w: Math.max(20, w - 8), h: Math.min(32, h - 8), rowCount: 5, items: ['Задача 1', 'Задача 2', '', '', ''], checkboxStyle: 'square', boxSizeMm: 3, showLines: true, lineStyle: 'dotted', fontFamily: 'Inter', fontSizeMm: 2.6 });
     } else if (kind === 'grid') {
       addElement({ type: 'grid', x: 4, y: Math.max(4, cy - 16), w: Math.max(24, w - 8), h: Math.min(36, h - 8), rows: 5, cols: 3, showHeaderRow: true, showHeaderCol: true, invertHeader: true, headerRowMm: 5.5, headerColMm: 12, colHeaders: ['1', '2', '3'], rowHeaders: ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ'], borderWidthMm: 0.35, radiusMm: 1, fontFamily: 'Inter', fontSizeMm: 2.4, cellStyle: 'empty' });
-    } else if (kind === 'rect') {
-      addElement({ type: 'shape', shapeKind: 'rect', x: 2.5, y: 2.5, w: Math.max(10, w - 5), h: Math.max(10, h - 5), strokeWidthMm: 0.45, radiusMm: 2, filled: false });
-    } else if (kind === 'double-frame') {
-      addElement({ type: 'shape', shapeKind: 'double-frame', x: 2.5, y: 2.5, w: Math.max(10, w - 5), h: Math.max(10, h - 5), strokeWidthMm: 0.45, radiusMm: 2 });
+    } else if (['rect', 'double-frame', 'ticket', 'stamp', 'corners', 'bracket', 'shadow-box', 'speech-bubble', 'circle'].includes(kind)) {
+      const isBubble = kind === 'speech-bubble';
+      const isCircle = kind === 'circle';
+      const sz = isCircle ? Math.min(w - 6, h - 6, 26) : null;
+      addElement({
+        type: 'shape',
+        shapeKind: kind,
+        x: isCircle ? roundMm((w - sz) / 2) : 2.5,
+        y: isCircle ? roundMm((h - sz) / 2) : isBubble ? Math.max(3, roundMm(cy - 12)) : 2.5,
+        w: isCircle ? sz : Math.max(10, w - 5),
+        h: isCircle ? sz : isBubble ? Math.min(24, h - 6) : Math.max(10, h - 5),
+        strokeWidthMm: 0.45,
+        radiusMm: kind === 'rect' || kind === 'shadow-box' ? 2 : kind === 'speech-bubble' ? 2.5 : 1.5,
+        filled: false,
+      });
     } else if (kind === 'divider') {
       addElement({ type: 'divider', dividerKind: 'dashed', x: 4, y: cy - 1, w: Math.max(14, w - 8), h: 3, strokeWidthMm: 0.35 });
     } else if (kind === 'retrowin') {
@@ -5604,7 +6487,23 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     }
   }
 
+  const STAMP_PRESETS = [
+    { label: '🎅 Дед Мороз', stampStyle: 'round-gear', topText: 'ОДОБРЕНО ДЕДОМ МОРОЗОМ', centerText: 'ПОЧТА\nСЕВЕРА', bottomText: 'СПЕЦДОСТАВКА', rotation: -8 },
+    { label: '♡ С любовью', stampStyle: 'round-double', topText: 'СДЕЛАНО С ЛЮБОВЬЮ', centerText: '100%\nРУЧНАЯ', bottomText: 'ДЛЯ ТЕБЯ', rotation: 0 },
+    { label: '✓ Одобрено!', stampStyle: 'rect-approved', topText: '', centerText: 'ОДОБРЕНО!', bottomText: 'ПРОВЕРЕНО КАЧЕСТВОМ', rotation: -12, rect: true },
+    { label: '📦 Снято видео', stampStyle: 'rect-approved', topText: '', centerText: 'СНЯТО НА ВИДЕО', bottomText: 'СБОРКА ЗАКАЗА OZON', rotation: 0, rect: true },
+    { label: '✉ Почтовый', stampStyle: 'round-dashed', topText: 'СПАСИБО ЗА ЗАКАЗ', centerText: '★★★★★', bottomText: 'ЖДЁМ ВАС СНОВА', rotation: 6 },
+    { label: '⚡ На удачу', stampStyle: 'starburst', topText: '', centerText: 'ЗАРЯЖЕНО\nНА УДАЧУ', bottomText: '', rotation: -6 },
+    { label: '🌿 Аптечка души', stampStyle: 'oval-stamp', topText: 'АПТЕЧКА ДУШИ', centerText: 'СПОКОЙСТВИЕ', bottomText: 'РЕЦЕПТ №01', rotation: 0, oval: true },
+    { label: '🔒 Секретно', stampStyle: 'rect-approved', topText: '', centerText: 'СЕКРЕТНО!', bottomText: 'НЕ ВСКРЫВАТЬ ДО 31.12', rotation: -10, rect: true },
+    { label: '☕ Отдых', stampStyle: 'round-double', topText: 'ОФИЦИАЛЬНОЕ РАЗРЕШЕНИЕ', centerText: 'ОТДЫХАТЬ', bottomText: 'БЕЗ ЧУВСТВА ВИНЫ', rotation: 0 },
+    { label: '👑 Любимой', stampStyle: 'round-gear', topText: 'САМОЙ ЛУЧШЕЙ', centerText: '♡ 100% ♡', bottomText: 'С ТЕПЛОМ', rotation: -5 },
+  ];
+
+  let activeIconCat = 'all';
+
   function renderElementsTab() {
+    const filteredIcons = activeIconCat === 'all' ? ICONS : ICONS.filter((ic) => ic.cat === activeIconCat);
     leftContent.innerHTML = `
       <div class="cat-heading">Основные блоки</div>
       <div class="el-grid">
@@ -5612,26 +6511,85 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
         <button class="el-add-btn" data-add="badge"><span class="el-add-icon">⬛</span>Плашка</button>
         <button class="el-add-btn" data-add="checklist"><span class="el-add-icon">☑</span>Чек-лист</button>
         <button class="el-add-btn" data-add="grid"><span class="el-add-icon">▦</span>Таблица / Сетка</button>
-        <button class="el-add-btn" data-add="rect"><span class="el-add-icon">▢</span>Рамка</button>
-        <button class="el-add-btn" data-add="double-frame"><span class="el-add-icon">▣</span>Двойная рамка</button>
         <button class="el-add-btn" data-add="divider"><span class="el-add-icon">✂</span>Разделитель</button>
         <button class="el-add-btn" data-add="retrowin"><span class="el-add-icon">🗔</span>Окно Win95</button>
         <button class="el-add-btn" data-add="qrcode"><span class="el-add-icon">⊞</span>QR-код</button>
         <button class="el-add-btn" data-add="barcode"><span class="el-add-icon">|||</span>Штрихкод Ozon</button>
-        <button class="el-add-btn" data-add="image"><span class="el-add-icon">🖼</span>Картинка</button>
+        <button class="el-add-btn" data-add="image" style="grid-column:span 2;"><span class="el-add-icon">🖼</span>Загрузить картинку (авто ч/б)</button>
       </div>
-      <div class="cat-heading">Векторные иконки (чёткие 203 DPI)</div>
+
+      <div class="cat-heading">Фигурные рамки и формы</div>
+      <div class="el-grid">
+        <button class="el-add-btn el-btn-sm" data-add="rect"><span class="el-add-icon">▢</span>Обычная</button>
+        <button class="el-add-btn el-btn-sm" data-add="double-frame"><span class="el-add-icon">▣</span>Двойная</button>
+        <button class="el-add-btn el-btn-sm" data-add="ticket"><span class="el-add-icon">🎟</span>Билет / Купон</button>
+        <button class="el-add-btn el-btn-sm" data-add="stamp"><span class="el-add-icon">❖</span>Почтовая марка</button>
+        <button class="el-add-btn el-btn-sm" data-add="corners"><span class="el-add-icon">✧</span>Винтаж уголки</button>
+        <button class="el-add-btn el-btn-sm" data-add="bracket"><span class="el-add-icon">⌜⌟</span>Уголки-рамка</button>
+        <button class="el-add-btn el-btn-sm" data-add="shadow-box"><span class="el-add-icon">❐</span>Стикер с тенью</button>
+        <button class="el-add-btn el-btn-sm" data-add="speech-bubble"><span class="el-add-icon">💬</span>Облачко речи</button>
+        <button class="el-add-btn el-btn-sm" data-add="circle" style="grid-column:span 2;"><span class="el-add-icon">◯</span>Круг / Овал</button>
+      </div>
+
+      <div class="cat-heading">Печати и штампы (текст редактируется!)</div>
+      <div class="el-grid">
+        ${STAMP_PRESETS.map((st, idx) => `<button class="el-add-btn el-btn-sm" data-stamp-idx="${idx}">${st.label}</button>`).join('')}
+      </div>
+
+      <div class="cat-heading">Иконки и смайлы (${filteredIcons.length})</div>
+      <div class="icon-cat-pills">
+        ${ICON_CATEGORIES.map((c) => `<button class="cat-pill ${activeIconCat === c.id ? 'active' : ''}" data-icat="${c.id}">${c.label}</button>`).join('')}
+      </div>
       <div class="icon-grid">
-        ${ICONS.map((ic) => `<button class="icon-pick-btn" data-icon="${ic.id}" title="${ic.name}">${iconToSvgData(ic, 1.9)}</button>`).join('')}
+        ${filteredIcons.map((ic) => `<button class="icon-pick-btn" data-icon="${ic.id}" title="${ic.name}">${iconToSvgData(ic, 1.9)}</button>`).join('')}
+      </div>
+
+      <div class="cat-heading" style="margin-top:14px;">Символы и каомодзи (1 клик)</div>
+      <div class="kaomoji-grid">
+        ${KAOMOJI_SYMBOLS.map((sym) => `<button class="kaomoji-btn" data-sym="${sym.replace(/"/g, '&quot;')}">${sym}</button>`).join('')}
       </div>
     `;
 
-    leftContent.querySelectorAll('.el-add-btn').forEach((btn) => {
+    leftContent.querySelectorAll('.el-add-btn[data-add]').forEach((btn) => {
       btn.addEventListener('click', () => {
         addNewElementByKind(btn.dataset.add);
         if (isMobileLayout() && btn.dataset.add !== 'image') closeMobileDrawers();
       });
     });
+
+    leftContent.querySelectorAll('[data-stamp-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pr = STAMP_PRESETS[parseInt(btn.dataset.stampIdx, 10)];
+        const w = state.doc.widthMm;
+        const h = state.doc.heightMm;
+        const sw = pr.rect || pr.oval ? Math.min(w - 6, 36) : Math.min(w - 6, h - 6, 26);
+        const sh = pr.rect ? Math.min(h - 6, 15) : pr.oval ? Math.min(h - 6, 20) : sw;
+        addElement({
+          type: 'stamp',
+          stampStyle: pr.stampStyle,
+          x: roundMm((w - sw) / 2),
+          y: roundMm((h - sh) / 2),
+          w: roundMm(sw),
+          h: roundMm(sh),
+          topText: pr.topText,
+          centerText: pr.centerText,
+          bottomText: pr.bottomText,
+          fontFamily: 'Montserrat',
+          fontSizeMm: pr.rect ? 3.2 : 2.2,
+          strokeWidthMm: 0.45,
+          rotation: pr.rotation || 0,
+        });
+        if (isMobileLayout()) closeMobileDrawers();
+      });
+    });
+
+    leftContent.querySelectorAll('.cat-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeIconCat = pill.dataset.icat;
+        renderElementsTab();
+      });
+    });
+
     leftContent.querySelectorAll('.icon-pick-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const sz = Math.min(8, state.doc.widthMm * 0.25);
@@ -5644,6 +6602,27 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
           h: sz,
           strokeWidth: 2,
           filled: false,
+        });
+        if (isMobileLayout()) closeMobileDrawers();
+      });
+    });
+
+    leftContent.querySelectorAll('.kaomoji-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sym = btn.dataset.sym;
+        const bw = sym.length > 3 ? Math.min(state.doc.widthMm - 4, Math.max(20, sym.length * 2.2)) : 10;
+        addElement({
+          type: 'text',
+          x: roundMm((state.doc.widthMm - bw) / 2),
+          y: roundMm(state.doc.heightMm / 2 - 3.5),
+          w: bw,
+          h: 7,
+          text: sym,
+          fontFamily: 'Inter',
+          fontSizeMm: sym.length > 4 ? 3.0 : 4.6,
+          bold: true,
+          align: 'center',
+          valign: 'middle',
         });
         if (isMobileLayout()) closeMobileDrawers();
       });
@@ -5662,6 +6641,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       image: `Картинка`,
       qrcode: `QR-код`,
       barcode: `Штрихкод: ${(el.value || '').slice(0, 14)}`,
+      stamp: `Печать: ${(el.centerText || el.topText || '').slice(0, 12)}`,
     };
     return map[el.type] || el.type;
   }
@@ -5742,7 +6722,8 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       showToast(`Сохранено: ${saved.name}`);
     });
     $('btn-export-json').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state.doc, null, 2)], { type: 'application/json' });
+      const payload = state.pages.length > 1 ? { pages: state.pages } : state.doc;
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
@@ -5799,6 +6780,21 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       </div>
 
       <div class="prop-section">
+        <div class="prop-title">Печатный фон-паттерн</div>
+        <div class="field">
+          <label>Узор фона (печатается на этикетке)</label>
+          <select data-doc-str="bgPattern">
+            <option value="none" ${!doc.bgPattern || doc.bgPattern === 'none' ? 'selected' : ''}>Чистый фон</option>
+            <option value="dots" ${doc.bgPattern === 'dots' ? 'selected' : ''}>Точки Bullet Journal (4.5 мм)</option>
+            <option value="grid" ${doc.bgPattern === 'grid' ? 'selected' : ''}>Тетрадная клетка (5 мм)</option>
+            <option value="lines" ${doc.bgPattern === 'lines' ? 'selected' : ''}>Тетрадная линейка (6 мм)</option>
+            <option value="diagonal" ${doc.bgPattern === 'diagonal' ? 'selected' : ''}>Косая ретро-штриховка</option>
+            <option value="stars-bg" ${doc.bgPattern === 'stars-bg' ? 'selected' : ''}>Звёздная россыпь</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="prop-section">
         <div class="prop-title">Термопечать 203 DPI (Ч/Б)</div>
         <div class="field">
           <label>Алгоритм растеризации</label>
@@ -5846,6 +6842,14 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
             d[key] = val;
           });
         }
+      });
+    });
+
+    inspectorContent.querySelectorAll('[data-doc-str]').forEach((inp) => {
+      inp.addEventListener('change', () => {
+        mutateDoc((d) => {
+          d[inp.dataset.docStr] = inp.value;
+        });
       });
     });
 
@@ -5998,8 +7002,14 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
           <div class="field">
             <label>Тип</label>
             <select data-prop="shapeKind">
-              <option value="rect" ${el.shapeKind === 'rect' ? 'selected' : ''}>Прямоугольник / Рамка</option>
-              <option value="double-frame" ${el.shapeKind === 'double-frame' ? 'selected' : ''}>Двойная винтажная рамка</option>
+              <option value="rect" ${el.shapeKind === 'rect' ? 'selected' : ''}>Обычная рамка</option>
+              <option value="double-frame" ${el.shapeKind === 'double-frame' ? 'selected' : ''}>Двойная винтажная</option>
+              <option value="ticket" ${el.shapeKind === 'ticket' ? 'selected' : ''}>Билет / Купон (вырезы)</option>
+              <option value="stamp" ${el.shapeKind === 'stamp' ? 'selected' : ''}>Почтовая марка (зубцы)</option>
+              <option value="corners" ${el.shapeKind === 'corners' ? 'selected' : ''}>Винтажные уголки</option>
+              <option value="bracket" ${el.shapeKind === 'bracket' ? 'selected' : ''}>Уголки-видоискатель</option>
+              <option value="shadow-box" ${el.shapeKind === 'shadow-box' ? 'selected' : ''}>Стикер с тенью</option>
+              <option value="speech-bubble" ${el.shapeKind === 'speech-bubble' ? 'selected' : ''}>Облачко речи</option>
               <option value="circle" ${el.shapeKind === 'circle' ? 'selected' : ''}>Круг / Овал</option>
             </select>
           </div>
@@ -6108,6 +7118,39 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
           <label class="checkbox-row"><input type="checkbox" data-bool="showText" ${el.showText !== false ? 'checked' : ''} /><span>Показывать цифры под штрихкодом</span></label>
           <div class="scan-status ${scan.level}" style="margin-top:6px;">${scan.message}</div>
         </div>`;
+    } else if (el.type === 'stamp') {
+      specificHtml = `
+        <div class="prop-section">
+          <div class="prop-title">Печать / Штамп</div>
+          <div class="field">
+            <label>Форма печати</label>
+            <select data-prop="stampStyle">
+              <option value="round-double" ${el.stampStyle === 'round-double' ? 'selected' : ''}>Круглая классическая</option>
+              <option value="round-gear" ${el.stampStyle === 'round-gear' ? 'selected' : ''}>Зубчатая (сургуч)</option>
+              <option value="round-dashed" ${el.stampStyle === 'round-dashed' ? 'selected' : ''}>Почтовый штемпель</option>
+              <option value="oval-stamp" ${el.stampStyle === 'oval-stamp' ? 'selected' : ''}>Овальный винтаж</option>
+              <option value="rect-approved" ${el.stampStyle === 'rect-approved' ? 'selected' : ''}>Канцелярский штамп</option>
+              <option value="starburst" ${el.stampStyle === 'starburst' ? 'selected' : ''}>Звезда-стикер (взрыв)</option>
+            </select>
+          </div>
+          <div class="field"><label>Верхний текст (по дуге)</label><input type="text" data-prop="topText" value="${el.topText || ''}" /></div>
+          <div class="field"><label>Центральный текст</label><textarea data-prop="centerText" style="min-height:44px;">${el.centerText || ''}</textarea></div>
+          <div class="field"><label>Нижний текст (по дуге)</label><input type="text" data-prop="bottomText" value="${el.bottomText || ''}" /></div>
+          <div class="field">
+            <label>Шрифт печати</label>
+            <select data-prop="fontFamily">
+              ${FONT_FAMILIES.map((f) => `<option value="${f.id}" ${(el.fontFamily || 'Montserrat') === f.id ? 'selected' : ''}>${f.label}</option>`).join('')}
+            </select>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Шрифт (мм)</label><input type="number" step="0.2" min="1.2" max="8" data-num="fontSizeMm" value="${el.fontSizeMm || 2.2}" /></div>
+            <div class="field"><label>Толщина (мм)</label><input type="number" step="0.05" min="0.2" max="1.5" data-num="strokeWidthMm" value="${el.strokeWidthMm || 0.45}" /></div>
+          </div>
+          <div class="field">
+            <label>Угол наклона оттиска: <strong>${el.rotation || 0}°</strong></label>
+            <input type="range" min="-45" max="45" step="1" data-num="rotation" value="${el.rotation || 0}" />
+          </div>
+        </div>`;
     }
 
     inspectorContent.innerHTML = `
@@ -6213,7 +7256,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     reader.onload = () => {
       try {
         const parsed = JSON.parse(reader.result);
-        if (parsed && Array.isArray(parsed.elements)) {
+        if (parsed && (Array.isArray(parsed.elements) || Array.isArray(parsed.pages))) {
           loadDoc(parsed);
           fitZoom();
           showToast('Проект загружен из JSON');
@@ -6226,9 +7269,60 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     e.target.value = '';
   });
 
+  // ==================== MULTI-PAGE BAR ====================
+  function renderPagesBar() {
+    const pills = $('pages-pills');
+    if (!pills) return;
+    pills.innerHTML = state.pages
+      .map((pg, idx) => {
+        const active = idx === state.currentPageIndex ? 'active' : '';
+        const shortName = (pg.name || `Этикетка ${idx + 1}`).slice(0, 16);
+        const delBtn =
+          state.pages.length > 1
+            ? `<button class="page-pill-del" data-pdel="${idx}" title="Удалить эту этикетку">✕</button>`
+            : '';
+        return `<div class="page-pill ${active}" data-pidx="${idx}"><span>#${idx + 1} ${shortName}</span>${delBtn}</div>`;
+      })
+      .join('');
+
+    pills.querySelectorAll('.page-pill').forEach((pill) => {
+      const idx = parseInt(pill.dataset.pidx, 10);
+      pill.addEventListener('click', (e) => {
+        if (e.target.closest('[data-pdel]')) {
+          e.stopPropagation();
+          deletePage(idx);
+          return;
+        }
+        switchPage(idx);
+      });
+    });
+  }
+
+  function initPagesBar() {
+    $('btn-page-add').addEventListener('click', () => {
+      addBlankPage();
+      showToast(`Добавлена этикетка #${state.pages.length}`);
+    });
+    $('btn-page-dup').addEventListener('click', () => {
+      duplicateCurrentPage();
+      showToast(`Создана копия #${state.currentPageIndex + 1} — просто поменяй текст!`);
+    });
+  }
+
   // ==================== PRINT & EXPORT MODAL ====================
   function openPrintModal() {
     $('print-modal').classList.remove('hidden');
+    const multi = state.pages.length > 1;
+    $('print-scope-box').classList.toggle('hidden', !multi);
+    if (multi) {
+      $('print-scope-all-label').textContent = `Весь проект: все ${state.pages.length} этикеток подряд`;
+      $('print-scope-cur-label').textContent = `Только текущую этикетку (#${state.currentPageIndex + 1})`;
+      const allRadio = document.querySelector('input[name="print-scope"][value="all"]');
+      if (allRadio) allRadio.checked = true;
+      $('print-copies-label').textContent = 'Копий каждой (наборов)';
+    } else {
+      $('print-copies-label').textContent = 'Количество копий';
+    }
     updatePrintPreview();
     renderBatchList();
   }
@@ -6240,6 +7334,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   function updatePrintPreview() {
     const res = renderDocumentAt203DPI(state.doc, {
       applyCalibration: true,
+      forPrint: true,
       inkColor: '#000000',
       bgColor: '#ffffff',
     });
@@ -6247,8 +7342,9 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     pc.width = res.widthDots;
     pc.height = res.heightDots;
     pc.getContext('2d').drawImage(res.canvas, 0, 0);
+    const rotNote = res.rotated90 ? ' · ↻ Автоповорот 90° под рулон' : '';
     $('print-preview-meta').textContent =
-      `${state.doc.widthMm}×${state.doc.heightMm} мм · ${res.widthDots}×${res.heightDots} точек (203 DPI) · Сдвиг: X ${state.doc.printer.offsetXMm || 0} / Y ${state.doc.printer.offsetYMm || 0} мм`;
+      `${res.printWidthMm}×${res.printHeightMm} мм · ${res.widthDots}×${res.heightDots} тчк (203 DPI)${rotNote}`;
   }
 
   function renderBatchList() {
@@ -6307,7 +7403,15 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       });
     });
 
-    const getSingleJobs = () => [{ doc: state.doc, copies: parseInt($('print-copies-input').value, 10) || 1 }];
+    const getSingleJobs = () => {
+      const copies = Math.max(1, parseInt($('print-copies-input').value, 10) || 1);
+      const scopeEl = document.querySelector('input[name="print-scope"]:checked');
+      const printAll = state.pages.length > 1 && (!scopeEl || scopeEl.value === 'all');
+      if (printAll) {
+        return state.pages.map((pg) => ({ doc: pg, copies }));
+      }
+      return [{ doc: state.doc, copies }];
+    };
 
     // Show native Web Share button on mobile browsers supporting file sharing
     const shareBtn = $('btn-do-share-pdf');
@@ -6767,10 +7871,126 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     }
   }
 
+  // ==================== AUTO SET GENERATOR (QUOTES / SPICES / COUPONS) ====================
+  const SETGEN_PRESETS = {
+    quotes: [
+      'Маленькие шаги каждый день приводят к большим результатам.',
+      'Сделано — лучше, чем идеально.',
+      'Ты уже справился со 100% своих трудных дней.',
+      'Не сравнивай своё начало с чьей-то серединой.',
+      'Вдох. Выдох. Всё решаемо.',
+      'Твой темп — правильный темп.',
+      'Если страшно — значит, ты растёшь.',
+      'Один час фокуса стоит десяти часов суеты.',
+      'Похвали себя сегодня. Ты молодец.',
+      'Не жди идеального момента — сделай его идеальным.',
+      'Энергия течёт туда, куда направлено внимание.',
+      'Официальное разрешение отдохнуть без чувства вины.',
+      'Сначала маску на себя: попей воды и выпрями спину.',
+      'Сегодня отличный день, чтобы начать.',
+      'Мечты не работают, пока не работаешь ты.',
+      'Порядок в голове начинается с одного выписанного списка.',
+      'Ты можешь больше, чем думаешь.',
+      'Отпусти то, что не можешь контролировать.',
+      'Просто сделай первые 5 минут — дальше пойдёт легче.',
+      'Верь в себя — у тебя всё получится!',
+    ].join('\n'),
+    spices: [
+      'ПАПРИКА', 'КУРКУМА', 'КАРРИ', 'ЧЁРНЫЙ ПЕРЕЦ', 'КОРИЦА', 'БАЗИЛИК',
+      'ОРЕГАНО', 'ПРОВАНСКИЕ ТРАВЫ', 'ХМЕЛИ-СУНЕЛИ', 'ЗИРА', 'КОРИАНДР',
+      'МУСКАТНЫЙ ОРЕХ', 'ИМБИРЬ', 'ЧЕСНОК СУШЁНЫЙ', 'РОЗМАРИН', 'ТИМЬЯН',
+      'УКРОП', 'ПЕТРУШКА', 'ЛАВРОВЫЙ ЛИСТ', 'ГВОЗДИКА', 'КУНЖУТ', 'ВАНИЛИН',
+      'СОЛЬ МОРСКАЯ', 'САХАР', 'ПЕРЕЦ ЧИЛИ', 'СУМАХ', 'БАРБАРИС', 'КАРДАМОН',
+      'ГОРЧИЦА', 'МАЙОРАН',
+    ].join('\n'),
+    coupons: [
+      'Купон на массаж 20 минут',
+      'Купон на выбор фильма без споров',
+      'Купон на завтрак в постель',
+      'Купон на прощение мелкой обиды',
+      'Купон на вечер без телефонов',
+      'Купон на вкусный кофе с собой',
+      'Купон на ужин в любимом месте',
+      'Купон на прогулку за руку',
+      'Купон на день без домашних дел',
+      'Купон на 1000 объятий',
+      'Купон на спонтанное свидание',
+      'Купон на любимый десерт',
+      'Купон на исполнение 1 желания',
+      'Купон на поездку на выходные',
+      'Купон на комплимент прямо сейчас',
+    ].join('\n'),
+  };
+
+  function initSetGeneratorModal() {
+    const openBtn = $('btn-open-setgen');
+    if (!openBtn) return;
+
+    function refreshTargetSelect() {
+      const sel = $('setgen-target-select');
+      const textEls = state.doc.elements.filter((e) => e.type === 'text');
+      if (!textEls.length) {
+        sel.innerHTML = `<option value="">(Сначала добавьте хотя бы 1 текстовый блок на этикетку)</option>`;
+        return;
+      }
+      sel.innerHTML = textEls
+        .map((e, i) => `<option value="${e.id}">${i + 1}. ${(e.text || 'Текст').slice(0, 40)}</option>`)
+        .join('');
+      // Pre-select currently selected text element if any
+      if (state.selectedId && textEls.some((e) => e.id === state.selectedId)) {
+        sel.value = state.selectedId;
+      }
+    }
+
+    function refreshCount() {
+      const lines = ($('setgen-list').value || '').split('\n').map((s) => s.trim()).filter(Boolean);
+      $('setgen-count-info').textContent = `Будет создано этикеток в проекте: ${lines.length} шт. (по текущему дизайну)`;
+    }
+
+    openBtn.addEventListener('click', () => {
+      refreshTargetSelect();
+      if (!$('setgen-list').value.trim()) $('setgen-list').value = SETGEN_PRESETS.quotes;
+      refreshCount();
+      $('setgen-modal').classList.remove('hidden');
+    });
+
+    $('btn-close-setgen').addEventListener('click', () => $('setgen-modal').classList.add('hidden'));
+    $('setgen-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'setgen-modal') $('setgen-modal').classList.add('hidden');
+    });
+
+    $('btn-setgen-quotes').addEventListener('click', () => { $('setgen-list').value = SETGEN_PRESETS.quotes; refreshCount(); });
+    $('btn-setgen-spices').addEventListener('click', () => { $('setgen-list').value = SETGEN_PRESETS.spices; refreshCount(); });
+    $('btn-setgen-coupons').addEventListener('click', () => { $('setgen-list').value = SETGEN_PRESETS.coupons; refreshCount(); });
+    $('setgen-list').addEventListener('input', refreshCount);
+
+    $('btn-setgen-run').addEventListener('click', () => {
+      const targetId = $('setgen-target-select').value;
+      if (!targetId) return showToast('Добавьте текстовый блок на этикетку!');
+      const lines = ($('setgen-list').value || '').split('\n').map((s) => s.trim()).filter(Boolean);
+      if (!lines.length) return showToast('Вставьте хотя бы 1 строку в список!');
+
+      const baseDoc = JSON.parse(JSON.stringify(state.doc));
+      const newPages = lines.map((line, idx) => {
+        const pg = JSON.parse(JSON.stringify(baseDoc));
+        pg.name = line.slice(0, 20);
+        const t = pg.elements.find((e) => e.id === targetId);
+        if (t) t.text = line;
+        return pg;
+      });
+
+      loadDoc({ pages: newPages });
+      $('setgen-modal').classList.add('hidden');
+      showToast(`Готово! Создан набор из ${newPages.length} этикеток — жми «Печать»!`);
+    });
+  }
+
   // ==================== BOOTSTRAP ====================
   initState();
   initTopBar();
   initLeftTabs();
+  initPagesBar();
+  initSetGeneratorModal();
   initPrintModal();
   initOzonBarcodeModal();
   initNotesModal();
@@ -6779,6 +7999,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   subscribe((_st, opts) => {
     syncTopBar();
     renderCanvas();
+    renderPagesBar();
     if (!opts || !opts.skipInspector) {
       renderInspector();
     }
@@ -6790,6 +8011,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   });
 
   renderLeftPanel();
+  renderPagesBar();
   fitZoom();
 
   window.addEventListener('resize', () => {
