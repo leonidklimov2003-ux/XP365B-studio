@@ -2665,6 +2665,19 @@ input, textarea {
   }
 }
 
+.page-pill-mv {
+  border: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-radius: 5px;
+  padding: 1px 5px;
+  font-size: 9px;
+  line-height: 1.4;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.page-pill-mv:disabled { opacity: 0.28; pointer-events: none; }
+
 /* All-Stickers Visual Grid inside Print & Export Modal */
 .print-all-grid {
   display: grid;
@@ -17659,16 +17672,36 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
           state.pages.length > 1
             ? `<button class="page-pill-del" data-pdel="${idx}" title="Удалить эту этикетку">✕</button>`
             : '';
-        return `<div class="page-pill ${active}" data-pidx="${idx}" title="Потяни, чтобы плавно поменять порядок"><span>#${idx + 1} ${shortName}</span>${delBtn}</div>`;
+        const mvBtns =
+          active && state.pages.length > 1
+            ? `<button class="page-pill-mv" data-pmv="-1" data-pidx="${idx}" title="Сдвинуть влево" ${idx === 0 ? 'disabled' : ''}>◀</button><button class="page-pill-mv" data-pmv="1" data-pidx="${idx}" title="Сдвинуть вправо" ${idx === state.pages.length - 1 ? 'disabled' : ''}>▶</button>`
+            : '';
+        return `<div class="page-pill ${active}" data-pidx="${idx}" title="Потяни (ПК) или ◀ ▶ (телефон), чтобы поменять порядок">${mvBtns}<span>#${idx + 1} ${shortName}</span>${delBtn}</div>`;
       })
       .join('');
+
+    pills.querySelectorAll('[data-pmv]').forEach((btn) => {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const from = parseInt(btn.dataset.pidx, 10);
+        const dir = parseInt(btn.dataset.pmv, 10);
+        const to = from + dir;
+        if (to < 0 || to >= state.pages.length) return;
+        reorderPage(from, to);
+      });
+    });
 
     const pillEls = Array.from(pills.querySelectorAll('.page-pill'));
 
     pillEls.forEach((pill, origIdx) => {
       pill.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('[data-pdel]') || e.target.closest('[data-pmv]')) return;
+        // On touch devices, let horizontal swipe scroll the strip cleanly (use ◀ ▶ buttons to reorder!)
+        if (e.pointerType === 'touch') {
+          pill.addEventListener('click', () => switchPage(origIdx), { once: true });
+          return;
+        }
         if (e.button !== 0 && e.pointerType === 'mouse') return;
-        if (e.target.closest('[data-pdel]')) return;
 
         const startX = e.clientX;
         const startScroll = pills.scrollLeft;
