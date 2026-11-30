@@ -2371,23 +2371,144 @@ input, textarea {
 .wl-title { font-size: 15px; font-weight: 800; }
 .wl-desc { font-size: 11.5px; color: var(--text-muted); line-height: 1.4; }
 
-/* Mobile & Tablet Responsive Infographic PRO (< 960px) */
+/* Desktop defaults: hide mobile-only chrome */
+.ig-mob-bar, .ig-mob-sheet-head, .ig-mob-only { display: none; }
+.ig-live-canvas { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+@media (pointer: coarse) {
+  .cursor-glow, #cursor-glow { display: none !important; }
+}
+
+/* Native iPhone & Android Canva-Mobile Mode (< 960px) */
 @media (max-width: 960px) {
   .wl-grid { grid-template-columns: 1fr; }
-  .ig-workspace { overflow-y: auto; }
-  .ig-topbar { margin: 6px 6px 0; height: 48px; }
-  .ig-body {
-    flex-direction: column;
-    overflow-y: auto;
-    padding: 8px 6px 18px;
-    gap: 10px;
-    height: auto;
+  .ig-mob-hide { display: none !important; }
+  .ig-mob-only { display: inline-flex !important; }
+
+  .ig-workspace {
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden;
+    padding-top: env(safe-area-inset-top);
   }
-  .ig-viewport { order: 1; min-height: 48vh; flex: none; }
-  .ig-canvas-scroll { padding: 10px; }
-  .ig-sidebar-left { order: 2; width: 100%; max-height: 360px; flex: none; }
-  .ig-sidebar-right { order: 3; width: 100%; max-height: 420px; flex: none; }
-  .ig-tpl-grid { grid-template-columns: repeat(3, 1fr); }
+  .ig-topbar {
+    margin: 6px 8px 0;
+    height: 46px;
+    padding: 0 8px;
+    gap: 6px;
+    overflow: visible;
+    flex-wrap: nowrap;
+  }
+  .ig-topbar .btn-xs { padding: 6px 10px; font-size: 12px; min-height: 32px; }
+  .ig-topbar .btn-icon { width: 32px; height: 32px; }
+
+  .ig-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: 4px 6px calc(58px + env(safe-area-inset-bottom));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .ig-viewport {
+    flex: 1;
+    min-height: 0;
+    transition: padding-bottom 0.22s ease;
+  }
+  .ig-workspace.mob-sheet-open .ig-viewport {
+    padding-bottom: 43dvh;
+  }
+  .ig-canvas-scroll { padding: 6px; }
+  .ig-bottom-strip {
+    height: 62px;
+    padding: 4px 6px;
+    gap: 6px;
+  }
+  .ig-slide-card { width: 42px; height: 52px; }
+  .ig-add-slide-btn { height: 52px; padding: 0 10px; font-size: 11px; }
+
+  /* Slide-Up Bottom Sheets (Left Tools & Right Inspector) */
+  .ig-sidebar-left,
+  .ig-sidebar-right {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(56px + env(safe-area-inset-bottom));
+    width: 100% !important;
+    height: 44dvh;
+    max-height: 44dvh;
+    z-index: 65;
+    border-radius: 18px 18px 0 0;
+    border-bottom: none;
+    box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.55);
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  }
+  .ig-sidebar-left.mob-open,
+  .ig-sidebar-right.mob-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ig-sidebar-left .ig-ltabs { display: none; }
+  .ig-mob-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .ig-tpl-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+  /* Persistent Native Bottom Tab Bar */
+  .ig-mob-bar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 75;
+    background: rgba(13, 17, 28, 0.96);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border-strong);
+    padding: 5px 2px max(6px, env(safe-area-inset-bottom));
+  }
+  .ig-mob-tab {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 4px 1px;
+    border-radius: 8px;
+    position: relative;
+  }
+  .ig-mob-tab span { font-size: 16px; line-height: 1; }
+  .ig-mob-tab.active { color: #ffffff; background: rgba(99, 102, 241, 0.22); }
+  .ig-mob-tab-pro { color: #fbbf24; }
+  .ig-mob-tab.has-sel::after {
+    content: '';
+    position: absolute;
+    top: 3px; right: 9px;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 8px #38bdf8;
+  }
+
+  .modal-card { width: 96vw !important; max-height: 88dvh !important; border-radius: 16px !important; }
 }
 
 .ig-el-grid {
@@ -3635,47 +3756,51 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     <!-- Top Floating Glass Bar -->
     <header class="ig-topbar">
       <div class="ig-tb-group">
-        <button id="btn-ig-back" class="btn btn-subtle btn-xs" title="Вернуться в редактор этикеток XP-365B">← 🏷️ Этикетки</button>
-        <div class="brand-badge ig-brand-pill" style="background:linear-gradient(135deg,#005bff,#7c3aed);">🎨 Инфографика PRO</div>
+        <button id="btn-ig-back" class="btn btn-subtle btn-xs" title="Вернуться в редактор этикеток XP-365B">← <span class="ig-mob-hide">🏷️ Этикетки</span></button>
+        <div class="brand-badge ig-brand-pill ig-mob-hide" style="background:linear-gradient(135deg,#005bff,#7c3aed);">🎨 Инфографика PRO</div>
       </div>
 
       <div class="ig-tb-group">
         <button id="btn-ig-undo" class="btn btn-icon" title="Отменить (Ctrl+Z)">↶</button>
         <button id="btn-ig-redo" class="btn btn-icon" title="Повторить (Ctrl+Shift+Z)">↷</button>
-        <button id="btn-ig-dup" class="btn btn-icon" title="Дублировать слой (Ctrl+D)">⧉</button>
-        <button id="btn-ig-center" class="btn btn-icon" title="Выровнять слой по центру">⌖</button>
-        <div class="sep"></div>
-        <button id="btn-ig-zoom-out" class="btn btn-icon" title="Уменьшить">−</button>
-        <button id="btn-ig-zoom-fit" class="btn btn-subtle btn-xs" title="Сбросить масштаб на 100%" style="min-width:46px;padding:4px 6px;"><span id="ig-zoom-readout">100%</span></button>
-        <button id="btn-ig-zoom-in" class="btn btn-icon" title="Увеличить">+</button>
-        <div class="sep"></div>
-        <select id="ig-szone-select" class="select-compact" style="max-width:112px;" title="Безопасные зоны Ozon / WB">
+        <button id="btn-ig-dup" class="btn btn-icon ig-mob-hide" title="Дублировать слой (Ctrl+D)">⧉</button>
+        <button id="btn-ig-center" class="btn btn-icon ig-mob-hide" title="Выровнять слой по центру">⌖</button>
+        <div class="sep ig-mob-hide"></div>
+        <button id="btn-ig-zoom-out" class="btn btn-icon ig-mob-hide" title="Уменьшить">−</button>
+        <button id="btn-ig-zoom-fit" class="btn btn-subtle btn-xs ig-mob-hide" title="Сбросить масштаб на 100%" style="min-width:46px;padding:4px 6px;"><span id="ig-zoom-readout">100%</span></button>
+        <button id="btn-ig-zoom-in" class="btn btn-icon ig-mob-hide" title="Увеличить">+</button>
+        <div class="sep ig-mob-hide"></div>
+        <select id="ig-szone-select" class="select-compact ig-mob-hide" style="max-width:112px;" title="Безопасные зоны Ozon / WB">
           <option value="none" selected>Зоны: Выкл</option>
           <option value="ozon">Зоны: Ozon</option>
           <option value="wb">Зоны: WB</option>
         </select>
-        <select id="ig-ratio-select" class="select-compact" style="max-width:124px;">
+        <select id="ig-ratio-select" class="select-compact ig-mob-hide" style="max-width:124px;">
           <option value="3:4" selected>3:4 Ozon/WB</option>
           <option value="1:1">1:1 Квадрат</option>
           <option value="9:16">9:16 Stories</option>
         </select>
-        <div class="sep"></div>
-        <button id="btn-ig-projects" class="btn btn-subtle btn-xs" title="Галерея сохранённых товаров">📁 Проекты</button>
-        <button id="btn-ig-save-json" class="btn btn-icon" title="Экспорт проекта (.json)">💾</button>
-        <button id="btn-ig-load-json" class="btn btn-icon" title="Импорт проекта (.json)">📂</button>
+        <div class="sep ig-mob-hide"></div>
+        <button id="btn-ig-projects" class="btn btn-subtle btn-xs" title="Галерея сохранённых товаров">📁<span class="ig-mob-hide"> Проекты</span></button>
+        <button id="btn-ig-save-json" class="btn btn-icon ig-mob-hide" title="Экспорт проекта (.json)">💾</button>
+        <button id="btn-ig-load-json" class="btn btn-icon ig-mob-hide" title="Импорт проекта (.json)">📂</button>
       </div>
 
       <div class="ig-tb-group">
-        <button id="btn-ig-feed-preview" class="btn btn-subtle btn-xs">📱 В поиске Ozon</button>
-        <button id="btn-ig-download" class="btn btn-primary btn-xs">📸 Скачать HD</button>
-        <button id="btn-ig-download-all" class="btn btn-ozon btn-xs">📦 Все слайды</button>
+        <button id="btn-ig-feed-preview" class="btn btn-subtle btn-xs ig-mob-hide">📱 В поиске Ozon</button>
+        <button id="btn-ig-download" class="btn btn-primary btn-xs">📸 <span class="ig-mob-hide">Скачать </span>HD</button>
+        <button id="btn-ig-download-all" class="btn btn-ozon btn-xs">📦 <span class="ig-mob-hide">Все слайды</span></button>
       </div>
     </header>
 
     <!-- Main 3-Column Area -->
     <div class="ig-body">
       <!-- Left 5-Tab Sidebar -->
-      <aside class="ig-sidebar-left">
+      <aside class="ig-sidebar-left" id="ig-sidebar-left">
+        <div class="ig-mob-sheet-head">
+          <span id="ig-mob-sheet-title">Инструменты</span>
+          <button id="btn-ig-mob-close-left" class="btn btn-icon btn-xs">✕</button>
+        </div>
         <nav class="ig-ltabs">
           <button class="ig-ltab-btn active" data-igtab="templates"><span>❖</span>Макеты</button>
           <button class="ig-ltab-btn" data-igtab="elements"><span>＋</span>Блоки</button>
@@ -3702,11 +3827,25 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       </main>
 
       <!-- Right Full-Height Property Inspector -->
-      <aside class="ig-sidebar-right">
-        <div class="inspector-header">Инспектор слоя</div>
+      <aside class="ig-sidebar-right" id="ig-sidebar-right">
+        <div class="inspector-header" style="display:flex;align-items:center;justify-content:space-between;">
+          <span>Инспектор слоя</span>
+          <button id="btn-ig-mob-close-right" class="btn btn-icon btn-xs ig-mob-only">✕</button>
+        </div>
         <div id="ig-inspector-content" class="panel-scroll ig-panel-pad"></div>
       </aside>
     </div>
+
+    <!-- Native Mobile Bottom Tab Bar (iPhone / Android Canva-style) -->
+    <nav id="ig-mob-bar" class="ig-mob-bar">
+      <button class="ig-mob-tab" data-mobtab="templates"><span>❖</span>Макеты</button>
+      <button class="ig-mob-tab" data-mobtab="elements"><span>＋</span>Блоки</button>
+      <button class="ig-mob-tab" data-mobtab="photos"><span>📷</span>Фото</button>
+      <button class="ig-mob-tab" data-mobtab="backgrounds"><span>🎨</span>Фоны</button>
+      <button class="ig-mob-tab" data-mobtab="layers"><span>☰</span>Слои</button>
+      <button class="ig-mob-tab ig-mob-tab-pro" data-mobtab="pro"><span>⚡</span>PRO</button>
+      <button class="ig-mob-tab" data-mobtab="inspector"><span>⚙</span>Слой</button>
+    </nav>
   </div>
 
   <!-- Mobile Ozon Search Feed Preview Overlay -->
@@ -11947,16 +12086,43 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       if (!c) return;
       const [W, H] = getDims(false);
       const isMobile = window.innerWidth <= 960;
-      let dispH = Math.round(Math.max(320, isMobile ? window.innerHeight * 0.44 : window.innerHeight - 230) * st.viewZoom);
+      const sheetOpen = $('ig-workspace')?.classList.contains('mob-sheet-open');
+      let availH = isMobile
+        ? Math.max(190, window.innerHeight * (sheetOpen ? 0.34 : 0.65) - 48)
+        : Math.max(380, window.innerHeight - 230);
+      let dispH = Math.round(availH * st.viewZoom);
       let dispW = Math.round(dispH * (W / H));
-      if (isMobile && dispW > window.innerWidth - 36) {
-        dispW = Math.max(220, Math.round((window.innerWidth - 36) * st.viewZoom));
+      if (isMobile && dispW > window.innerWidth - 28) {
+        dispW = Math.max(180, Math.round((window.innerWidth - 28) * st.viewZoom));
         dispH = Math.round(dispW * (H / W));
       }
       c.style.width = dispW + 'px';
       c.style.height = dispH + 'px';
       const zr = $('ig-zoom-readout');
       if (zr) zr.textContent = Math.round(st.viewZoom * 100) + '%';
+    }
+
+    let activeMobSheet = null; // null | 'left' | 'right'
+    const TAB_TITLES = { templates: '❖ Шаблоны', elements: '＋ Блоки и плашки', photos: '📷 Фото товара', backgrounds: '🎨 Фоны и стили', layers: '☰ Слои слайда', pro: '⚡ PRO-Фишки' };
+
+    function syncMobBar() {
+      document.querySelectorAll('#ig-mob-bar .ig-mob-tab').forEach((b) => {
+        const mt = b.dataset.mobtab;
+        const isAct = (activeMobSheet === 'right' && mt === 'inspector') || (activeMobSheet === 'left' && mt === st.activeLeftTab);
+        b.classList.toggle('active', isAct);
+        if (mt === 'inspector') b.classList.toggle('has-sel', !!st.selectedLayerId);
+      });
+    }
+
+    function setMobSheet(which) {
+      activeMobSheet = which;
+      $('ig-sidebar-left')?.classList.toggle('mob-open', which === 'left');
+      $('ig-sidebar-right')?.classList.toggle('mob-open', which === 'right');
+      $('ig-workspace')?.classList.toggle('mob-sheet-open', !!which);
+      const ttl = $('ig-mob-sheet-title');
+      if (ttl && which === 'left') ttl.textContent = TAB_TITLES[st.activeLeftTab] || 'Инструменты';
+      syncMobBar();
+      setTimeout(applyZoomCSS, 40);
     }
 
     // 1-Click Studio Demo Product Cutout (so friends can test Colorist, A/B, Video Cover immediately!)
@@ -12770,6 +12936,27 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
         r.readAsDataURL(f); e.target.value = '';
       });
 
+      // Mobile Canva-style Bottom Bar & Slide-Up Sheets
+      document.querySelectorAll('#ig-mob-bar .ig-mob-tab').forEach((b) => {
+        b.addEventListener('click', () => {
+          const mt = b.dataset.mobtab;
+          if (mt === 'inspector') {
+            setMobSheet(activeMobSheet === 'right' ? null : 'right');
+            renderInspector();
+          } else {
+            if (activeMobSheet === 'left' && st.activeLeftTab === mt) {
+              setMobSheet(null);
+            } else {
+              st.activeLeftTab = mt;
+              renderLeftPanel();
+              setMobSheet('left');
+            }
+          }
+        });
+      });
+      $('btn-ig-mob-close-left')?.addEventListener('click', () => setMobSheet(null));
+      $('btn-ig-mob-close-right')?.addEventListener('click', () => setMobSheet(null));
+
       // Left Tabs
       document.querySelectorAll('.ig-ltab-btn').forEach((b) => {
         b.addEventListener('click', () => { st.activeLeftTab = b.dataset.igtab; renderLeftPanel(); });
@@ -13131,13 +13318,14 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
         const sel = sl.layers.find((l) => l.id === st.selectedLayerId && !l.hidden);
         const sb = sel && st.layerBoxes[sel.id];
 
+        const hitR = e.pointerType === 'touch' ? 40 : 24;
         if (sel && !sel.locked && sb) {
-          if (sb.rotHandle && sel.type !== 'magnifier' && Math.hypot(px - sb.rotHandle.x, py - sb.rotHandle.y) <= 24) {
+          if (sb.rotHandle && sel.type !== 'magnifier' && Math.hypot(px - sb.rotHandle.x, py - sb.rotHandle.y) <= hitR) {
             dragKind = 'rotate'; dragLayer = sel; return;
           }
           if (sb.corners) {
             for (let k = 0; k < 4; k++) {
-              if (Math.hypot(px - sb.corners[k].x, py - sb.corners[k].y) <= 22) {
+              if (Math.hypot(px - sb.corners[k].x, py - sb.corners[k].y) <= hitR) {
                 dragKind = 'resize'; dragLayer = sel;
                 startDist = Math.max(20, Math.hypot(px - sb.cx, py - sb.cy));
                 startScale = sel.type === 'product' ? (sel.w || 0.58) : (sel.size || 1.0);
@@ -13145,7 +13333,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
               }
             }
           }
-          if (sb.targetDot && Math.hypot(px - sb.targetDot.x, py - sb.targetDot.y) <= 26) {
+          if (sb.targetDot && Math.hypot(px - sb.targetDot.x, py - sb.targetDot.y) <= hitR + 4) {
             dragKind = 'target'; dragLayer = sel; return;
           }
         }
@@ -13162,11 +13350,12 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
             st.selectedLayerId = l.id;
             dragKind = l.locked ? null : (hitMid && !hitMain ? 'move_both' : 'move');
             dragLayer = l.locked ? null : l;
-            renderLeftPanel(); renderInspector(); renderLive(); return;
+            renderLeftPanel(); renderInspector(); renderLive(); syncMobBar(); return;
           }
         }
         st.selectedLayerId = null;
-        renderLeftPanel(); renderInspector(); renderLive();
+        if (window.innerWidth <= 960 && activeMobSheet) setMobSheet(null);
+        renderLeftPanel(); renderInspector(); renderLive(); syncMobBar();
       });
 
       canvas.addEventListener('pointermove', (e) => {
