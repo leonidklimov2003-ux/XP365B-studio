@@ -2624,29 +2624,44 @@ input, textarea {
   }
 }
 
-/* Compact 2-Row Topbar & Unclipped Pages Bar for XP-365B Sticker Editor on phones (top-level @media!) */
+/* Compact 2-Row Topbar & Clean 2-Row Pages Bar for XP-365B Sticker Editor on phones (top-level @media!) */
 @media (max-width: 600px) {
-  #btn-zoom-out, #zoom-readout, #btn-zoom-in, #btn-zoom-fit, #btn-preview-203, .dpi-badge { display: none !important; }
-  #btn-import-json { display: none !important; }
+  #doc-name-input, #btn-thermal-preview, #dpi-readout,
+  #btn-zoom-out, #zoom-readout, #btn-zoom-in, #btn-zoom-fit, #btn-import-json {
+    display: none !important;
+  }
   .pages-bar {
-    overflow-x: auto !important;
-    flex-wrap: nowrap !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
     padding: 5px 8px !important;
     gap: 5px !important;
-    scrollbar-width: none;
+    height: auto !important;
   }
-  .pages-bar::-webkit-scrollbar { display: none; }
+  .pages-pills {
+    width: 100% !important;
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+  .pages-pills::-webkit-scrollbar { display: none; }
   .pages-controls {
     display: flex !important;
     flex-wrap: nowrap !important;
+    justify-content: space-between !important;
     gap: 4px !important;
-    flex-shrink: 0 !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
   }
+  .pages-controls::-webkit-scrollbar { display: none; }
   .pages-controls .btn-xs {
-    padding: 5px 7px !important;
+    padding: 6px 8px !important;
     font-size: 11px !important;
     white-space: nowrap !important;
-    flex-shrink: 0 !important;
+    flex: 1 0 auto !important;
+    text-align: center;
   }
 }
 
@@ -4138,6 +4153,260 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   <div id="toast" class="toast hidden"></div>
 
   <!-- Scripts loaded in order (100% file:// compatible, no server needed) -->
+  <script>
+/* =========================================================
+   Seller Studio PRO — IndexedDB Storage Vault, Full Backup & PWA Installer
+   Protects user projects against browser cache eviction on iPhone, Android & PC!
+   ========================================================= */
+(function (global) {
+  'use strict';
+
+  const DB_NAME = 'XP365B_Vault_DB';
+  const STORE = 'kv';
+  let deferredInstallPrompt = null;
+  let isPersisted = false;
+
+  // Capture Android/Desktop Chrome PWA install prompt
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+  });
+
+  // Request Persistent Storage from browser (prevents automatic eviction on iOS/Android/Chrome)
+  if (navigator.storage && navigator.storage.persist) {
+    navigator.storage.persist().then((granted) => { isPersisted = !!granted; }).catch(() => {});
+  }
+
+  function openDB() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error('no idb'));
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function idbPut(key, val) {
+    try {
+      const db = await openDB();
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).put(val, key);
+    } catch (e) {}
+  }
+
+  async function idbDelete(key) {
+    try {
+      const db = await openDB();
+      const tx = db.transaction(STORE, 'readwrite');
+      tx.objectStore(STORE).delete(key);
+    } catch (e) {}
+  }
+
+  async function idbGetAll() {
+    try {
+      const db = await openDB();
+      return await new Promise((resolve) => {
+        const out = {};
+        const tx = db.transaction(STORE, 'readonly');
+        const req = tx.objectStore(STORE).openCursor();
+        req.onsuccess = (e) => {
+          const cur = e.target.result;
+          if (cur) { out[cur.key] = cur.value; cur.continue(); }
+          else resolve(out);
+        };
+        req.onerror = () => resolve(out);
+      });
+    } catch (e) { return {}; }
+  }
+
+  // Transparently mirror all xp365b_* localStorage writes into IndexedDB!
+  try {
+    const origSet = Storage.prototype.setItem;
+    const origRem = Storage.prototype.removeItem;
+    Storage.prototype.setItem = function (k, v) {
+      origSet.call(this, k, v);
+      if (this === window.localStorage && String(k).startsWith('xp365b_')) {
+        idbPut(String(k), String(v));
+      }
+    };
+    Storage.prototype.removeItem = function (k) {
+      origRem.call(this, k);
+      if (this === window.localStorage && String(k).startsWith('xp365b_')) {
+        idbDelete(String(k));
+      }
+    };
+  } catch (e) {}
+
+  // On startup: mirror existing localStorage to IDB, OR auto-restore if localStorage was wiped!
+  (async function syncVaultOnBoot() {
+    try {
+      const idbData = await idbGetAll();
+      const lsKeys = Object.keys(localStorage).filter((k) => k.startsWith('xp365b_'));
+      if (lsKeys.length === 0 && Object.keys(idbData).length > 0) {
+        Object.entries(idbData).forEach(([k, v]) => {
+          try { localStorage.setItem(k, v); } catch (e) {}
+        });
+        // Reload once cleanly so app boots with restored projects
+        if (!sessionStorage.getItem('xp365b_vault_restored')) {
+          sessionStorage.setItem('xp365b_vault_restored', '1');
+          location.reload();
+        }
+      } else {
+        lsKeys.forEach((k) => {
+          const v = localStorage.getItem(k);
+          if (v !== null && idbData[k] !== v) idbPut(k, v);
+        });
+      }
+    } catch (e) {}
+  })();
+
+  function countItems(key) {
+    try { const a = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(a) ? a.length : 0; }
+    catch (e) { return 0; }
+  }
+
+  async function exportFullBackup(showToast) {
+    const data = {};
+    Object.keys(localStorage).filter((k) => k.startsWith('xp365b_')).forEach((k) => {
+      data[k] = localStorage.getItem(k);
+    });
+    const idbAll = await idbGetAll();
+    Object.entries(idbAll).forEach(([k, v]) => { if (!(k in data)) data[k] = v; });
+
+    const payload = JSON.stringify({
+      format: 'seller-studio-full-backup',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      data,
+    });
+    const fname = `SellerStudio_Backup_${new Date().toISOString().slice(0, 10)}.sellerstudio`;
+    const blob = new Blob([payload], { type: 'application/octet-stream' });
+
+    // On iPhone/Android, prefer native Share Sheet (save straight to iCloud / Telegram Saved / Google Drive!)
+    if (navigator.share && navigator.canShare) {
+      try {
+        const file = new File([blob], fname, { type: 'application/octet-stream' });
+        if (navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], title: 'Бэкап Seller Studio PRO' });
+          if (showToast) showToast('☁️ Полный бэкап всех проектов отправлен!');
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = fname; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+    if (showToast) showToast('☁️ Полный бэкап (.sellerstudio) скачан! Сохрани его в Облако или Telegram.');
+  }
+
+  function importFullBackup(file, showToast) {
+    const r = new FileReader();
+    r.onload = async (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!parsed || parsed.format !== 'seller-studio-full-backup' || !parsed.data) {
+          throw new Error('Неверный формат файла бэкапа');
+        }
+        const entries = Object.entries(parsed.data);
+        for (const [k, v] of entries) {
+          try { localStorage.setItem(k, String(v)); } catch (e) {}
+          await idbPut(k, String(v));
+        }
+        if (showToast) showToast(`✅ Восстановлено! Перезагружаю студию...`);
+        setTimeout(() => location.reload(), 650);
+      } catch (err) {
+        if (showToast) showToast('⚠️ Не удалось прочитать файл бэкапа (.sellerstudio)');
+      }
+    };
+    r.readAsText(file);
+  }
+
+  function openBackupModal(showToast) {
+    let host = document.getElementById('vault-modal');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'vault-modal';
+      host.className = 'modal-backdrop hidden';
+      host.style.zIndex = '165';
+      document.body.appendChild(host);
+    }
+    const stCnt = countItems('xp365b_sticker_projects_v1');
+    const igCnt = countItems('xp365b_ig_projects_v1');
+    const hasBrand = !!localStorage.getItem('xp365b_brand_kit_v1');
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+    host.innerHTML = `
+      <div class="modal-card" style="max-width:560px;width:95vw;max-height:88dvh;display:flex;flex-direction:column;">
+        <div class="modal-header">
+          <div>
+            <h2>☁️ Защита данных и Бэкап</h2>
+            <p class="modal-sub">Чтобы проекты и фото не пропали даже при очистке кэша на iPhone, Android или ПК</p>
+          </div>
+          <button id="vault-close" class="btn btn-icon">✕</button>
+        </div>
+        <div class="modal-body" style="overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:12px;">
+          <div style="padding:11px 13px;border-radius:12px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);font-size:12.5px;line-height:1.45;">
+            <b>🛡 Авто-сейф IndexedDB активен</b> ${isPersisted ? '· Постоянное хранилище подтверждено' : ''}<br/>
+            <span class="muted">Сохранено сейчас: <b>${stCnt}</b> проект(ов) этикеток · <b>${igCnt}</b> проект(ов) инфографики${hasBrand ? ' · <b>ДНК бренда</b>' : ''}</span>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button id="vault-exp" class="btn btn-primary" style="padding:11px;font-size:13px;">☁️ Сохранить ВСЕ проекты в 1 файл (.sellerstudio)</button>
+            <button id="vault-imp" class="btn btn-subtle" style="padding:10px;font-size:13px;">📥 Восстановить ВСЕ проекты из файла (.sellerstudio)</button>
+            <p class="muted" style="font-size:11.5px;margin:0;">Совет: отправь файл бэкапа себе в <b>«Избранное» Telegram</b> или <b>iCloud / Яндекс.Диск</b> — так ты сможешь мгновенно перенести все карточки между телефоном и компьютером!</p>
+          </div>
+
+          <div style="padding:12px 13px;border-radius:12px;background:rgba(99,102,241,0.10);border:1px solid rgba(99,102,241,0.32);">
+            <div style="font-weight:700;font-size:13px;margin-bottom:5px;">📲 Установить как приложение (защита от очистки кэша!)</div>
+            ${isStandalone
+              ? `<div style="font-size:12px;color:#34d399;">✅ Уже установлено как отдельное приложение — данные защищены от очистки истории браузера!</div>`
+              : (deferredInstallPrompt
+                ? `<p class="muted" style="font-size:12px;margin:0 0 8px;">Установи студию на рабочий стол — откроется на весь экран без адресной строки.</p><button id="vault-pwa-btn" class="btn btn-ozon btn-xs" style="width:100%;padding:9px;">📲 Установить приложение</button>`
+                : (isIOS
+                  ? `<div style="font-size:12px;line-height:1.45;color:var(--text-muted);">На <b>iPhone</b> нажми кнопку <b>«Поделиться» (⬆️)</b> внизу Safari → выбери <b>«На экран Домой»</b>. iPhone будет хранить твои проекты в отдельной памяти приложения, даже если очистить кэш Safari!</div>`
+                  : `<div style="font-size:12px;line-height:1.45;color:var(--text-muted);">На <b>Android / ПК (Chrome)</b> нажми меню <b>⋮</b> → <b>«Установить приложение» / «На главный экран»</b>.</div>`
+                )
+              )
+            }
+          </div>
+        </div>
+      </div>`;
+
+    host.classList.remove('hidden');
+    const close = () => host.classList.add('hidden');
+    host.querySelector('#vault-close').onclick = close;
+    host.onclick = (e) => { if (e.target === host) close(); };
+
+    host.querySelector('#vault-exp').onclick = () => exportFullBackup(showToast);
+    const finp = document.createElement('input');
+    finp.type = 'file'; finp.accept = '.sellerstudio,.json';
+    finp.onchange = (e) => { if (e.target.files?.[0]) importFullBackup(e.target.files[0], showToast); };
+    host.querySelector('#vault-imp').onclick = () => finp.click();
+
+    const pwaBtn = host.querySelector('#vault-pwa-btn');
+    if (pwaBtn && deferredInstallPrompt) {
+      pwaBtn.onclick = async () => {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        close();
+      };
+    }
+  }
+
+  global.StickerStudio = global.StickerStudio || {};
+  global.StickerStudio.Vault = { openBackupModal, exportFullBackup };
+})(window);
+
+</script>
   <script>
 // Xprinter XP-365B specifications & Sticker Studio constants
 (function (global) {
@@ -10083,8 +10352,16 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
         <input id="ig-proj-name" type="text" placeholder="Название товара (например: Кофе Арабика 250г)" style="flex:1;min-width:200px;" />
         <button id="ig-proj-save" class="btn btn-primary btn-xs" style="padding:0 14px;">💾 Сохранить текущий проект</button>
       </div>
-      <div id="ig-proj-grid" class="ig-proj-grid"></div>`;
+      <div id="ig-proj-grid" class="ig-proj-grid"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+        <button id="ig-proj-vault" class="btn btn-ozon btn-xs" style="width:100%;padding:9px;">☁️ Защита от очистки кэша · Полный бэкап (.sellerstudio) и PWA</button>
+      </div>`;
     const { body, close } = openProModal('📁 Мои проекты инфографики', 'Веди сразу несколько товаров — переключайся между ними в 1 клик или дублируй под новый артикул', html, 740);
+
+    body.querySelector('#ig-proj-vault').onclick = () => {
+      close();
+      if (global.StickerStudio?.Vault) global.StickerStudio.Vault.openBackupModal(api.showToast);
+    };
 
     const grid = body.querySelector('#ig-proj-grid');
     const nameIn = body.querySelector('#ig-proj-name');
@@ -18577,8 +18854,9 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
             </div>
             <div id="st-proj-grid" class="ig-proj-grid"></div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
-              <button id="st-proj-exp-json" class="btn btn-subtle btn-xs" style="flex:1;min-width:180px;">📤 Резервная копия (.json для ПК)</button>
-              <button id="st-proj-imp-json" class="btn btn-subtle btn-xs" style="flex:1;min-width:180px;">📥 Загрузить файл (.json)</button>
+              <button id="st-proj-vault" class="btn btn-ozon btn-xs" style="flex:1;min-width:200px;">☁️ Полный бэкап всех проектов и установка PWA</button>
+              <button id="st-proj-exp-json" class="btn btn-subtle btn-xs" style="flex:1;min-width:160px;">📤 Экспорт .json (ПК)</button>
+              <button id="st-proj-imp-json" class="btn btn-subtle btn-xs" style="flex:1;min-width:160px;">📥 Импорт .json</button>
             </div>
           </div>
         </div>`;
@@ -18630,6 +18908,10 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
         saveList(list.slice(0, 20));
         renderList();
         showToast(`💾 Проект «${name}» (${state.pages.length} шт.) сохранён в приложении!`);
+      };
+      host.querySelector('#st-proj-vault').onclick = () => {
+        close();
+        if (window.StickerStudio?.Vault) window.StickerStudio.Vault.openBackupModal(showToast);
       };
       host.querySelector('#st-proj-exp-json').onclick = () => {
         if (exportProjectJson) {
