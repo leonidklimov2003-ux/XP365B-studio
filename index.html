@@ -2566,19 +2566,6 @@ input, textarea {
   .ig-mob-qbar.hidden { display: none !important; }
   .ig-mob-qbar .btn-xs { padding: 6px 10px; font-size: 12px; }
 
-  /* Compact 2-Row Topbar & Smooth Pages Bar for XP-365B Sticker Editor on small phones */
-  @media (max-width: 600px) {
-    #btn-zoom-out, #zoom-readout, #btn-zoom-in, .dpi-badge, #btn-preview-203 { display: none !important; }
-    .pages-bar {
-      overflow-x: auto !important;
-      flex-wrap: nowrap !important;
-      padding-right: 14px !important;
-      scrollbar-width: none;
-    }
-    .pages-bar::-webkit-scrollbar { display: none; }
-    .pages-bar > * { flex-shrink: 0; }
-  }
-
   .modal-card { width: 96vw !important; max-height: 88dvh !important; border-radius: 16px !important; }
 
   /* Pin 3D / Photo Studio preview at the TOP on mobile so sliders below NEVER hide the item! */
@@ -2589,35 +2576,43 @@ input, textarea {
     flex-direction: column !important;
     overflow: hidden !important;
   }
-  #studio3d-modal .modal-header { padding: 10px 12px !important; flex-shrink: 0; }
-  #studio3d-modal .modal-header .modal-sub { display: none; }
+  #studio3d-modal .modal-header { padding: 8px 12px !important; flex-shrink: 0 !important; }
+  #studio3d-modal .modal-header h2 { font-size: 14px !important; }
+  #studio3d-modal .modal-header .modal-sub { display: none !important; }
   #studio3d-modal .studio3d-layout {
     display: flex !important;
     flex-direction: column !important;
     flex: 1 !important;
     min-height: 0 !important;
     overflow: hidden !important;
-    padding: 8px !important;
-    gap: 8px !important;
+    padding: 6px 8px !important;
+    gap: 6px !important;
   }
   #studio3d-modal .studio3d-left {
     flex: none !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 5px !important;
+    gap: 4px !important;
   }
   #studio3d-modal .studio3d-stage {
-    height: 31dvh !important;
-    min-height: 185px !important;
-    max-height: 33dvh !important;
+    height: 33dvh !important;
+    min-height: 190px !important;
+    max-height: 35dvh !important;
     aspect-ratio: auto !important;
   }
-  #studio3d-modal .studio3d-hint { display: none; }
+  #studio3d-modal .studio3d-live-canvas {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    width: auto !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+  #studio3d-modal .studio3d-hint { display: none !important; }
   #studio3d-modal .s3d-mode-bar { gap: 4px !important; flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
   #studio3d-modal .s3d-zoom-pills { display: none !important; }
   #studio3d-modal .s3d-bar-row { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   #studio3d-modal .s3d-pills { flex-wrap: nowrap !important; }
-  #studio3d-modal .s3d-pill { white-space: nowrap !important; flex-shrink: 0; }
+  #studio3d-modal .s3d-pill { white-space: nowrap !important; flex-shrink: 0; font-size: 11px !important; padding: 4px 8px !important; }
   #studio3d-modal .studio3d-controls {
     flex: 1 !important;
     min-height: 0 !important;
@@ -2626,6 +2621,32 @@ input, textarea {
     padding-bottom: 18px !important;
     border-top: 1px solid var(--border);
     padding-top: 8px !important;
+  }
+}
+
+/* Compact 2-Row Topbar & Unclipped Pages Bar for XP-365B Sticker Editor on phones (top-level @media!) */
+@media (max-width: 600px) {
+  #btn-zoom-out, #zoom-readout, #btn-zoom-in, #btn-zoom-fit, #btn-preview-203, .dpi-badge { display: none !important; }
+  #btn-import-json { display: none !important; }
+  .pages-bar {
+    overflow-x: auto !important;
+    flex-wrap: nowrap !important;
+    padding: 5px 8px !important;
+    gap: 5px !important;
+    scrollbar-width: none;
+  }
+  .pages-bar::-webkit-scrollbar { display: none; }
+  .pages-controls {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+  }
+  .pages-controls .btn-xs {
+    padding: 5px 7px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
   }
 }
 
