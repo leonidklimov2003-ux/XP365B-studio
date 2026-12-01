@@ -462,6 +462,136 @@ input, textarea {
   box-shadow: 0 0 10px rgba(99, 102, 241, 0.28);
 }
 
+/* Multi-Set Switcher Trigger & Popover */
+.sets-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.14)) !important;
+  color: #e0f2fe !important;
+  font-weight: 600 !important;
+  max-width: 210px;
+}
+.sets-trigger-btn:hover {
+  border-color: rgba(56, 189, 248, 0.85) !important;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.28);
+}
+#active-set-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 118px;
+}
+.sets-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.28);
+  color: #bae6fd;
+  font-size: 10px;
+  font-weight: 700;
+}
+.sets-popover {
+  width: 350px;
+}
+.sets-create-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.sets-create-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--text);
+  font-size: 12px;
+  outline: none;
+}
+.sets-create-row input:focus {
+  border-color: #38bdf8;
+}
+.sets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.set-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.set-item:hover {
+  border-color: rgba(56, 189, 248, 0.6);
+  background: rgba(56, 189, 248, 0.1);
+}
+.set-item.active {
+  border-color: #38bdf8;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.18));
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+}
+.set-item-info {
+  min-width: 0;
+  flex: 1;
+}
+.set-item-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.set-item-meta {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.set-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.set-act-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.set-act-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+.set-act-btn.danger:hover {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
 /* Multi-sticker Pages Bar — Clean 2-Tier Floating Bottom Dock */
 .pages-bar {
   position: fixed;
@@ -3895,8 +4025,26 @@ body.theme-light .context-menu .ctx-danger { color: #dc2626; }
           </div>
         </div>
 
+        <!-- Dedicated Sets Switcher Popover Window -->
+        <div id="sets-popover" class="markup-popover sets-popover hidden" role="dialog" aria-label="Наборы этикеток">
+          <div class="markup-pop-head">
+            <span>📦 Мои наборы этикеток</span>
+            <button id="btn-close-sets" class="btn btn-icon" style="width:24px;height:24px;font-size:12px;" title="Закрыть">✕</button>
+          </div>
+          <div class="markup-pop-body">
+            <div class="sets-create-row">
+              <input id="sets-new-name" type="text" placeholder="Название нового набора..." maxlength="36" />
+              <button id="btn-sets-create" type="button" class="btn btn-primary btn-xs">+ Создать</button>
+            </div>
+            <div id="sets-list" class="sets-list"></div>
+            <div class="muted" style="font-size:10.5px;margin-top:8px;text-align:center;">Текущий набор сохраняется автоматически</div>
+          </div>
+        </div>
+
         <div id="pages-bar" class="pages-bar">
           <div class="pages-controls">
+            <button id="btn-open-sets" class="btn btn-subtle btn-xs sets-trigger-btn" title="Переключиться между наборами этикеток или создать новый набор">📦 <span id="active-set-label">Основной набор</span> <span id="active-set-count" class="sets-count-badge">1</span> ▾</button>
+            <span class="pages-ctrl-sep"></span>
             <button id="btn-open-markup" class="btn btn-subtle btn-xs" title="Разметка: сетка 5 мм, безопасные поля, линейки и печатные узоры">📐 Разметка</button>
             <span class="pages-ctrl-sep"></span>
             <button id="btn-open-roll" class="btn btn-subtle btn-xs" title="Живая термолента + Мульти-лист «Что входит в набор»">🎞️ Лента</button>
@@ -15973,12 +16121,15 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   const { uid } = global.StickerStudio.Constants;
   const { cloneTemplateDoc } = global.StickerStudio.Templates;
 
+  const STORAGE_KEY_SETS = 'xp365b_studio_sets_v1';
   const STORAGE_KEY_PROJECT = 'xp365b_studio_project_v2';
   const STORAGE_KEY_CURRENT_OLD = 'xp365b_studio_current_v1';
   const STORAGE_KEY_SAVED = 'xp365b_studio_saved_v1';
 
   const state = {
-    pages: [], // Array of sticker docs in the current project!
+    sets: [], // Array of named sticker sets: { id, name, pages, currentPageIndex, updatedAt }
+    activeSetId: null,
+    pages: [], // Array of sticker docs in the currently active set!
     currentPageIndex: 0,
     get doc() {
       return this.pages[this.currentPageIndex] || this.pages[0];
@@ -16016,8 +16167,25 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     return JSON.parse(JSON.stringify(obj));
   }
 
+  function getActiveSet() {
+    return state.sets.find((s) => s.id === state.activeSetId) || state.sets[0] || null;
+  }
+
   function persistCurrent() {
     try {
+      const activeSet = getActiveSet();
+      if (activeSet) {
+        activeSet.pages = state.pages;
+        activeSet.currentPageIndex = state.currentPageIndex;
+        activeSet.updatedAt = new Date().toLocaleDateString('ru-RU');
+      }
+      localStorage.setItem(
+        STORAGE_KEY_SETS,
+        JSON.stringify({
+          activeSetId: state.activeSetId,
+          sets: state.sets,
+        })
+      );
       localStorage.setItem(
         STORAGE_KEY_PROJECT,
         JSON.stringify({
@@ -16054,32 +16222,152 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
   function initState() {
     loadSavedDesigns();
-    let loadedPages = null;
-    let loadedIdx = 0;
+    let loadedSets = null;
+    let loadedActiveId = null;
     try {
-      const rawProj = localStorage.getItem(STORAGE_KEY_PROJECT);
-      if (rawProj) {
-        const parsed = JSON.parse(rawProj);
-        if (parsed && Array.isArray(parsed.pages) && parsed.pages.length) {
-          loadedPages = parsed.pages;
-          loadedIdx = Math.min(parsed.currentPageIndex || 0, loadedPages.length - 1);
-        }
-      }
-      if (!loadedPages) {
-        const rawOld = localStorage.getItem(STORAGE_KEY_CURRENT_OLD);
-        if (rawOld) {
-          const oldDoc = JSON.parse(rawOld);
-          if (oldDoc && oldDoc.elements) loadedPages = [oldDoc];
+      const rawSets = localStorage.getItem(STORAGE_KEY_SETS);
+      if (rawSets) {
+        const parsedSets = JSON.parse(rawSets);
+        if (parsedSets && Array.isArray(parsedSets.sets) && parsedSets.sets.length) {
+          loadedSets = parsedSets.sets.filter((s) => s && Array.isArray(s.pages) && s.pages.length);
+          loadedActiveId = parsedSets.activeSetId;
         }
       }
     } catch (e) {
-      loadedPages = null;
+      loadedSets = null;
     }
 
-    state.pages = loadedPages || [cloneTemplateDoc('tpl_weekly_75x120')];
-    state.currentPageIndex = loadedIdx;
+    if (loadedSets && loadedSets.length) {
+      state.sets = loadedSets;
+      const act = state.sets.find((s) => s.id === loadedActiveId) || state.sets[0];
+      state.activeSetId = act.id;
+      state.pages = act.pages;
+      state.currentPageIndex = Math.min(act.currentPageIndex || 0, state.pages.length - 1);
+    } else {
+      let loadedPages = null;
+      let loadedIdx = 0;
+      try {
+        const rawProj = localStorage.getItem(STORAGE_KEY_PROJECT);
+        if (rawProj) {
+          const parsed = JSON.parse(rawProj);
+          if (parsed && Array.isArray(parsed.pages) && parsed.pages.length) {
+            loadedPages = parsed.pages;
+            loadedIdx = Math.min(parsed.currentPageIndex || 0, loadedPages.length - 1);
+          }
+        }
+        if (!loadedPages) {
+          const rawOld = localStorage.getItem(STORAGE_KEY_CURRENT_OLD);
+          if (rawOld) {
+            const oldDoc = JSON.parse(rawOld);
+            if (oldDoc && oldDoc.elements) loadedPages = [oldDoc];
+          }
+        }
+      } catch (e) {
+        loadedPages = null;
+      }
+
+      const initPages = loadedPages || [cloneTemplateDoc('tpl_weekly_75x120')];
+      const firstSet = {
+        id: uid('set'),
+        name: 'Основной набор',
+        pages: initPages,
+        currentPageIndex: loadedIdx,
+        updatedAt: new Date().toLocaleDateString('ru-RU'),
+      };
+      state.sets = [firstSet];
+      state.activeSetId = firstSet.id;
+      state.pages = firstSet.pages;
+      state.currentPageIndex = loadedIdx;
+      persistCurrent();
+    }
+
     state.history = [deepClone({ pages: state.pages, currentPageIndex: state.currentPageIndex })];
     state.historyIndex = 0;
+  }
+
+  // ==================== MULTI-SET OPERATIONS ====================
+  function switchSet(setId) {
+    const target = state.sets.find((s) => s.id === setId);
+    if (!target || target.id === state.activeSetId) return;
+    persistCurrent();
+    state.activeSetId = target.id;
+    state.pages = target.pages;
+    state.currentPageIndex = Math.min(target.currentPageIndex || 0, state.pages.length - 1);
+    state.selectedId = null;
+    state.history = [deepClone({ pages: state.pages, currentPageIndex: state.currentPageIndex })];
+    state.historyIndex = 0;
+    persistCurrent();
+    notify();
+  }
+
+  function createNewSet(customName, initialPages) {
+    persistCurrent();
+    const cur = state.doc;
+    const defaultName = (customName || '').trim() || `Набор ${state.sets.length + 1}`;
+    const pages =
+      Array.isArray(initialPages) && initialPages.length
+        ? deepClone(initialPages)
+        : [
+            {
+              name: 'Этикетка 1',
+              widthMm: cur ? cur.widthMm : 58,
+              heightMm: cur ? cur.heightMm : 80,
+              gapMm: cur && cur.gapMm != null ? cur.gapMm : 2,
+              paperTheme: (cur && cur.paperTheme) || 'white',
+              printer: cur && cur.printer ? deepClone(cur.printer) : { ditherMode: 'threshold', threshold: 150, invert: false, offsetXMm: 0, offsetYMm: 0, density: 10, speed: 4 },
+              elements: [],
+            },
+          ];
+    const newSet = {
+      id: uid('set'),
+      name: defaultName,
+      pages,
+      currentPageIndex: 0,
+      updatedAt: new Date().toLocaleDateString('ru-RU'),
+    };
+    state.sets.push(newSet);
+    state.activeSetId = newSet.id;
+    state.pages = newSet.pages;
+    state.currentPageIndex = 0;
+    state.selectedId = null;
+    state.history = [deepClone({ pages: state.pages, currentPageIndex: 0 })];
+    state.historyIndex = 0;
+    persistCurrent();
+    notify();
+    return newSet;
+  }
+
+  function renameSet(setId, newName) {
+    const target = state.sets.find((s) => s.id === setId);
+    const trimmed = (newName || '').trim();
+    if (!target || !trimmed) return;
+    target.name = trimmed;
+    persistCurrent();
+    notify();
+  }
+
+  function duplicateSet(setId) {
+    const src = state.sets.find((s) => s.id === setId);
+    if (!src) return null;
+    return createNewSet(`${src.name} (копия)`, src.pages);
+  }
+
+  function deleteSet(setId) {
+    if (state.sets.length <= 1) return;
+    const idx = state.sets.findIndex((s) => s.id === setId);
+    if (idx < 0) return;
+    state.sets.splice(idx, 1);
+    if (state.activeSetId === setId) {
+      const next = state.sets[Math.max(0, idx - 1)] || state.sets[0];
+      state.activeSetId = next.id;
+      state.pages = next.pages;
+      state.currentPageIndex = Math.min(next.currentPageIndex || 0, state.pages.length - 1);
+      state.selectedId = null;
+      state.history = [deepClone({ pages: state.pages, currentPageIndex: state.currentPageIndex })];
+      state.historyIndex = 0;
+    }
+    persistCurrent();
+    notify();
   }
 
   function mutateDoc(mutator, recordHistory = true, opts) {
@@ -16296,6 +16584,12 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     notify,
     mutateDoc,
     loadDoc,
+    getActiveSet,
+    switchSet,
+    createNewSet,
+    renameSet,
+    duplicateSet,
+    deleteSet,
     switchPage,
     addBlankPage,
     duplicateCurrentPage,
@@ -16363,6 +16657,12 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     notify,
     mutateDoc,
     loadDoc,
+    getActiveSet,
+    switchSet,
+    createNewSet,
+    renameSet,
+    duplicateSet,
+    deleteSet,
     switchPage,
     addBlankPage,
     duplicateCurrentPage,
@@ -20184,6 +20484,8 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     const closePop = () => pop.classList.add('hidden');
     openBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      const setsPop = $('sets-popover');
+      if (setsPop) setsPop.classList.add('hidden');
       syncMarkupUI();
       pop.classList.toggle('hidden');
     });
@@ -20227,18 +20529,170 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     syncMarkupUI();
   }
 
+  // ==================== MULTI-SET SWITCHER POPOVER ====================
+  function syncActiveSetBtn() {
+    const lbl = $('active-set-label');
+    const cnt = $('active-set-count');
+    const act = getActiveSet();
+    if (lbl && act) lbl.textContent = act.name || 'Основной набор';
+    if (cnt) cnt.textContent = String(state.pages.length);
+  }
+
+  function renderSetsPopover() {
+    const list = $('sets-list');
+    if (!list) return;
+    const escHtml = (s) =>
+      String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    const pluralStickers = (n) => {
+      const m10 = n % 10;
+      const m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return `${n} этикетка`;
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return `${n} этикетки`;
+      return `${n} этикеток`;
+    };
+    list.innerHTML = state.sets
+      .map((s) => {
+        const isAct = s.id === state.activeSetId;
+        const count = s.id === state.activeSetId ? state.pages.length : (s.pages ? s.pages.length : 1);
+        const delBtn =
+          state.sets.length > 1
+            ? `<button type="button" class="set-act-btn danger" data-set-del="${s.id}" title="Удалить набор">🗑</button>`
+            : '';
+        return `
+          <div class="set-item ${isAct ? 'active' : ''}" data-set-id="${s.id}">
+            <div class="set-item-info">
+              <div class="set-item-name">${isAct ? '● ' : ''}${escHtml(s.name)}</div>
+              <div class="set-item-meta">${pluralStickers(count)}${s.updatedAt ? ' · ' + escHtml(s.updatedAt) : ''}</div>
+            </div>
+            <div class="set-item-actions">
+              <button type="button" class="set-act-btn" data-set-ren="${s.id}" title="Переименовать">✏️</button>
+              <button type="button" class="set-act-btn" data-set-dup="${s.id}" title="Дублировать набор">⧉</button>
+              ${delBtn}
+            </div>
+          </div>`;
+      })
+      .join('');
+
+    list.querySelectorAll('.set-item').forEach((row) => {
+      const sid = row.dataset.setId;
+      row.addEventListener('click', (e) => {
+        if (e.target.closest('button')) return;
+        switchSet(sid);
+        fitZoom();
+        const pop = $('sets-popover');
+        if (pop) pop.classList.add('hidden');
+        const act = getActiveSet();
+        if (act) showToast(`Открыт набор: ${act.name}`);
+      });
+    });
+
+    list.querySelectorAll('[data-set-ren]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const sid = btn.dataset.setRen;
+        const cur = state.sets.find((x) => x.id === sid);
+        const nextName = prompt('Новое название набора:', cur ? cur.name : '');
+        if (nextName && nextName.trim()) {
+          renameSet(sid, nextName.trim());
+          renderSetsPopover();
+          syncActiveSetBtn();
+        }
+      });
+    });
+
+    list.querySelectorAll('[data-set-dup]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const copy = duplicateSet(btn.dataset.setDup);
+        if (copy) {
+          fitZoom();
+          renderSetsPopover();
+          syncActiveSetBtn();
+          showToast(`Создана копия: ${copy.name}`);
+        }
+      });
+    });
+
+    list.querySelectorAll('[data-set-del]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const sid = btn.dataset.setDel;
+        const cur = state.sets.find((x) => x.id === sid);
+        if (!confirm(`Удалить набор «${cur ? cur.name : ''}» со всеми его этикетками?`)) return;
+        deleteSet(sid);
+        fitZoom();
+        renderSetsPopover();
+        syncActiveSetBtn();
+        showToast('Набор удалён');
+      });
+    });
+  }
+
+  function initSetsPopover() {
+    const pop = $('sets-popover');
+    const openBtn = $('btn-open-sets');
+    const closeBtn = $('btn-close-sets');
+    const nameInput = $('sets-new-name');
+    const createBtn = $('btn-sets-create');
+    if (!pop || !openBtn) return;
+
+    const closePop = () => pop.classList.add('hidden');
+    openBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const mkPop = $('markup-popover');
+      if (mkPop) mkPop.classList.add('hidden');
+      renderSetsPopover();
+      pop.classList.toggle('hidden');
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closePop);
+    document.addEventListener('click', (e) => {
+      if (!pop.classList.contains('hidden') && !pop.contains(e.target) && !openBtn.contains(e.target)) {
+        closePop();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !pop.classList.contains('hidden')) closePop();
+    });
+
+    const handleCreate = () => {
+      const val = nameInput ? nameInput.value.trim() : '';
+      const created = createNewSet(val);
+      if (nameInput) nameInput.value = '';
+      fitZoom();
+      syncActiveSetBtn();
+      closePop();
+      showToast(`Создан новый набор: ${created.name} ✨`);
+    };
+    if (createBtn) createBtn.addEventListener('click', handleCreate);
+    if (nameInput) {
+      nameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleCreate();
+        }
+      });
+    }
+    syncActiveSetBtn();
+  }
+
   initPrintModal();
   initOzonBarcodeModal();
   initNotesModal();
   initProTools();
   initMobileNav();
   initMarkupPopover();
+  initSetsPopover();
 
   subscribe((_st, opts) => {
     syncTopBar();
     renderCanvas();
     renderPagesBar();
     syncMarkupUI();
+    syncActiveSetBtn();
     if (!opts || !opts.skipInspector) {
       renderInspector();
     }
