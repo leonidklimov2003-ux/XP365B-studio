@@ -408,27 +408,77 @@ input, textarea {
   background-size: 100% 100%, 20px 20px;
   background-color: var(--canvas-bg);
   overflow: auto;
-  padding: 78px 296px 76px 280px;
+  padding: 78px 296px 108px 280px;
 }
 
-/* Multi-sticker Pages Bar — Floating Bottom Pill Island */
-.pages-bar {
+/* Dedicated Markup & Grid Popover Window */
+.markup-popover {
   position: fixed;
-  bottom: 14px;
+  bottom: 102px;
   left: 50%;
   transform: translateX(-50%);
-  max-width: calc(100vw - 580px);
-  min-width: 340px;
-  height: 44px;
+  width: 310px;
+  max-width: calc(100vw - 24px);
   background: var(--bg-panel-glass);
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  box-shadow: var(--island-shadow);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  z-index: 45;
+  overflow: hidden;
+}
+.markup-pop-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 10px;
-  gap: 8px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  background: rgba(99, 102, 241, 0.1);
+}
+.markup-pop-body {
+  padding: 12px 14px;
+}
+.markup-group-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.markup-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 10px 0;
+}
+#btn-open-markup.markup-active {
+  border-color: rgba(129, 140, 248, 0.75);
+  background: rgba(99, 102, 241, 0.22);
+  color: #e0e7ff;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.28);
+}
+
+/* Multi-sticker Pages Bar — Clean 2-Tier Floating Bottom Dock */
+.pages-bar {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100vw - 576px));
+  min-width: 360px;
+  background: var(--bg-panel-glass);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  box-shadow: var(--island-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 7px 10px 8px;
+  gap: 7px;
   z-index: 22;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -437,48 +487,71 @@ input, textarea {
 .pages-pills {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   overflow-x: auto;
-  flex: 1;
-  padding: 2px 0;
+  width: 100%;
+  padding: 3px 2px 4px;
 }
 .pages-pills::-webkit-scrollbar {
   height: 4px;
 }
 .pages-pills::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: rgba(148, 163, 184, 0.32);
   border-radius: 2px;
 }
 
 .page-pill {
+  --pill-rgb: 129, 140, 248;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 9px;
-  border-radius: 6px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(var(--pill-rgb), 0.14), rgba(15, 23, 42, 0.72));
+  border: 1px solid rgba(var(--pill-rgb), 0.42);
+  box-shadow: 0 0 10px rgba(var(--pill-rgb), 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
   font-size: 12px;
   font-weight: 500;
-  cursor: pointer;
+  cursor: grab;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  transition: border-color 0.18s, background 0.18s, color 0.18s, box-shadow 0.18s, transform 0.16s;
+}
+.page-pill:nth-child(6n + 1) { --pill-rgb: 129, 140, 248; } /* Indigo */
+.page-pill:nth-child(6n + 2) { --pill-rgb: 56, 189, 248; }  /* Sky */
+.page-pill:nth-child(6n + 3) { --pill-rgb: 52, 211, 153; }  /* Emerald */
+.page-pill:nth-child(6n + 4) { --pill-rgb: 244, 114, 182; } /* Rose */
+.page-pill:nth-child(6n + 5) { --pill-rgb: 251, 191, 36; }  /* Amber */
+.page-pill:nth-child(6n + 6) { --pill-rgb: 192, 132, 252; } /* Violet */
+
+.page-pill-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(var(--pill-rgb), 0.45);
 }
 .page-pill:hover {
-  background: var(--bg-hover);
-  color: var(--text);
+  background: linear-gradient(135deg, rgba(var(--pill-rgb), 0.25), rgba(30, 41, 59, 0.85));
+  border-color: rgba(var(--pill-rgb), 0.82);
+  box-shadow: 0 0 16px rgba(var(--pill-rgb), 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 .page-pill.active {
-  background: var(--accent-soft);
-  border-color: var(--accent);
-  color: var(--accent-text);
-  font-weight: 600;
+  background: linear-gradient(135deg, rgba(var(--pill-rgb), 0.36), rgba(99, 102, 241, 0.28));
+  border-color: rgba(var(--pill-rgb), 0.98);
+  box-shadow: 0 0 18px rgba(var(--pill-rgb), 0.48), 0 0 0 1px rgba(var(--pill-rgb), 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-weight: 700;
 }
-.page-pill.dragging {
-  opacity: 0.45;
+.page-pill.dragging,
+.page-pill.dragging-live {
   cursor: grabbing;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 22px rgba(var(--pill-rgb), 0.65);
+  z-index: 10;
 }
 .page-pill.drag-over {
   border-color: var(--ok);
@@ -488,7 +561,7 @@ input, textarea {
 .page-pill-del {
   background: transparent;
   border: none;
-  color: var(--text-muted);
+  color: rgba(226, 232, 240, 0.72);
   cursor: pointer;
   font-size: 11px;
   padding: 0 2px;
@@ -501,8 +574,28 @@ input, textarea {
 .pages-controls {
   display: flex;
   align-items: center;
-  gap: 5px;
-  flex-shrink: 0;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pages-ctrl-sep {
+  width: 1px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.14);
+  margin: 0 2px;
+}
+.stage-wrapper.no-rulers {
+  grid-template-columns: auto;
+  grid-template-rows: auto;
+  gap: 0;
+}
+.stage-wrapper.no-rulers .ruler-corner,
+.stage-wrapper.no-rulers .ruler-top,
+.stage-wrapper.no-rulers .ruler-left {
+  display: none;
 }
 .btn-xs {
   padding: 4px 9px;
@@ -1484,9 +1577,10 @@ input, textarea {
     width: 254px;
   }
   .canvas-viewport {
-    padding: 74px 276px 72px 260px;
+    padding: 74px 276px 108px 260px;
   }
   .pages-bar {
+    width: calc(100vw - 536px);
     max-width: calc(100vw - 536px);
   }
 }
@@ -1543,13 +1637,18 @@ input, textarea {
   }
 
   .canvas-viewport {
-    padding: 16px 12px calc(130px + env(safe-area-inset-bottom));
+    padding: 16px 12px calc(154px + env(safe-area-inset-bottom));
     touch-action: pan-x pan-y;
+  }
+
+  .markup-popover {
+    bottom: calc(150px + env(safe-area-inset-bottom));
   }
 
   .pages-bar {
     left: 0;
     right: 0;
+    width: 100%;
     transform: none;
     max-width: 100%;
     min-width: 0;
@@ -1557,8 +1656,8 @@ input, textarea {
     border-left: none;
     border-right: none;
     bottom: calc(58px + env(safe-area-inset-bottom));
-    height: 42px;
-    padding: 0 8px;
+    height: auto;
+    padding: 6px 8px;
   }
 
   .sidebar-left,
@@ -2959,23 +3058,142 @@ input, textarea {
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
   }
+  .notes-fs-header {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    padding: 8px 12px !important;
+    align-items: center !important;
+  }
+  .notes-fs-header > div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
   .notes-fs-header .modal-sub { display: none; }
-  .notes-fs-header h2 { font-size: 14px !important; }
-  .notes-mob-switch { display: flex !important; }
+  .notes-fs-header h2 {
+    font-size: 15px !important;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .notes-fs-header > div:last-child {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+    width: 100%;
+  }
+  .notes-mob-switch {
+    display: flex !important;
+    flex: 1 1 auto;
+    background: rgba(15, 23, 42, 0.72);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .notes-mob-switch .s3d-pill {
+    flex: 1;
+    text-align: center;
+    padding: 6px 8px !important;
+    font-size: 12.5px !important;
+    font-weight: 700 !important;
+  }
   .notes-fs-layout {
-    grid-template-columns: 1fr !important;
-    padding: 8px 10px !important;
+    display: block !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 10px 36px !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+  }
+  .notes-fs-layout .notes-editor-col {
+    overflow: visible !important;
+    height: auto !important;
+    min-height: auto !important;
+    padding-bottom: 28px !important;
   }
   .notes-fs-layout .notes-preview-col {
     display: none;
-    border-left: none;
-    padding-left: 0;
+    border-left: none !important;
+    padding-left: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    padding-bottom: 28px !important;
   }
-  .notes-fs-layout.mob-show-preview .notes-editor-col { display: none; }
-  .notes-fs-layout.mob-show-preview .notes-preview-col { display: flex; }
+  .notes-fs-layout.mob-show-preview .notes-editor-col { display: none !important; }
+  .notes-fs-layout.mob-show-preview .notes-preview-col { display: flex !important; }
+  .note-paper-sheet {
+    flex: 0 0 auto !important;
+    min-height: 210px !important;
+  }
   .note-sheet-head { padding: 12px 14px 8px; }
   .note-sheet-title { font-size: 18px !important; }
-  .note-body-rich { min-height: 32dvh; padding: 12px 14px 18px; font-size: 16px; }
+  .note-body-rich {
+    flex: 0 0 auto !important;
+    min-height: 145px !important;
+    max-height: 44dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 14px 18px;
+    font-size: 16px;
+  }
+  .notes-fs-layout .notes-preview-strip {
+    max-height: none !important;
+    overflow: visible !important;
+    align-items: center !important;
+  }
+  .note-page-card {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .note-page-card canvas {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* Clean Collapsible Cards inside Hybrid Photo Studio */
+.s3d-acc {
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  transition: border-color 0.16s ease;
+}
+.s3d-acc[open] {
+  border-color: rgba(129, 140, 248, 0.42);
+}
+.s3d-acc-head {
+  list-style: none;
+  cursor: pointer;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  background: rgba(255, 255, 255, 0.02);
+}
+.s3d-acc-head::-webkit-details-marker { display: none; }
+.s3d-acc-head::after {
+  content: '▸';
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: transform 0.16s ease;
+}
+.s3d-acc[open] > .s3d-acc-head::after {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+.s3d-acc-body {
+  padding: 9px 11px 11px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 /* All-Stickers Visual Grid inside Print & Export Modal */
@@ -3649,9 +3867,38 @@ body.theme-light .context-menu .ctx-danger { color: #dc2626; }
             <div id="scan-beam" class="scan-beam"></div>
           </div>
         </div>
+        <!-- Dedicated Markup & Grid Popover Window -->
+        <div id="markup-popover" class="markup-popover hidden" role="dialog" aria-label="Разметка этикетки">
+          <div class="markup-pop-head">
+            <span>📐 Разметка и узор листа</span>
+            <button id="btn-close-markup" class="btn btn-icon" style="width:24px;height:24px;font-size:12px;" title="Закрыть">✕</button>
+          </div>
+          <div class="markup-pop-body">
+            <div class="markup-group-label">Вспомогательная разметка (не печатается)</div>
+            <label class="checkbox-row"><input type="checkbox" id="mk-grid" /><span>Сетка 5 мм</span></label>
+            <label class="checkbox-row"><input type="checkbox" id="mk-safe" /><span>Безопасные поля (2 мм)</span></label>
+            <label class="checkbox-row"><input type="checkbox" id="mk-rulers" checked /><span>Линейки в миллиметрах</span></label>
+            <label class="checkbox-row"><input type="checkbox" id="mk-snap" checked /><span>Привязка к шагу 0.5 мм</span></label>
+            <div class="markup-divider"></div>
+            <div class="field" style="margin-bottom:8px;">
+              <label>Печатный узор фона (печатается на этикетке)</label>
+              <select id="mk-bg-pattern">
+                <option value="none">Чистый фон</option>
+                <option value="dots">Точки Bullet Journal (4.5 мм)</option>
+                <option value="grid">Тетрадная клетка (5 мм)</option>
+                <option value="lines">Тетрадная линейка (6 мм)</option>
+                <option value="diagonal">Косая ретро-штриховка</option>
+                <option value="stars-bg">Звёздная россыпь</option>
+              </select>
+            </div>
+            <button id="btn-markup-clean" type="button" class="btn btn-subtle btn-xs" style="width:100%;">✨ Сделать чистый лист (убрать всё)</button>
+          </div>
+        </div>
+
         <div id="pages-bar" class="pages-bar">
-          <div id="pages-pills" class="pages-pills"></div>
           <div class="pages-controls">
+            <button id="btn-open-markup" class="btn btn-subtle btn-xs" title="Разметка: сетка 5 мм, безопасные поля, линейки и печатные узоры">📐 Разметка</button>
+            <span class="pages-ctrl-sep"></span>
             <button id="btn-open-roll" class="btn btn-subtle btn-xs" title="Живая термолента + Мульти-лист «Что входит в набор»">🎞️ Лента</button>
             <button id="btn-export-json" class="btn btn-subtle btn-xs" title="Сохранить весь проект в файл .json (для переноса ПК ↔ iPhone)">💾</button>
             <button id="btn-import-json" class="btn btn-subtle btn-xs" title="Загрузить проект из файла .json">📂</button>
@@ -3659,6 +3906,7 @@ body.theme-light .context-menu .ctx-danger { color: #dc2626; }
             <button id="btn-page-dup" class="btn btn-subtle btn-xs" title="Создать копию текущей этикетки (сохранит рамку и шрифты)">⧉ Дубль</button>
             <button id="btn-page-add" class="btn btn-primary btn-xs" title="Добавить новую пустую этикетку в проект">+ Новая</button>
           </div>
+          <div id="pages-pills" class="pages-pills"></div>
         </div>
         <div class="viewport-footer">
           <span id="status-coords">Готово · Xprinter XP-365B (203 DPI = 8 точек/мм)</span>
@@ -3977,7 +4225,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
           <button id="btn-notes-library" class="btn btn-subtle btn-xs notes-mob-lib-btn" title="Архив сохранённых заметок">📚 Заметки</button>
           <div class="notes-mob-switch">
             <button class="s3d-pill active" data-nview="edit">✏️ Текст</button>
-            <button class="s3d-pill" data-nview="preview">👁 Превью</button>
+            <button class="s3d-pill" data-nview="preview">👁 Наклейка</button>
           </div>
           <button id="btn-close-notes" class="btn btn-icon">✕</button>
         </div>
@@ -4244,47 +4492,63 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
             <button class="s3d-tab-btn" data-tab="info">🎨 Инфографика</button>
           </div>
 
-          <!-- TAB 1: SCENE & MULTI-STICKER -->
+          <!-- TAB 1: SCENE & MULTI-STICKER (3 Clean Collapsible Cards) -->
           <div id="s3d-pane-scene" class="s3d-pane">
-            <div class="grid-2">
-              <div id="s3d-bg-field" class="field hidden">
-                <label>Живой фон 3D</label>
-                <select id="s3d-backdrop"></select>
+            <!-- Card 1: Stickers on Object (Open by default) -->
+            <details class="s3d-acc" open>
+              <summary class="s3d-acc-head">🏷 1. Наклейки на предмете</summary>
+              <div class="s3d-acc-body">
+                <div id="s3d-multi-box" class="s3d-multi-box" style="margin:0;padding:0;border:none;background:transparent;">
+                  <div style="display:flex;gap:6px;margin-bottom:8px;">
+                    <button id="btn-s3d-add-sticker" class="btn btn-primary btn-xs" style="flex:1;">+ Наклеить ещё</button>
+                    <button id="btn-s3d-reset-stickers" class="btn btn-subtle btn-xs" title="Сбросить на 1 по центру">↺ Сброс</button>
+                  </div>
+                  <div id="s3d-sticker-list" class="s3d-layers-list" style="margin-bottom:6px;"></div>
+                  <div id="s3d-sticker-editor" class="s3d-layer-editor" style="margin-top:0;"></div>
+                </div>
               </div>
-              <div class="field">
-                <label>Формат фото</label>
-                <select id="s3d-ratio">
-                  <option value="3:4" selected>3:4 Ozon (1200×1600)</option>
-                  <option value="1:1">1:1 (1200×1200)</option>
-                  <option value="16:9">16:9 (1600×900)</option>
-                </select>
+            </details>
+
+            <!-- Card 2: Frame, Lighting & Background -->
+            <details class="s3d-acc">
+              <summary class="s3d-acc-head">🎬 2. Кадр, свет и фон</summary>
+              <div class="s3d-acc-body">
+                <div id="s3d-bg-field" class="field hidden" style="margin-bottom:8px;">
+                  <label>Живой фон 3D</label>
+                  <select id="s3d-backdrop"></select>
+                </div>
+                <div class="field" style="margin-bottom:8px;">
+                  <label>Формат фото</label>
+                  <select id="s3d-ratio">
+                    <option value="3:4" selected>3:4 Ozon (1200×1600)</option>
+                    <option value="1:1">1:1 (1200×1200)</option>
+                    <option value="16:9">16:9 (1600×900)</option>
+                  </select>
+                </div>
+
+                <div class="grid-2" style="margin-bottom:8px;">
+                  <div class="field" style="margin-bottom:0;"><label>☀ Блик</label><input id="s3d-sheen" type="range" min="0" max="0.85" step="0.05" value="0.35" /></div>
+                  <div class="field" style="margin-bottom:0;"><label>🎨 В свет фото</label><input id="s3d-blend" type="range" min="0" max="1" step="0.05" value="0.42" /></div>
+                </div>
+                <input id="s3d-zoom" type="range" min="1" max="3" step="0.05" value="1" class="hidden" />
+
+                <div style="display:flex;gap:6px;">
+                  <button id="btn-s3d-bg-upload" class="btn btn-subtle btn-xs" style="flex:1;">🖼 Своё фото на фон</button>
+                  <button id="btn-s3d-bg-clear" class="btn btn-subtle btn-xs hidden">✕ Убрать фото</button>
+                </div>
               </div>
-            </div>
+            </details>
 
-            <div class="grid-3">
-              <div class="field"><label>🔍 Лупа</label><input id="s3d-zoom" type="range" min="1" max="3" step="0.05" value="1" /></div>
-              <div class="field"><label>☀ Блик</label><input id="s3d-sheen" type="range" min="0" max="0.85" step="0.05" value="0.35" /></div>
-              <div class="field"><label>🎨 В свет фото</label><input id="s3d-blend" type="range" min="0" max="1" step="0.05" value="0.42" /></div>
-            </div>
-
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-              <label class="checkbox-row" style="margin:0;"><input id="s3d-show-scale" type="checkbox" /><span>📏 Размер в мм</span></label>
-              <button id="btn-s3d-quad" class="btn btn-subtle btn-xs" title="Тянуть 4 уголка этикетки под любой угол (удобно для Своего фото)">📐 4 угла</button>
-            </div>
-
-            <div id="s3d-multi-box" class="s3d-multi-box">
-              <div style="display:flex;gap:6px;margin-bottom:6px;">
-                <button id="btn-s3d-add-sticker" class="btn btn-primary btn-xs" style="flex:1;">+ Наклеить ещё этикетку</button>
-                <button id="btn-s3d-reset-stickers" class="btn btn-subtle btn-xs" title="Сбросить на 1 по центру">↺ Сброс</button>
+            <!-- Card 3: Precision Fit & Perspective -->
+            <details class="s3d-acc">
+              <summary class="s3d-acc-head">📐 3. Точная подгонка</summary>
+              <div class="s3d-acc-body">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <label class="checkbox-row" style="margin:0;"><input id="s3d-show-scale" type="checkbox" /><span>📏 Размер в мм</span></label>
+                  <button id="btn-s3d-quad" class="btn btn-subtle btn-xs" title="Тянуть 4 уголка этикетки под любой угол (удобно для Своего фото)">📐 4 угла</button>
+                </div>
               </div>
-              <div id="s3d-sticker-list" class="s3d-layers-list" style="margin-bottom:6px;"></div>
-              <div id="s3d-sticker-editor" class="s3d-layer-editor" style="margin-top:0;"></div>
-            </div>
-
-            <div style="display:flex;gap:6px;margin-top:8px;">
-              <button id="btn-s3d-bg-upload" class="btn btn-subtle btn-xs" style="flex:1;">🖼 Своё фото на фон</button>
-              <button id="btn-s3d-bg-clear" class="btn btn-subtle btn-xs hidden">✕ Убрать фото</button>
-            </div>
+            </details>
           </div>
 
           <!-- TAB 2: INFOGRAPHIC -->
@@ -15726,8 +15990,9 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     zoom: 1,
     basePxPerMm: 5.5,
     thermalPreview: false,
-    showGrid: true,
-    showSafeMargin: true,
+    showGrid: false,
+    showSafeMargin: false,
+    showRulers: true,
     snapToGrid: true,
     activeLeftTab: 'templates',
     history: [],
@@ -17667,6 +17932,17 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
     inspectorContent.innerHTML = `
       <div class="prop-section">
+        <div class="prop-title">🎨 Цвет этикетки (термоленты)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px;">
+          ${PAPER_THEMES.map((p) => {
+            const act = (doc.paperTheme || 'white') === p.id;
+            return `<button type="button" data-doc-paper="${p.id}" title="${p.name}" style="width:28px;height:28px;border-radius:8px;cursor:pointer;background:${p.bg};border:${act ? '2.5px solid #38bdf8' : '1.5px solid rgba(255,255,255,0.28)'};box-shadow:${act ? '0 0 0 2px rgba(56,189,248,0.35)' : 'none'};"></button>`;
+          }).join('')}
+        </div>
+        <div class="muted" style="font-size:11px;">Выбрано: <b>${getPaperTheme(doc.paperTheme).name}</b></div>
+      </div>
+
+      <div class="prop-section">
         <div class="prop-title">Размер рулона (мм)</div>
         <div class="grid-3">
           <div class="field"><label>Ширина</label><input type="number" step="1" min="15" max="82" data-doc="widthMm" value="${doc.widthMm}" /></div>
@@ -17677,18 +17953,8 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       </div>
 
       <div class="prop-section">
-        <div class="prop-title">Печатный фон-паттерн</div>
-        <div class="field">
-          <label>Узор фона (печатается на этикетке)</label>
-          <select data-doc-str="bgPattern">
-            <option value="none" ${!doc.bgPattern || doc.bgPattern === 'none' ? 'selected' : ''}>Чистый фон</option>
-            <option value="dots" ${doc.bgPattern === 'dots' ? 'selected' : ''}>Точки Bullet Journal (4.5 мм)</option>
-            <option value="grid" ${doc.bgPattern === 'grid' ? 'selected' : ''}>Тетрадная клетка (5 мм)</option>
-            <option value="lines" ${doc.bgPattern === 'lines' ? 'selected' : ''}>Тетрадная линейка (6 мм)</option>
-            <option value="diagonal" ${doc.bgPattern === 'diagonal' ? 'selected' : ''}>Косая ретро-штриховка</option>
-            <option value="stars-bg" ${doc.bgPattern === 'stars-bg' ? 'selected' : ''}>Звёздная россыпь</option>
-          </select>
-        </div>
+        <div class="prop-title">📐 Разметка и узор листа</div>
+        <button type="button" id="btn-insp-open-markup" class="btn btn-subtle btn-xs" style="width:100%;white-space:normal;line-height:1.3;padding:7px 10px;">📐 Открыть разметку</button>
       </div>
 
       <div class="prop-section">
@@ -17742,9 +18008,6 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
           </div>
         </div>
         <label class="checkbox-row"><input type="checkbox" id="chk-orbs" ${state.orbs !== false ? 'checked' : ''} /><span>Живой фон (плавающие сферы)</span></label>
-        <label class="checkbox-row"><input type="checkbox" id="chk-grid" ${state.showGrid ? 'checked' : ''} /><span>Сетка 5 мм</span></label>
-        <label class="checkbox-row"><input type="checkbox" id="chk-safe" ${state.showSafeMargin ? 'checked' : ''} /><span>Безопасные поля (2 мм)</span></label>
-        <label class="checkbox-row"><input type="checkbox" id="chk-snap" ${state.snapToGrid ? 'checked' : ''} /><span>Привязка к шагу 0.5 мм</span></label>
       </div>
 
       <div class="prop-section">
@@ -17804,6 +18067,14 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       });
     });
 
+    inspectorContent.querySelectorAll('[data-doc-paper]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mutateDoc((d) => {
+          d.paperTheme = btn.dataset.docPaper;
+        }, false);
+      });
+    });
+
     inspectorContent.querySelectorAll('[data-pr-bool]').forEach((inp) => {
       inp.addEventListener('change', () => {
         mutateDoc((d) => {
@@ -17823,9 +18094,14 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       });
     });
     $('chk-orbs').addEventListener('change', (e) => window.__applyOrbs(e.target.checked));
-    $('chk-grid').addEventListener('change', (e) => { state.showGrid = e.target.checked; renderCanvas(); });
-    $('chk-safe').addEventListener('change', (e) => { state.showSafeMargin = e.target.checked; renderCanvas(); });
-    $('chk-snap').addEventListener('change', (e) => { state.snapToGrid = e.target.checked; });
+    const inspMarkupBtn = $('btn-insp-open-markup');
+    if (inspMarkupBtn) {
+      inspMarkupBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const mkBtn = $('btn-open-markup');
+        if (mkBtn) mkBtn.click();
+      });
+    }
 
     // Magic 1-click styles
     inspectorContent.querySelectorAll('[data-magic]').forEach((btn) => {
@@ -18269,7 +18545,8 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
           active && state.pages.length > 1
             ? `<button class="page-pill-mv" data-pmv="-1" data-pidx="${idx}" title="Сдвинуть влево" ${idx === 0 ? 'disabled' : ''}>◀</button><button class="page-pill-mv" data-pmv="1" data-pidx="${idx}" title="Сдвинуть вправо" ${idx === state.pages.length - 1 ? 'disabled' : ''}>▶</button>`
             : '';
-        return `<div class="page-pill ${active}" data-pidx="${idx}" title="Потяни (ПК) или ◀ ▶ (телефон), чтобы поменять порядок">${mvBtns}<span>#${idx + 1} ${shortName}</span>${delBtn}</div>`;
+        const pTheme = getPaperTheme(pg.paperTheme);
+        return `<div class="page-pill ${active}" data-pidx="${idx}" title="Потяни (ПК) или ◀ ▶ (телефон), чтобы поменять порядок">${mvBtns}<span class="page-pill-dot" style="background:${pTheme.bg};"></span><span>#${idx + 1} ${shortName}</span>${delBtn}</div>`;
       })
       .join('');
 
@@ -18648,8 +18925,8 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     const elements = [];
 
     const bcPadX = isMini ? 1.5 : 2;
-    const bcY = isMini ? 1.5 : isBig ? 14 : 2.5;
-    const bcH = isMini ? 14.5 : isBig ? 40 : 19;
+    const bcY = isMini ? 1.2 : isBig ? 14 : 2.5;
+    const bcH = isMini ? 12.8 : isBig ? 40 : 19;
 
     elements.push({
       id: 'oz_bc',
@@ -18661,46 +18938,46 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       value: params.code || 'OZN1234567890',
       format: params.format || 'AUTO',
       showText: true,
-      fontSizeMm: isMini ? 2.4 : isBig ? 4.2 : 3.0,
+      fontSizeMm: isMini ? 2.2 : isBig ? 4.2 : 3.0,
       barThinning: params.thin || 0,
     });
 
-    let curY = bcY + bcH + (isMini ? 0.8 : 1.5);
+    let curY = bcY + bcH + (isMini ? 1.0 : 1.6);
 
     if (params.title) {
-      const titleH = isMini ? 4.2 : isBig ? 22 : 8.5;
+      const titleH = isMini ? 5.2 : isBig ? 22 : 8.8;
       elements.push({
         id: 'oz_title',
         type: 'text',
-        x: 2.5,
+        x: 2.2,
         y: curY,
-        w: wMm - 5,
+        w: wMm - 4.4,
         h: titleH,
         text: params.title,
         fontFamily: 'Inter',
-        fontSizeMm: isMini ? 2.1 : isBig ? 4.4 : 2.7,
+        fontSizeMm: isMini ? 2.0 : isBig ? 4.4 : 2.7,
         bold: true,
         align: 'left',
-        lineHeight: 1.18,
+        lineHeight: 1.16,
       });
-      curY += titleH + (isMini ? 0.2 : 0.8);
+      curY += titleH + (isMini ? 0.5 : 0.9);
     }
 
-    if (params.sku && curY < hMm - 2.5) {
+    if (params.sku && curY < hMm - 2.2) {
       elements.push({
         id: 'oz_sku',
         type: 'text',
-        x: 2.5,
+        x: 2.2,
         y: curY,
-        w: wMm - 5,
+        w: wMm - 4.4,
         h: isMini ? 3.2 : isBig ? 12 : 4.2,
         text: params.sku,
         fontFamily: 'JetBrains Mono',
-        fontSizeMm: isMini ? 1.9 : isBig ? 3.2 : 2.3,
+        fontSizeMm: isMini ? 1.85 : isBig ? 3.2 : 2.3,
         bold: false,
         align: 'left',
       });
-      curY += isMini ? 3.2 : isBig ? 13 : 4.4;
+      curY += isMini ? 3.3 : isBig ? 13 : 4.5;
     }
 
     if (params.extra && curY < hMm - 2.5) {
@@ -18762,10 +19039,12 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       applyCalibration: true,
       inkColor: '#000000',
       bgColor: '#ffffff',
+      smoothHiRes: true,
     });
     const pc = $('ozon-bc-preview');
-    pc.width = res.widthDots;
-    pc.height = res.heightDots;
+    pc.width = res.canvas.width;
+    pc.height = res.canvas.height;
+    pc.style.imageRendering = 'auto';
     pc.getContext('2d').drawImage(res.canvas, 0, 0);
 
     const bcEl = doc.elements[0];
@@ -18775,7 +19054,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     stEl.textContent = scan.message;
 
     $('ozon-bc-meta').textContent =
-      `${doc.widthMm}×${doc.heightMm} мм · ${res.widthDots}×${res.heightDots} тчк (203 DPI) · DENSITY ${p.density}`;
+      `${doc.widthMm}×${doc.heightMm} мм · ${Math.round(doc.widthMm * 8)}×${Math.round(doc.heightMm * 8)} тчк (203 DPI) · DENSITY ${p.density}`;
   }
 
   function parseOzonBulkJobs() {
@@ -19120,10 +19399,22 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       b.addEventListener('click', () => {
         const showPrev = b.dataset.nview === 'preview';
         document.querySelectorAll('[data-nview]').forEach((x) => x.classList.toggle('active', x === b));
-        if (fsLayout) fsLayout.classList.toggle('mob-show-preview', showPrev);
+        if (fsLayout) {
+          fsLayout.classList.toggle('mob-show-preview', showPrev);
+          fsLayout.scrollTop = 0;
+        }
         if (showPrev) updateNotesPreview();
       });
     });
+
+    const noteSettingsAcc = document.querySelector('.note-settings-acc');
+    if (noteSettingsAcc) {
+      noteSettingsAcc.addEventListener('toggle', () => {
+        if (noteSettingsAcc.open) {
+          setTimeout(() => noteSettingsAcc.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+        }
+      });
+    }
 
     // Rich-Text Formatting Toolbar (Bold, Thin, Italic, Solid/Double/Dashed Underline, Strike, Mixed Sizes!)
     const richEl = $('note-body-rich');
@@ -19863,16 +20154,91 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   initLeftTabs();
   initPagesBar();
   initSetGeneratorModal();
+  // ==================== DEDICATED MARKUP & GRID POPOVER ====================
+  function syncMarkupUI() {
+    const mkGrid = $('mk-grid');
+    const mkSafe = $('mk-safe');
+    const mkRulers = $('mk-rulers');
+    const mkSnap = $('mk-snap');
+    const mkPat = $('mk-bg-pattern');
+    const mkBtn = $('btn-open-markup');
+    const stageWrap = $('stage-wrapper');
+    if (mkGrid) mkGrid.checked = !!state.showGrid;
+    if (mkSafe) mkSafe.checked = !!state.showSafeMargin;
+    if (mkRulers) mkRulers.checked = state.showRulers !== false;
+    if (mkSnap) mkSnap.checked = !!state.snapToGrid;
+    if (mkPat && state.doc) mkPat.value = state.doc.bgPattern || 'none';
+    if (stageWrap) stageWrap.classList.toggle('no-rulers', state.showRulers === false);
+    if (mkBtn) {
+      const hasMarkup = !!(state.showGrid || state.showSafeMargin || (state.doc && state.doc.bgPattern && state.doc.bgPattern !== 'none'));
+      mkBtn.classList.toggle('markup-active', hasMarkup);
+    }
+  }
+
+  function initMarkupPopover() {
+    const pop = $('markup-popover');
+    const openBtn = $('btn-open-markup');
+    const closeBtn = $('btn-close-markup');
+    if (!pop || !openBtn) return;
+
+    const closePop = () => pop.classList.add('hidden');
+    openBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      syncMarkupUI();
+      pop.classList.toggle('hidden');
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closePop);
+    document.addEventListener('click', (e) => {
+      if (!pop.classList.contains('hidden') && !pop.contains(e.target) && !openBtn.contains(e.target)) {
+        closePop();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !pop.classList.contains('hidden')) closePop();
+    });
+
+    const mkGrid = $('mk-grid');
+    const mkSafe = $('mk-safe');
+    const mkRulers = $('mk-rulers');
+    const mkSnap = $('mk-snap');
+    const mkPat = $('mk-bg-pattern');
+    const cleanBtn = $('btn-markup-clean');
+
+    if (mkGrid) mkGrid.addEventListener('change', (e) => { state.showGrid = e.target.checked; renderCanvas(); syncMarkupUI(); });
+    if (mkSafe) mkSafe.addEventListener('change', (e) => { state.showSafeMargin = e.target.checked; renderCanvas(); syncMarkupUI(); });
+    if (mkRulers) mkRulers.addEventListener('change', (e) => { state.showRulers = e.target.checked; syncMarkupUI(); renderCanvas(); });
+    if (mkSnap) mkSnap.addEventListener('change', (e) => { state.snapToGrid = e.target.checked; });
+    if (mkPat) {
+      mkPat.addEventListener('change', (e) => {
+        mutateDoc((d) => { d.bgPattern = e.target.value; });
+        syncMarkupUI();
+      });
+    }
+    if (cleanBtn) {
+      cleanBtn.addEventListener('click', () => {
+        state.showGrid = false;
+        state.showSafeMargin = false;
+        mutateDoc((d) => { d.bgPattern = 'none'; });
+        syncMarkupUI();
+        renderCanvas();
+        showToast('Чистый лист без разметки ✨');
+      });
+    }
+    syncMarkupUI();
+  }
+
   initPrintModal();
   initOzonBarcodeModal();
   initNotesModal();
   initProTools();
   initMobileNav();
+  initMarkupPopover();
 
   subscribe((_st, opts) => {
     syncTopBar();
     renderCanvas();
     renderPagesBar();
+    syncMarkupUI();
     if (!opts || !opts.skipInspector) {
       renderInspector();
     }
