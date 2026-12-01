@@ -2678,6 +2678,276 @@ input, textarea {
 }
 .page-pill-mv:disabled { opacity: 0.28; pointer-events: none; }
 
+/* Full-Screen 3-Column Apple Notes / Notion Studio */
+.notes-fullscreen-backdrop { padding: 10px !important; }
+.notes-fullscreen-card {
+  width: 97vw !important;
+  max-width: 1520px !important;
+  height: 94dvh !important;
+  max-height: 94dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+.notes-fs-header { padding: 10px 14px !important; flex-shrink: 0; gap: 10px; }
+.notes-mob-lib-btn { display: none; }
+.notes-fs-layout {
+  display: grid !important;
+  grid-template-columns: 245px minmax(0, 1.75fr) 310px !important;
+  gap: 14px !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  padding: 12px 14px !important;
+}
+/* Column 1: Persistent Saved Notes Sidebar */
+.notes-sidebar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+  padding-right: 12px;
+}
+.notes-sb-top { display: flex; gap: 6px; flex-shrink: 0; }
+.notes-sb-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  font-size: 12px;
+  outline: none;
+}
+.notes-sb-search:focus { border-color: var(--accent); }
+.notes-sb-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.notes-sb-item {
+  position: relative;
+  padding: 9px 28px 9px 10px;
+  border-radius: 10px;
+  background: var(--bg-elevated-solid);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.notes-sb-item:hover { border-color: var(--accent); background: rgba(99, 102, 241, 0.12); }
+.notes-sb-item.active { border-color: var(--accent); background: rgba(99, 102, 241, 0.20); }
+.notes-sb-item-t { font-size: 12.5px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
+.notes-sb-item-m { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notes-sb-del {
+  position: absolute; top: 7px; right: 6px;
+  border: none; background: transparent; color: var(--text-muted);
+  font-size: 11px; cursor: pointer; padding: 2px 5px; border-radius: 5px;
+}
+.notes-sb-del:hover { color: #f87171; background: rgba(248,113,113,0.14); }
+
+/* Column 2: Refined Paper-Sheet Document Editor */
+.notes-fs-layout .notes-editor-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 4px;
+}
+.notes-fs-layout .bc-action-grid {
+  flex-shrink: 0;
+}
+.notes-fs-layout .bc-action-grid .btn:hover {
+  transform: none !important;
+}
+.note-page-card canvas {
+  image-rendering: auto !important;
+}
+.notes-fs-layout .notes-preview-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  border-left: 1px solid var(--border);
+  padding-left: 14px;
+}
+.note-rich-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border-strong);
+  border-bottom: none;
+  border-radius: 14px 14px 0 0;
+}
+.nrt-group { display: flex; gap: 3px; align-items: center; }
+.nrt-sep { width: 1px; height: 20px; background: var(--border-strong); margin: 0 2px; }
+.nrt-btn {
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text);
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+  white-space: nowrap;
+}
+.nrt-btn:hover { background: rgba(99, 102, 241, 0.25); border-color: var(--accent); }
+
+/* Cohesive Warm Ivory Paper Sheet (with optional Dark Paper toggle!) */
+.note-paper-sheet {
+  flex: 1 1 280px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  background: #faf8f3;
+  color: #1c1917;
+  border: 1px solid var(--border-strong);
+  border-radius: 0 0 14px 14px;
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+.note-sheet-head {
+  padding: 16px 24px 12px;
+  border-bottom: 1px solid rgba(28, 25, 23, 0.10);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.note-sheet-title {
+  width: 100%;
+  border: none !important;
+  background: transparent !important;
+  color: #18181b !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  padding: 2px 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.note-sheet-title::placeholder { color: #a8a29e !important; }
+.note-sheet-sub {
+  width: 100%;
+  border: none !important;
+  background: transparent !important;
+  color: #57534e !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  padding: 2px 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+.note-sheet-sub::placeholder { color: #a8a29e !important; }
+.note-body-rich {
+  flex: 1;
+  min-height: 180px;
+  overflow-y: auto;
+  padding: 16px 24px 24px;
+  background: transparent;
+  color: #1c1917;
+  font-size: 16.5px;
+  line-height: 1.62;
+  outline: none;
+}
+.note-body-rich:empty::before {
+  content: attr(data-placeholder);
+  color: #a8a29e;
+}
+
+/* Optional Dark Slate Paper Mode */
+.note-paper-sheet.is-dark-paper {
+  background: #141925;
+  color: #f1f5f9;
+}
+.note-paper-sheet.is-dark-paper .note-sheet-head { border-bottom-color: rgba(255, 255, 255, 0.10); }
+.note-paper-sheet.is-dark-paper .note-sheet-title { color: #f8fafc !important; }
+.note-paper-sheet.is-dark-paper .note-sheet-sub { color: #94a3b8 !important; }
+.note-paper-sheet.is-dark-paper .note-body-rich { color: #e2e8f0; }
+.note-paper-sheet.is-dark-paper .note-body-rich blockquote { background: rgba(255,255,255,0.06); border-left-color: #818cf8; }
+.note-paper-sheet.is-dark-paper .note-body-rich mark { background: #f8fafc; color: #0f172a; }
+
+.note-body-rich mark {
+  background: #18181b;
+  color: #ffffff;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.note-body-rich blockquote {
+  margin: 6px 0;
+  padding: 5px 13px;
+  border-left: 4px solid #18181b;
+  background: rgba(28, 25, 23, 0.05);
+  font-style: italic;
+  border-radius: 0 6px 6px 0;
+}
+.note-body-rich .note-pagebreak {
+  margin: 10px 0;
+  padding: 3px 8px;
+  border-top: 2px dashed #6366f1;
+  color: #4f46e5;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  user-select: none;
+}
+.note-settings-acc {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.16);
+}
+.note-settings-acc summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  user-select: none;
+}
+.notes-mob-switch { display: none; gap: 4px; }
+
+@media (max-width: 1024px) {
+  .notes-sidebar-col { display: none !important; }
+  .notes-mob-lib-btn { display: inline-flex !important; }
+  .notes-fs-layout { grid-template-columns: 1.5fr 1fr !important; }
+}
+@media (max-width: 960px) {
+  .notes-fullscreen-backdrop { padding: 0 !important; }
+  .notes-fullscreen-card {
+    width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .notes-fs-header .modal-sub { display: none; }
+  .notes-fs-header h2 { font-size: 14px !important; }
+  .notes-mob-switch { display: flex !important; }
+  .notes-fs-layout {
+    grid-template-columns: 1fr !important;
+    padding: 8px 10px !important;
+  }
+  .notes-fs-layout .notes-preview-col {
+    display: none;
+    border-left: none;
+    padding-left: 0;
+  }
+  .notes-fs-layout.mob-show-preview .notes-editor-col { display: none; }
+  .notes-fs-layout.mob-show-preview .notes-preview-col { display: flex; }
+  .note-sheet-head { padding: 12px 14px 8px; }
+  .note-sheet-title { font-size: 18px !important; }
+  .note-body-rich { min-height: 32dvh; padding: 12px 14px 18px; font-size: 16px; }
+}
+
 /* All-Stickers Visual Grid inside Print & Export Modal */
 .print-all-grid {
   display: grid;
@@ -3664,113 +3934,195 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     </div>
   </div>
 
-  <!-- Multi-Sticker Notes Modal (1 -> N continuous stickers for diary/sermon notes) -->
-  <div id="notes-modal" class="modal-backdrop hidden">
-    <div class="modal-card modal-wide">
-      <div class="modal-header">
-        <div>
-          <h2>📝 Заметка в ежедневник (авторазбивка на 1 → N наклеек)</h2>
-          <p class="modal-sub">Длинный текст аккуратно переносится на 2-ю, 3-ю и следующие наклейки без обрезания строк и смещения</p>
+  <!-- Full-Screen 3-Column Apple Notes / Notion Studio (1 -> N continuous stickers at 203 DPI) -->
+  <div id="notes-modal" class="modal-backdrop hidden notes-fullscreen-backdrop">
+    <div class="modal-card modal-wide notes-fullscreen-card">
+      <div class="modal-header notes-fs-header">
+        <div style="min-width:0;">
+          <h2>📝 Редактор заметок · 203 DPI</h2>
+          <p class="modal-sub">Пиши заметки как в Word / Apple Notes — слева все твои сохранённые заметки, справа живое превью наклеек</p>
         </div>
-        <button id="btn-close-notes" class="btn btn-icon">✕</button>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <button id="btn-notes-theme" class="btn btn-subtle btn-xs" title="Переключить бумажный / тёмный лист">☀️ Бумага</button>
+          <button id="btn-notes-library" class="btn btn-subtle btn-xs notes-mob-lib-btn" title="Архив сохранённых заметок">📚 Заметки</button>
+          <div class="notes-mob-switch">
+            <button class="s3d-pill active" data-nview="edit">✏️ Текст</button>
+            <button class="s3d-pill" data-nview="preview">👁 Превью</button>
+          </div>
+          <button id="btn-close-notes" class="btn btn-icon">✕</button>
+        </div>
       </div>
 
-      <div class="modal-body notes-layout">
-        <div class="notes-editor-col">
-          <div class="grid-2">
-            <div class="field">
-              <label>Тема / Заголовок (необязательно)</label>
-              <input id="note-title" type="text" value="Заметка к проповеди" placeholder="Например: Воскресная проповедь" />
+      <div class="modal-body notes-layout notes-fs-layout">
+        <!-- Column 1: Persistent Saved Notes Sidebar (Apple Notes style!) -->
+        <aside class="notes-sidebar-col" id="notes-sidebar-col">
+          <div class="notes-sb-top">
+            <button id="btn-notes-new" class="btn btn-primary btn-xs" style="flex:1;">＋ Новая</button>
+            <button id="btn-notes-save-cur" class="btn btn-notes btn-xs" style="flex:1;">💾 Сохранить</button>
+          </div>
+          <input id="notes-sb-search" class="notes-sb-search" type="text" placeholder="🔍 Поиск по заметкам..." />
+          <div id="notes-sb-list" class="notes-sb-list"></div>
+        </aside>
+
+        <!-- Column 2: Refined Paper-Sheet Document Editor -->
+        <div class="notes-editor-col" id="notes-editor-col">
+          <!-- Word / Apple Notes Rich-Text Formatting Toolbar -->
+          <div class="note-rich-toolbar" id="note-rich-toolbar">
+            <div class="nrt-group">
+              <button type="button" class="nrt-btn" data-ncmd="undo" title="Отменить">↶</button>
+              <button type="button" class="nrt-btn" data-ncmd="redo" title="Повторить">↷</button>
             </div>
-            <div class="field">
-              <label>Дата / Подзаголовок / Ссылка</label>
-              <input id="note-subtitle" type="text" value="" placeholder="Например: 29.11 · Пс. 22" />
+            <div class="nrt-sep"></div>
+            <div class="nrt-group">
+              <button type="button" class="nrt-btn" data-ncmd="bold" title="Жирный (толстые буквы)"><b>B</b></button>
+              <button type="button" class="nrt-btn" data-ncmd="thin" title="Тонкие лёгкие буквы">Тонк</button>
+              <button type="button" class="nrt-btn" data-ncmd="italic" title="Курсив"><i>I</i></button>
+            </div>
+            <div class="nrt-sep"></div>
+            <div class="nrt-group">
+              <button type="button" class="nrt-btn" data-ncmd="u-solid" title="Обычное подчёркивание"><u>U</u></button>
+              <button type="button" class="nrt-btn" data-ncmd="u-double" title="Двойное подчёркивание"><span style="border-bottom:3px double currentColor;">U═</span></button>
+              <button type="button" class="nrt-btn" data-ncmd="u-dashed" title="Пунктирное подчёркивание"><span style="border-bottom:1.5px dashed currentColor;">U~</span></button>
+              <button type="button" class="nrt-btn" data-ncmd="strike" title="Зачёркнутый"><s>S</s></button>
+              <button type="button" class="nrt-btn" data-ncmd="highlight" title="Ч/б маркер: белым по чёрному"><span style="background:#000;color:#fff;padding:1px 4px;border-radius:4px;font-weight:700;">А</span></button>
+            </div>
+            <div class="nrt-sep"></div>
+            <div class="nrt-group">
+              <button type="button" class="nrt-btn" data-nsize="0.78" title="Мелкий шрифт (сноска)">Мал</button>
+              <button type="button" class="nrt-btn" data-nsize="1" title="Обычный размер">Обычн</button>
+              <button type="button" class="nrt-btn" data-nsize="1.3" title="Крупный подзаголовок">Крупн</button>
+              <button type="button" class="nrt-btn" data-nsize="1.65" title="Огромный акцент"><b>Огромн</b></button>
+            </div>
+            <div class="nrt-sep"></div>
+            <div class="nrt-group">
+              <button type="button" class="nrt-btn" data-ncmd="align-left" title="По левому краю">⬅</button>
+              <button type="button" class="nrt-btn" data-ncmd="align-center" title="По центру">⬌</button>
+              <button type="button" class="nrt-btn" data-ncmd="align-right" title="По правому краю">➡</button>
+            </div>
+            <div class="nrt-sep"></div>
+            <div class="nrt-group">
+              <button type="button" class="nrt-btn" data-ncmd="checkbox" title="Вставить чекбокс дела ☐">☐</button>
+              <button type="button" class="nrt-btn" data-ncmd="ul" title="Маркированный список">•</button>
+              <button type="button" class="nrt-btn" data-ncmd="ol" title="Нумерованный список">1.</button>
+              <button type="button" class="nrt-btn" data-ncmd="quote" title="Оформить как цитату с полосой слева">❝</button>
+            </div>
+            <div class="nrt-sep"></div>
+            <div class="nrt-group">
+              <button type="button" class="nrt-btn" data-ncmd="date" title="Вставить сегодняшнюю дату">📅</button>
+              <button type="button" class="nrt-btn" data-ncmd="hr" title="Линия-разделитель">──</button>
+              <button type="button" class="nrt-btn" data-ncmd="pagebreak" title="Начать следующую наклейку с этого места">✂ Разрыв</button>
+              <button type="button" class="nrt-btn" data-ncmd="clear" title="Сбросить форматирование">Tx</button>
             </div>
           </div>
 
-          <div class="field">
-            <label>Текст заметки (любой длины — сам разобьётся по наклейкам)</label>
-            <textarea id="note-body" style="min-height:160px;font-size:13px;line-height:1.45;" placeholder="Вставьте или напишите заметку...">1. Главная мысль: мир и спокойствие в сердце начинаются с благодарности за каждый прожитый день.
-
-2. Важно помнить, что даже маленькие шаги в правильном направлении приносят большой плод со временем.
-
-3. Практическое применение на неделю:
-— уделять 15 минут тишине и размышлению утром;
-— поддержать добрым словом того, кому сейчас непросто;
-— записывать в ежедневник три повода для благодарности каждый вечер.</textarea>
+          <!-- Integrated Paper Sheet (Title + Date + Body as one cohesive Notion/Apple Notes document!) -->
+          <div class="note-paper-sheet" id="note-paper-sheet">
+            <div class="note-sheet-head">
+              <input id="note-title" class="note-sheet-title" type="text" value="Заметка к проповеди" placeholder="Заголовок заметки..." />
+              <input id="note-subtitle" class="note-sheet-sub" type="text" value="" placeholder="📅 Дата, подзаголовок или ссылка (например: 01.12.2026 · Пс. 22)" />
+            </div>
+            <div id="note-body-rich" class="note-body-rich" contenteditable="true" spellcheck="true" data-placeholder="Начни писать заметку здесь — выделяй слова и меняй жирность, подчёркивание или размер шрифта..."><div><b><span data-nscale="1.3" style="font-size:1.3em;">1. Главная мысль:</span></b> мир и спокойствие в сердце начинаются с <u data-nunder="double" style="text-decoration:underline;text-decoration-style:double;">благодарности</u> за каждый прожитый день.</div><div><br></div><div>2. Важно помнить, что даже <b>маленькие шаги</b> в правильном направлении приносят большой плод со временем.</div><div><br></div><div><u data-nunder="dashed" style="text-decoration:underline;text-decoration-style:dashed;">3. Практическое применение на неделю:</u></div><div>— уделять 15 минут тишине и размышлению утром;</div><div>— поддержать добрым словом того, кому сейчас непросто;</div><div><span data-nweight="thin" data-nscale="0.78" style="font-weight:300;font-size:0.78em;">* Записывать три повода для благодарности каждый вечер.</span></div></div>
           </div>
+          <textarea id="note-body" class="hidden"></textarea>
 
-          <div class="grid-3">
-            <div class="field">
-              <label>Размер наклейки</label>
-              <select id="note-size">
-                <option value="58x80" selected>58×80 мм</option>
-                <option value="70x100">70×100 мм</option>
-                <option value="75x120">75×120 мм</option>
-                <option value="58x60">58×60 мм</option>
-                <option value="58x40">58×40 мм</option>
-                <option value="80x80">80×80 мм</option>
-              </select>
+          <details class="note-settings-acc">
+            <summary>⚙ Настройки наклейки и печати (размер, шрифт, рамка)</summary>
+            <div class="grid-3" style="margin-top:8px;">
+              <div class="field">
+                <label>Размер наклейки</label>
+                <select id="note-size">
+                  <option value="58x80" selected>58×80 мм</option>
+                  <option value="70x100">70×100 мм</option>
+                  <option value="75x120">75×120 мм</option>
+                  <option value="58x60">58×60 мм</option>
+                  <option value="58x40">58×40 мм</option>
+                  <option value="80x80">80×80 мм</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Шрифт заметки (27 шрифтов)</label>
+                <select id="note-font">
+                  <optgroup label="✨ Чистые и деловые">
+                    <option value="Inter" selected>Inter — Чистый современный</option>
+                    <option value="Manrope">Manrope — Премиум минимализм</option>
+                    <option value="Montserrat">Montserrat — Геометричный</option>
+                    <option value="Jost">Jost — Швейцарский строгий</option>
+                    <option value="Raleway">Raleway — Элегантный</option>
+                    <option value="Rubik">Rubik — Мягкий современный</option>
+                    <option value="Nunito">Nunito — Уютный округлый</option>
+                  </optgroup>
+                  <optgroup label="📖 Книжные и журнальные">
+                    <option value="Cormorant Garamond">Cormorant — Книжная классика</option>
+                    <option value="Playfair Display">Playfair — Журнальный люкс</option>
+                    <option value="Lora">Lora — Читаемый книжный</option>
+                    <option value="Prata">Prata — Тонкая антиква</option>
+                    <option value="Oranienbaum">Oranienbaum — Строгая классика</option>
+                    <option value="Yeseva One">Yeseva One — Выразительный</option>
+                    <option value="Poiret One">Poiret One — Тонкий ар-деко</option>
+                  </optgroup>
+                  <optgroup label="✍️ Рукописные и каллиграфия">
+                    <option value="Caveat">Caveat — Живой маркер</option>
+                    <option value="Marck Script">Marck Script — Каллиграфия</option>
+                    <option value="Bad Script">Bad Script — Ручной почерк</option>
+                    <option value="Pacifico">Pacifico — Мягкий скрипт</option>
+                    <option value="Neucha">Neucha — Блокнотный</option>
+                    <option value="Comfortaa">Comfortaa — Нежный округлый</option>
+                  </optgroup>
+                  <optgroup label="⌨️ Печатная машинка и акцентные">
+                    <option value="PT Mono">PT Mono — Печатная машинка</option>
+                    <option value="JetBrains Mono">JetBrains Mono — Чёткий моно</option>
+                    <option value="IBM Plex Mono">IBM Plex Mono — Инженерный</option>
+                    <option value="Oswald">Oswald — Узкий журнальный</option>
+                    <option value="Bebas Neue">Bebas Neue — Плакатный узкий</option>
+                    <option value="Unbounded">Unbounded — Широкий трендовый</option>
+                    <option value="Russo One">Russo One — Мощный ударный</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="field">
+                <label>Оформление</label>
+                <select id="note-frame">
+                  <option value="minimal" selected>Тонкая рамка</option>
+                  <option value="vintage">Винтажная двойная</option>
+                  <option value="none">Без рамки (макс. текста)</option>
+                </select>
+              </div>
             </div>
-            <div class="field">
-              <label>Шрифт</label>
-              <select id="note-font">
-                <option value="Inter" selected>Inter — Чистый</option>
-                <option value="Cormorant Garamond">Cormorant — Книжный</option>
-                <option value="Playfair Display">Playfair — Журнальный</option>
-                <option value="Montserrat">Montserrat — Геометричный</option>
-                <option value="PT Mono">PT Mono — Печатный</option>
-                <option value="Rubik">Rubik — Мягкий</option>
-                <option value="Caveat">Caveat — Рукописный</option>
-                <option value="Marck Script">Marck Script — Каллиграфия</option>
-                <option value="Bad Script">Bad Script — Почерк</option>
-                <option value="Neucha">Neucha — Маркер</option>
-                <option value="Poiret One">Poiret One — Ар-деко</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Оформление</label>
-              <select id="note-frame">
-                <option value="minimal" selected>Тонкая рамка</option>
-                <option value="vintage">Винтажная двойная</option>
-                <option value="none">Без рамки (макс. текста)</option>
-              </select>
-            </div>
-          </div>
 
-          <div class="grid-3">
-            <div class="field">
-              <label>Размер шрифта: <strong id="note-fs-val">2.8 мм</strong></label>
-              <input id="note-fontsize" type="range" min="2.0" max="4.8" step="0.1" value="2.8" />
+            <div class="grid-3">
+              <div class="field">
+                <label>Базовый шрифт: <strong id="note-fs-val">2.8 мм</strong></label>
+                <input id="note-fontsize" type="range" min="2.0" max="4.8" step="0.1" value="2.8" />
+              </div>
+              <div class="field">
+                <label>Интервал строк</label>
+                <select id="note-lh">
+                  <option value="1.22">Плотный (1.22)</option>
+                  <option value="1.32" selected>Удобный (1.32)</option>
+                  <option value="1.45">Свободный (1.45)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Нагрев TSPL</label>
+                <input id="note-density" type="number" min="4" max="15" value="9" />
+              </div>
             </div>
-            <div class="field">
-              <label>Интервал строк</label>
-              <select id="note-lh">
-                <option value="1.22">Плотный (1.22)</option>
-                <option value="1.32" selected>Удобный (1.32)</option>
-                <option value="1.45">Свободный (1.45)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Нагрев TSPL</label>
-              <input id="note-density" type="number" min="4" max="15" value="9" />
-            </div>
-          </div>
 
-          <div class="grid-2" style="margin-bottom:8px;">
-            <label class="checkbox-row"><input id="note-pagenums" type="checkbox" checked /><span>Нумерация (1/3, 2/3...)</span></label>
-            <label class="checkbox-row"><input id="note-repeat-hdr" type="checkbox" checked /><span>Заголовок на продолжении</span></label>
-          </div>
+            <div class="grid-2" style="margin-bottom:4px;">
+              <label class="checkbox-row"><input id="note-pagenums" type="checkbox" checked /><span>Нумерация (1/3, 2/3...)</span></label>
+              <label class="checkbox-row"><input id="note-repeat-hdr" type="checkbox" checked /><span>Заголовок на продолжении</span></label>
+            </div>
+          </details>
 
-          <div class="bc-action-grid">
-            <button id="btn-note-print" class="btn btn-primary">🖨 Печать всех (Windows)</button>
-            <button id="btn-note-tspl" class="btn btn-subtle">⚡ Скачать TSPL (XP-365B)</button>
-            <button id="btn-note-pdf" class="btn btn-subtle">📄 Скачать PDF (203 DPI)</button>
+          <div class="bc-action-grid" style="margin-top:8px;">
+            <button id="btn-note-print" class="btn btn-primary">🖨 Печать всех</button>
+            <button id="btn-note-tspl" class="btn btn-subtle">⚡ TSPL (XP-365B)</button>
+            <button id="btn-note-pdf" class="btn btn-subtle">📄 PDF (203 DPI)</button>
             <button id="btn-note-share" class="btn btn-subtle hidden">📤 Поделиться PDF</button>
           </div>
         </div>
 
-        <div class="notes-preview-col">
+        <div class="notes-preview-col" id="notes-preview-col">
           <div id="note-pages-badge" class="scan-status good" style="margin-top:0;margin-bottom:8px;">Получится наклеек: 1 шт.</div>
           <div id="note-preview-strip" class="note-preview-strip"></div>
         </div>
@@ -5960,6 +6312,99 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     }
 
     switch (el.type) {
+      case 'rich_text': {
+        // Multi-style rich text: bold / thin / italic / solid+double+dashed underline / strike / B&W highlight / quote bar / align / mixed sizes!
+        const lines = Array.isArray(el.richLines) ? el.richLines : [];
+        const baseMm = el.fontSizeMm || 3.0;
+        const lh = el.lineHeight || 1.32;
+        const fontCss = getFontCss(el.fontFamily);
+        ctx.textBaseline = 'alphabetic';
+
+        let curY = y;
+        for (let li = 0; li < lines.length; li++) {
+          const line = lines[li];
+          const maxScale = line.maxScale || 1;
+          const lineFontPx = baseMm * maxScale * pxPerMm;
+          const stepPx = lineFontPx * lh;
+          if (curY + lineFontPx * 0.6 > y + h + pxPerMm) break;
+
+          const isQuote = !!line.quote;
+          const quoteIndent = isQuote ? 3.2 * pxPerMm : 0;
+          if (isQuote) {
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(x, curY, Math.max(2, 0.9 * pxPerMm), stepPx + 1);
+          }
+
+          const baselineY = curY + lineFontPx * 0.88;
+          const runs = line.runs || [];
+
+          // Measure total line width for center / right alignment
+          let totalW = 0;
+          const widths = runs.map((r) => {
+            const fPx = baseMm * (r.scale || 1) * pxPerMm;
+            const wt = r.bold ? '800' : (r.thin ? '300' : '400');
+            const st = (r.italic || isQuote) ? 'italic' : 'normal';
+            ctx.font = `${st} ${wt} ${fPx}px ${fontCss}`;
+            const rw = ctx.measureText(r.text).width + (r.highlight && r.text.trim() ? fPx * 0.36 : 0);
+            totalW += rw;
+            return rw;
+          });
+
+          const availW = Math.max(10, w - quoteIndent);
+          let curX = x + quoteIndent;
+          if (line.align === 'center') curX = x + quoteIndent + Math.max(0, (availW - totalW) / 2);
+          else if (line.align === 'right') curX = x + w - totalW;
+
+          for (let ri = 0; ri < runs.length; ri++) {
+            const r = runs[ri];
+            const fPx = baseMm * (r.scale || 1) * pxPerMm;
+            const wt = r.bold ? '800' : (r.thin ? '300' : '400');
+            const st = (r.italic || isQuote) ? 'italic' : 'normal';
+            ctx.font = `${st} ${wt} ${fPx}px ${fontCss}`;
+            const rw = widths[ri];
+
+            if (r.highlight && r.text.trim()) {
+              // Crisp B&W inverted marker capsule (white text on black!)
+              const padX = fPx * 0.18;
+              ctx.fillStyle = '#000000';
+              drawRoundedRect(ctx, curX, curY + lineFontPx * 0.06, rw, lineFontPx * 1.04, Math.max(2, fPx * 0.18));
+              ctx.fill();
+              ctx.fillStyle = '#ffffff';
+              ctx.fillText(r.text, curX + padX, baselineY);
+            } else {
+              ctx.fillStyle = '#000000';
+              ctx.fillText(r.text, curX, baselineY);
+            }
+
+            if (r.underline && r.underline !== 'none' && r.text.trim() && !r.highlight) {
+              const uy = baselineY + Math.max(1.5, fPx * 0.13);
+              const lw = Math.max(1.2, fPx * (r.bold ? 0.08 : 0.055));
+              ctx.save();
+              ctx.strokeStyle = '#000000';
+              ctx.lineWidth = lw;
+              if (r.underline === 'dashed') ctx.setLineDash([Math.max(3, lw * 2.4), Math.max(2, lw * 1.8)]);
+              ctx.beginPath(); ctx.moveTo(curX, uy); ctx.lineTo(curX + rw, uy); ctx.stroke();
+              if (r.underline === 'double') {
+                const uy2 = uy + Math.max(2.2, lw * 2.0);
+                ctx.beginPath(); ctx.moveTo(curX, uy2); ctx.lineTo(curX + rw, uy2); ctx.stroke();
+              }
+              ctx.restore();
+            }
+            if (r.strike && r.text.trim()) {
+              const sy = baselineY - fPx * 0.30;
+              ctx.save();
+              ctx.strokeStyle = r.highlight ? '#ffffff' : '#000000';
+              ctx.lineWidth = Math.max(1.2, fPx * 0.06);
+              ctx.beginPath(); ctx.moveTo(curX, sy); ctx.lineTo(curX + rw, sy); ctx.stroke();
+              ctx.restore();
+            }
+            curX += rw;
+          }
+          curY += stepPx;
+        }
+        break;
+      }
+
       case 'text': {
         const inverted = !!el.inverted;
         const padMm = inverted ? (el.paddingMm ?? 1.2) : 0;
@@ -6704,8 +7149,10 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   function renderDocumentAt203DPI(doc, options) {
     const opts = options || {};
     const applyCalibration = !!opts.applyCalibration;
-    const widthDots = Math.max(8, Math.round(doc.widthMm * DOTS_PER_MM));
-    const heightDots = Math.max(8, Math.round(doc.heightMm * DOTS_PER_MM));
+    const scale = opts.smoothHiRes ? 2 : 1;
+    const ppm = DOTS_PER_MM * scale;
+    const widthDots = Math.max(8, Math.round(doc.widthMm * ppm));
+    const heightDots = Math.max(8, Math.round(doc.heightMm * ppm));
 
     const rawCanvas = document.createElement('canvas');
     rawCanvas.width = widthDots;
@@ -6717,15 +7164,19 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
     ctx.save();
     if (applyCalibration) {
-      const offX = (doc.printer.offsetXMm || 0) * DOTS_PER_MM;
-      const offY = (doc.printer.offsetYMm || 0) * DOTS_PER_MM;
+      const offX = (doc.printer.offsetXMm || 0) * ppm;
+      const offY = (doc.printer.offsetYMm || 0) * ppm;
       ctx.translate(offX, offY);
     }
-    renderBackgroundPattern(ctx, doc, DOTS_PER_MM);
+    renderBackgroundPattern(ctx, doc, ppm);
     for (const el of doc.elements) {
-      renderElement(ctx, el, DOTS_PER_MM, opts.onAsyncLoad);
+      renderElement(ctx, el, ppm, opts.onAsyncLoad);
     }
     ctx.restore();
+
+    if (opts.smoothHiRes) {
+      return { canvas: rawCanvas, bits: null, widthDots, heightDots };
+    }
 
     const imgData = ctx.getImageData(0, 0, widthDots, heightDots);
     const bits = imageDataToMonoBits(
@@ -14022,71 +14473,232 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
 </script>
   <script>
-// Multi-sticker Note Pagination Engine for Xprinter XP-365B (203 DPI)
-// Splits long notes across 1..N stickers with zero clipped lines or shifting
+// Multi-sticker Rich-Text Note Pagination Engine for Xprinter XP-365B (203 DPI)
+// Supports bold, thin, italic, solid/double/dashed underline, strike, B&W highlight, quotes, alignment, lists, manual page breaks & mixed sizes!
 (function (global) {
   const { DOTS_PER_MM } = global.StickerStudio.Constants;
   const { getFontCss } = global.StickerStudio.Renderer;
 
-  // Measure & wrap text into exact lines at 203 DPI
-  function wrapNoteParagraphs(text, maxWidthMm, fontFamily, fontSizeMm) {
+  function parseRichHtmlToParagraphs(html, plainFallback) {
+    if (!html || !/<[a-z][\s\S]*>/i.test(html)) {
+      return String(plainFallback || html || '')
+        .replace(/\r\n/g, '\n')
+        .split('\n')
+        .map((ln) => ({
+          align: 'left',
+          quote: false,
+          pageBreak: false,
+          runs: ln ? [{ text: ln, bold: false, thin: false, italic: false, underline: 'none', strike: false, highlight: false, scale: 1 }] : [],
+        }));
+    }
+
+    const wrap = document.createElement('div');
+    wrap.innerHTML = html;
+    const paragraphs = [];
+    let curPara = { align: 'left', quote: false, pageBreak: false, runs: [] };
+
+    const flushPara = () => {
+      paragraphs.push(curPara);
+      curPara = { align: 'left', quote: false, pageBreak: false, runs: [] };
+    };
+
+    const blockTags = new Set(['DIV', 'P', 'H1', 'H2', 'H3', 'LI', 'BLOCKQUOTE', 'HR']);
+
+    function walk(node, fmt, blk) {
+      if (node.nodeType === 3) {
+        const txt = (node.nodeValue || '').replace(/\u00A0/g, ' ');
+        if (txt) {
+          curPara.align = blk.align;
+          curPara.quote = blk.quote;
+          curPara.runs.push({ ...fmt, text: txt });
+        }
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const tag = node.tagName.toUpperCase();
+      const ds = node.dataset || {};
+
+      if (ds.npagebreak === '1' || node.classList.contains('note-pagebreak')) {
+        if (curPara.runs.length) flushPara();
+        paragraphs.push({ align: 'left', quote: false, pageBreak: true, runs: [] });
+        return;
+      }
+      if (tag === 'BR') {
+        flushPara();
+        return;
+      }
+      if (tag === 'HR') {
+        if (curPara.runs.length) flushPara();
+        paragraphs.push({
+          align: 'center', quote: false, pageBreak: false,
+          runs: [{ ...fmt, text: '────────────────────', bold: false, thin: true, underline: 'none', strike: false, highlight: false, scale: 0.9 }],
+        });
+        return;
+      }
+
+      const next = { ...fmt };
+      const nextBlk = { ...blk };
+      const st = node.style || {};
+
+      if (tag === 'B' || tag === 'STRONG' || st.fontWeight === 'bold' || parseInt(st.fontWeight, 10) >= 600 || ds.nweight === 'bold') {
+        next.bold = true; next.thin = false;
+      }
+      if (ds.nweight === 'thin' || parseInt(st.fontWeight, 10) <= 300) {
+        next.thin = true; next.bold = false;
+      }
+      if (tag === 'I' || tag === 'EM' || st.fontStyle === 'italic') next.italic = true;
+      if (tag === 'U' || (st.textDecoration && st.textDecoration.includes('underline')) || (st.textDecorationLine && st.textDecorationLine.includes('underline'))) {
+        next.underline = ds.nunder || 'solid';
+      }
+      if (ds.nunder) next.underline = ds.nunder;
+      if (tag === 'S' || tag === 'STRIKE' || tag === 'DEL' || (st.textDecoration && st.textDecoration.includes('line-through')) || (st.textDecorationLine && st.textDecorationLine.includes('line-through'))) {
+        next.strike = true;
+      }
+      if (tag === 'MARK' || ds.nhighlight === '1') next.highlight = true;
+
+      if (ds.nscale) {
+        const sc = parseFloat(ds.nscale);
+        if (sc > 0.4 && sc < 3.0) next.scale = sc;
+      } else if (tag === 'H1') next.scale = 1.65;
+      else if (tag === 'H2') next.scale = 1.32;
+      else if (tag === 'SMALL') next.scale = 0.78;
+
+      if (st.textAlign === 'center' || st.textAlign === 'right' || st.textAlign === 'left') nextBlk.align = st.textAlign;
+      if (node.getAttribute && ['center', 'right', 'left'].includes(node.getAttribute('align'))) nextBlk.align = node.getAttribute('align');
+      if (tag === 'BLOCKQUOTE' || ds.nquote === '1') nextBlk.quote = true;
+
+      const isBlock = blockTags.has(tag);
+      if (isBlock && curPara.runs.length) flushPara();
+      if (isBlock) {
+        curPara.align = nextBlk.align;
+        curPara.quote = nextBlk.quote;
+      }
+      if (tag === 'LI') {
+        const parentTag = node.parentElement && node.parentElement.tagName.toUpperCase();
+        if (parentTag === 'OL') {
+          const idx = Array.from(node.parentElement.children).indexOf(node) + 1;
+          curPara.runs.push({ ...next, text: `${idx}. ` });
+        } else {
+          curPara.runs.push({ ...next, text: '• ' });
+        }
+      }
+
+      for (let i = 0; i < node.childNodes.length; i++) {
+        walk(node.childNodes[i], next, nextBlk);
+      }
+      if (isBlock) flushPara();
+    }
+
+    const baseFmt = { bold: false, thin: false, italic: false, underline: 'none', strike: false, highlight: false, scale: 1 };
+    const baseBlk = { align: 'left', quote: false };
+    for (let i = 0; i < wrap.childNodes.length; i++) {
+      walk(wrap.childNodes[i], baseFmt, baseBlk);
+    }
+    if (curPara.runs.length) flushPara();
+    return paragraphs.length ? paragraphs : [{ align: 'left', quote: false, pageBreak: false, runs: [] }];
+  }
+
+  function wrapRichParagraphs(paragraphs, maxWidthMm, fontFamily, baseFontSizeMm) {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
-    const fontSizePx = fontSizeMm * DOTS_PER_MM;
-    const maxW = Math.max(20, maxWidthMm * DOTS_PER_MM);
-    ctx.font = `400 ${fontSizePx}px ${getFontCss(fontFamily)}`;
+    const fontCss = getFontCss(fontFamily);
 
-    const rawParagraphs = String(text || '').replace(/\r\n/g, '\n').split('\n');
-    const lines = [];
+    const measureRun = (text, fmt, isQuote) => {
+      const fPx = baseFontSizeMm * (fmt.scale || 1) * DOTS_PER_MM;
+      const wt = fmt.bold ? '800' : (fmt.thin ? '300' : '400');
+      const st = (fmt.italic || isQuote) ? 'italic' : 'normal';
+      ctx.font = `${st} ${wt} ${fPx}px ${fontCss}`;
+      return ctx.measureText(text).width + (fmt.highlight && text.trim() ? fPx * 0.36 : 0);
+    };
 
-    for (let p = 0; p < rawParagraphs.length; p++) {
-      const para = rawParagraphs[p].trimEnd();
-      if (!para.trim()) {
-        lines.push(''); // blank line for paragraph spacing
+    const outLines = [];
+
+    for (let p = 0; p < paragraphs.length; p++) {
+      const para = paragraphs[p];
+      if (para.pageBreak) {
+        outLines.push({ pageBreak: true, runs: [], maxScale: 1 });
+        continue;
+      }
+      const runs = para.runs || [];
+      if (!runs.length || runs.every((r) => !r.text.trim())) {
+        outLines.push({ runs: [], maxScale: 0.72, isBlank: true, align: para.align, quote: para.quote });
         continue;
       }
 
-      const words = para.split(/\s+/);
-      let current = '';
+      const effMaxMm = para.quote ? Math.max(10, maxWidthMm - 3.4) : maxWidthMm;
+      const maxW = Math.max(20, effMaxMm * DOTS_PER_MM);
 
-      for (let i = 0; i < words.length; i++) {
-        const word = words[i];
-        const candidate = current ? current + ' ' + word : word;
+      const tokens = [];
+      runs.forEach((r) => {
+        const parts = r.text.split(/(\s+)/);
+        parts.forEach((part) => { if (part) tokens.push({ ...r, text: part }); });
+      });
 
-        if (ctx.measureText(candidate).width <= maxW) {
-          current = candidate;
+      let lineRuns = [];
+      let lineW = 0;
+      let lineMaxSc = 1;
+
+      const pushLine = () => {
+        while (lineRuns.length && !lineRuns[lineRuns.length - 1].text.trim()) lineRuns.pop();
+        outLines.push({
+          runs: lineRuns,
+          maxScale: lineRuns.length ? lineMaxSc : 1,
+          isBlank: !lineRuns.length,
+          align: para.align || 'left',
+          quote: !!para.quote,
+        });
+        lineRuns = [];
+        lineW = 0;
+        lineMaxSc = 1;
+      };
+
+      for (let i = 0; i < tokens.length; i++) {
+        const tok = tokens[i];
+        const isSpace = !tok.text.trim();
+        if (isSpace && !lineRuns.length) continue;
+
+        const tw = measureRun(tok.text, tok, para.quote);
+        if (lineW + tw <= maxW || isSpace) {
+          lineRuns.push(tok);
+          lineW += tw;
+          if (!isSpace) lineMaxSc = Math.max(lineMaxSc, tok.scale || 1);
         } else {
-          if (current) {
-            lines.push(current);
-            current = '';
-          }
-          // If a single word is wider than maxW, split by character
-          if (ctx.measureText(word).width > maxW) {
+          if (lineRuns.length) pushLine();
+          if (tw > maxW) {
             let chunk = '';
-            for (const ch of word) {
-              if (ctx.measureText(chunk + ch).width <= maxW) {
+            for (const ch of tok.text) {
+              if (measureRun(chunk + ch, tok, para.quote) <= maxW) {
                 chunk += ch;
               } else {
-                if (chunk) lines.push(chunk);
+                if (chunk) {
+                  lineRuns.push({ ...tok, text: chunk });
+                  lineMaxSc = Math.max(lineMaxSc, tok.scale || 1);
+                  pushLine();
+                }
                 chunk = ch;
               }
             }
-            current = chunk;
+            if (chunk) {
+              lineRuns.push({ ...tok, text: chunk });
+              lineW = measureRun(chunk, tok, para.quote);
+              lineMaxSc = Math.max(lineMaxSc, tok.scale || 1);
+            }
           } else {
-            current = word;
+            lineRuns.push(tok);
+            lineW = tw;
+            lineMaxSc = Math.max(lineMaxSc, tok.scale || 1);
           }
         }
       }
-      if (current) lines.push(current);
+      if (lineRuns.length) pushLine();
     }
 
-    return lines.length ? lines : [''];
+    return outLines.length ? outLines : [{ runs: [], maxScale: 1, isBlank: true, align: 'left', quote: false }];
   }
 
-  // Paginates wrapped lines into an array of StickerStudio documents (one per sticker)
   function buildNoteStickerDocs(opts) {
     const [wMm, hMm] = (opts.size || '58x80').split('x').map(Number);
-    const frameStyle = opts.frameStyle || 'minimal'; // 'minimal' | 'vintage' | 'none'
+    const frameStyle = opts.frameStyle || 'minimal';
     const fontFamily = opts.fontFamily || 'Inter';
     const fontSizeMm = Math.max(1.8, Math.min(7, parseFloat(opts.fontSizeMm) || 3.0));
     const lineHeight = Math.max(1.1, Math.min(1.8, parseFloat(opts.lineHeight) || 1.32));
@@ -14098,13 +14710,11 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     const offx = parseFloat(opts.offx) || 0;
     const offy = parseFloat(opts.offy) || 0;
 
-    // Safe margins depending on frame
     const padX = frameStyle === 'vintage' ? 5.0 : frameStyle === 'minimal' ? 3.5 : 2.5;
     const padTop = frameStyle === 'vintage' ? 5.0 : frameStyle === 'minimal' ? 3.5 : 2.5;
     const padBottom = frameStyle === 'vintage' ? 5.0 : frameStyle === 'minimal' ? 3.5 : 2.5;
     const textW = Math.max(12, wMm - padX * 2);
 
-    // Header heights
     const titleFontMm = Math.min(5.2, fontSizeMm * 1.25);
     const subFontMm = Math.max(2.0, fontSizeMm * 0.82);
 
@@ -14112,7 +14722,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     if (title || subtitle) {
       if (title) firstPageHeaderH += titleFontMm * 1.3;
       if (subtitle) firstPageHeaderH += subFontMm * 1.35;
-      firstPageHeaderH += 2.6; // divider + gap
+      firstPageHeaderH += 2.6;
     }
 
     let nextPageHeaderH = 0;
@@ -14121,31 +14731,38 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     }
 
     const footerH = showPageNums ? 4.2 : 0;
-    const lineStepMm = fontSizeMm * lineHeight;
+    const firstBodyH = Math.max(fontSizeMm * lineHeight, hMm - padTop - padBottom - firstPageHeaderH - footerH);
+    const nextBodyH = Math.max(fontSizeMm * lineHeight, hMm - padTop - padBottom - nextPageHeaderH - footerH);
 
-    const firstBodyH = Math.max(lineStepMm, hMm - padTop - padBottom - firstPageHeaderH - footerH);
-    const nextBodyH = Math.max(lineStepMm, hMm - padTop - padBottom - nextPageHeaderH - footerH);
+    const paragraphs = parseRichHtmlToParagraphs(opts.bodyHtml, opts.body);
+    const allLines = wrapRichParagraphs(paragraphs, textW, fontFamily, fontSizeMm);
 
-    const linesPerFirst = Math.max(1, Math.floor(firstBodyH / lineStepMm));
-    const linesPerNext = Math.max(1, Math.floor(nextBodyH / lineStepMm));
-
-    const allLines = wrapNoteParagraphs(opts.body || '', textW, fontFamily, fontSizeMm);
-
-    // Slice into pages cleanly (avoid leading blank lines at top of continuation pages)
     const pages = [];
     let idx = 0;
     while (idx < allLines.length || pages.length === 0) {
       const isFirst = pages.length === 0;
-      const cap = isFirst ? linesPerFirst : linesPerNext;
+      const maxH = isFirst ? firstBodyH : nextBodyH;
 
-      // Skip accidental blank line right at top of page 2+
       if (!isFirst) {
-        while (idx < allLines.length && allLines[idx] === '') idx++;
+        while (idx < allLines.length && allLines[idx].isBlank) idx++;
         if (idx >= allLines.length) break;
       }
 
-      const slice = allLines.slice(idx, idx + cap);
-      idx += slice.length;
+      const slice = [];
+      let usedH = 0;
+      while (idx < allLines.length) {
+        const ln = allLines[idx];
+        if (ln.pageBreak) {
+          idx++;
+          if (slice.length > 0) break;
+          continue;
+        }
+        const stepMm = fontSizeMm * (ln.maxScale || 1) * lineHeight;
+        if (slice.length > 0 && usedH + stepMm > maxH + 0.25) break;
+        slice.push(ln);
+        usedH += stepMm;
+        idx++;
+      }
       pages.push(slice);
       if (idx >= allLines.length) break;
     }
@@ -14156,158 +14773,87 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       const isFirst = pageIdx === 0;
       const elements = [];
 
-      // Frame
       if (frameStyle === 'vintage') {
         elements.push({
-          id: `n_fr_${pageIdx}`,
-          type: 'shape',
-          shapeKind: 'double-frame',
-          x: 2,
-          y: 2,
-          w: wMm - 4,
-          h: hMm - 4,
-          strokeWidthMm: 0.4,
-          radiusMm: 1.5,
+          id: `n_fr_${pageIdx}`, type: 'shape', shapeKind: 'double-frame',
+          x: 2, y: 2, w: wMm - 4, h: hMm - 4, strokeWidthMm: 0.4, radiusMm: 1.5,
         });
       } else if (frameStyle === 'minimal') {
         elements.push({
-          id: `n_fr_${pageIdx}`,
-          type: 'shape',
-          shapeKind: 'rect',
-          x: 1.8,
-          y: 1.8,
-          w: wMm - 3.6,
-          h: hMm - 3.6,
-          strokeWidthMm: 0.35,
-          radiusMm: 1.8,
-          filled: false,
+          id: `n_fr_${pageIdx}`, type: 'shape', shapeKind: 'rect',
+          x: 1.8, y: 1.8, w: wMm - 3.6, h: hMm - 3.6, strokeWidthMm: 0.35, radiusMm: 1.8, filled: false,
         });
       }
 
       let curY = padTop;
 
-      // Header on page 1
       if (isFirst && (title || subtitle)) {
         if (title) {
           elements.push({
-            id: `n_t_${pageIdx}`,
-            type: 'text',
-            x: padX,
-            y: curY,
-            w: textW,
-            h: titleFontMm * 1.35,
-            text: title,
-            fontFamily,
-            fontSizeMm: titleFontMm,
-            bold: true,
-            align: 'left',
+            id: `n_t_${pageIdx}`, type: 'text',
+            x: padX, y: curY, w: textW, h: titleFontMm * 1.35,
+            text: title, fontFamily, fontSizeMm: titleFontMm, bold: true, align: 'left',
           });
           curY += titleFontMm * 1.3;
         }
         if (subtitle) {
           elements.push({
-            id: `n_s_${pageIdx}`,
-            type: 'text',
-            x: padX,
-            y: curY,
-            w: textW,
-            h: subFontMm * 1.35,
-            text: subtitle,
-            fontFamily: 'PT Mono',
-            fontSizeMm: subFontMm,
-            italic: true,
-            align: 'left',
+            id: `n_s_${pageIdx}`, type: 'text',
+            x: padX, y: curY, w: textW, h: subFontMm * 1.35,
+            text: subtitle, fontFamily: 'PT Mono', fontSizeMm: subFontMm, italic: true, align: 'left',
           });
           curY += subFontMm * 1.35;
         }
         elements.push({
-          id: `n_d_${pageIdx}`,
-          type: 'divider',
+          id: `n_d_${pageIdx}`, type: 'divider',
           dividerKind: frameStyle === 'vintage' ? 'double' : 'solid',
-          x: padX,
-          y: curY + 0.3,
-          w: textW,
-          h: 1.4,
-          strokeWidthMm: 0.32,
+          x: padX, y: curY + 0.3, w: textW, h: 1.4, strokeWidthMm: 0.32,
         });
         curY += 2.6;
       } else if (!isFirst && repeatHeader && title) {
         elements.push({
-          id: `n_rt_${pageIdx}`,
-          type: 'text',
-          x: padX,
-          y: curY,
-          w: textW,
-          h: subFontMm * 1.35,
-          text: `${title} (продолжение)`,
-          fontFamily,
-          fontSizeMm: subFontMm,
-          bold: true,
-          align: 'left',
+          id: `n_rt_${pageIdx}`, type: 'text',
+          x: padX, y: curY, w: textW, h: subFontMm * 1.35,
+          text: `${title} (продолжение)`, fontFamily, fontSizeMm: subFontMm, bold: true, align: 'left',
         });
         elements.push({
-          id: `n_rd_${pageIdx}`,
-          type: 'divider',
-          dividerKind: 'dashed',
-          x: padX,
-          y: curY + subFontMm * 1.35 + 0.3,
-          w: textW,
-          h: 1.2,
-          strokeWidthMm: 0.28,
+          id: `n_rd_${pageIdx}`, type: 'divider', dividerKind: 'dashed',
+          x: padX, y: curY + subFontMm * 1.35 + 0.3, w: textW, h: 1.2, strokeWidthMm: 0.28,
         });
         curY += nextPageHeaderH;
       }
 
-      // Main body text (pre-wrapped exact lines joined by \n)
-      const bodyH = hMm - curY - padBottom - footerH + 0.6;
+      const bodyH = hMm - curY - padBottom - footerH + 0.8;
       elements.push({
         id: `n_b_${pageIdx}`,
-        type: 'text',
+        type: 'rich_text',
         x: padX,
         y: curY,
-        w: textW + 0.8, // slight right slack so pre-wrapped lines never double-wrap
+        w: textW + 0.8,
         h: Math.max(4, bodyH),
-        text: pageLines.join('\n'),
+        richLines: pageLines,
         fontFamily,
         fontSizeMm,
         lineHeight,
-        align: 'left',
       });
 
-      // Footer page number
       if (showPageNums) {
         const footerText = totalPages > 1 ? `${pageIdx + 1} / ${totalPages}` : '1 / 1';
         elements.push({
-          id: `n_f_${pageIdx}`,
-          type: 'text',
-          x: padX,
-          y: hMm - padBottom - 3.6,
-          w: textW,
-          h: 3.6,
-          text: footerText,
-          fontFamily: 'JetBrains Mono',
-          fontSizeMm: 2.2,
-          bold: true,
-          align: 'right',
-          valign: 'bottom',
+          id: `n_f_${pageIdx}`, type: 'text',
+          x: padX, y: hMm - padBottom - 3.6, w: textW, h: 3.4,
+          text: footerText, fontFamily: 'PT Mono', fontSizeMm: 2.1, bold: false, align: 'right',
         });
       }
 
       return {
-        name: `${title || 'Заметка'}_${pageIdx + 1}_из_${totalPages}`,
+        name: title ? `${title} (${pageIdx + 1}/${totalPages})` : `Заметка ${pageIdx + 1}/${totalPages}`,
         widthMm: wMm,
         heightMm: hMm,
-        gapMm: hMm >= 100 ? 3 : 2,
-        paperTheme: opts.paperTheme || 'white',
+        gapMm: 2,
         printer: {
-          ditherMode: 'threshold',
-          threshold: 150,
-          invert: false,
-          offsetXMm: offx,
-          offsetYMm: offy,
-          density,
-          speed: 4,
-          direction: 1,
+          ditherMode: 'threshold', threshold: 150, invert: false,
+          offsetXMm: offx, offsetYMm: offy, density, speed: 4, direction: 1,
         },
         elements,
       };
@@ -14316,7 +14862,6 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
   global.StickerStudio = global.StickerStudio || {};
   global.StickerStudio.Notes = {
-    wrapNoteParagraphs,
     buildNoteStickerDocs,
   };
 })(window);
@@ -18424,10 +18969,12 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
   }
 
   function getNotesOpts() {
+    const richEl = $('note-body-rich');
     return {
       title: $('note-title').value,
       subtitle: $('note-subtitle').value,
-      body: $('note-body').value,
+      body: richEl ? (richEl.innerText || '') : $('note-body').value,
+      bodyHtml: richEl ? richEl.innerHTML : '',
       size: $('note-size').value,
       fontFamily: $('note-font').value,
       frameStyle: $('note-frame').value,
@@ -18446,6 +18993,9 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       localStorage.setItem(
         NOTES_PREFS_KEY,
         JSON.stringify({
+          title: opts.title,
+          subtitle: opts.subtitle,
+          bodyHtml: opts.bodyHtml,
           size: opts.size,
           fontFamily: opts.fontFamily,
           frameStyle: opts.frameStyle,
@@ -18477,6 +19027,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
       const res = renderDocumentAt203DPI(doc, {
         applyCalibration: true,
+        smoothHiRes: true,
         inkColor: '#000000',
         bgColor: '#ffffff',
       });
@@ -18497,6 +19048,14 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
   function initNotesModal() {
     loadNotesPrefs();
+    try {
+      const saved = JSON.parse(localStorage.getItem(NOTES_PREFS_KEY) || 'null');
+      if (saved) {
+        if (saved.title !== undefined) $('note-title').value = saved.title;
+        if (saved.subtitle !== undefined) $('note-subtitle').value = saved.subtitle;
+        if (saved.bodyHtml && $('note-body-rich')) $('note-body-rich').innerHTML = saved.bodyHtml;
+      }
+    } catch (e) {}
 
     $('btn-open-notes').addEventListener('click', () => {
       $('notes-modal').classList.remove('hidden');
@@ -18505,6 +19064,296 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     $('btn-close-notes').addEventListener('click', () => $('notes-modal').classList.add('hidden'));
     $('notes-modal').addEventListener('click', (e) => {
       if (e.target.id === 'notes-modal') $('notes-modal').classList.add('hidden');
+    });
+
+    // Mobile switch between full-screen Text Editor and 203 DPI Preview
+    const fsLayout = document.querySelector('.notes-fs-layout');
+    document.querySelectorAll('[data-nview]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const showPrev = b.dataset.nview === 'preview';
+        document.querySelectorAll('[data-nview]').forEach((x) => x.classList.toggle('active', x === b));
+        if (fsLayout) fsLayout.classList.toggle('mob-show-preview', showPrev);
+        if (showPrev) updateNotesPreview();
+      });
+    });
+
+    // Rich-Text Formatting Toolbar (Bold, Thin, Italic, Solid/Double/Dashed Underline, Strike, Mixed Sizes!)
+    const richEl = $('note-body-rich');
+    const wrapSelection = (tagName, attrs, cssText) => {
+      if (!richEl) return;
+      richEl.focus();
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return;
+      const range = sel.getRangeAt(0);
+      if (!richEl.contains(range.commonAncestorContainer)) return;
+      if (range.collapsed) {
+        showToast('💡 Выдели слово или фразу в заметке, затем нажми кнопку стиля!');
+        return;
+      }
+      const el = document.createElement(tagName);
+      Object.entries(attrs || {}).forEach(([k, v]) => el.setAttribute(k, v));
+      if (cssText) el.style.cssText = cssText;
+      try {
+        el.appendChild(range.extractContents());
+        range.insertNode(el);
+        sel.removeAllRanges();
+        const nr = document.createRange();
+        nr.selectNodeContents(el);
+        sel.addRange(nr);
+      } catch (e) {}
+      updateNotesPreview();
+    };
+
+    const toolbar = $('note-rich-toolbar');
+    if (toolbar) {
+      toolbar.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button')) e.preventDefault(); // preserve text selection!
+      });
+      toolbar.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn || !richEl) return;
+        const cmd = btn.dataset.ncmd;
+        const sz = btn.dataset.nsize;
+        if (cmd === 'undo') { richEl.focus(); document.execCommand('undo'); updateNotesPreview(); }
+        else if (cmd === 'redo') { richEl.focus(); document.execCommand('redo'); updateNotesPreview(); }
+        else if (cmd === 'bold') { richEl.focus(); document.execCommand('bold'); updateNotesPreview(); }
+        else if (cmd === 'thin') wrapSelection('span', { 'data-nweight': 'thin' }, 'font-weight:300;opacity:0.85;');
+        else if (cmd === 'italic') { richEl.focus(); document.execCommand('italic'); updateNotesPreview(); }
+        else if (cmd === 'u-solid') wrapSelection('u', { 'data-nunder': 'solid' }, 'text-decoration:underline;text-decoration-style:solid;');
+        else if (cmd === 'u-double') wrapSelection('u', { 'data-nunder': 'double' }, 'text-decoration:underline;text-decoration-style:double;');
+        else if (cmd === 'u-dashed') wrapSelection('u', { 'data-nunder': 'dashed' }, 'text-decoration:underline;text-decoration-style:dashed;');
+        else if (cmd === 'strike') { richEl.focus(); document.execCommand('strikeThrough'); updateNotesPreview(); }
+        else if (cmd === 'highlight') wrapSelection('mark', { 'data-nhighlight': '1' }, '');
+        else if (cmd === 'align-left') { richEl.focus(); document.execCommand('justifyLeft'); updateNotesPreview(); }
+        else if (cmd === 'align-center') { richEl.focus(); document.execCommand('justifyCenter'); updateNotesPreview(); }
+        else if (cmd === 'align-right') { richEl.focus(); document.execCommand('justifyRight'); updateNotesPreview(); }
+        else if (cmd === 'checkbox') { richEl.focus(); document.execCommand('insertText', false, '☐ '); updateNotesPreview(); }
+        else if (cmd === 'ul') { richEl.focus(); document.execCommand('insertUnorderedList'); updateNotesPreview(); }
+        else if (cmd === 'ol') { richEl.focus(); document.execCommand('insertOrderedList'); updateNotesPreview(); }
+        else if (cmd === 'quote') {
+          richEl.focus();
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount && !sel.isCollapsed) {
+            wrapSelection('blockquote', { 'data-nquote': '1' }, '');
+          } else {
+            document.execCommand('insertHTML', false, '<blockquote data-nquote="1">Важная цитата...</blockquote><div><br></div>');
+            updateNotesPreview();
+          }
+        }
+        else if (cmd === 'date') { richEl.focus(); document.execCommand('insertText', false, new Date().toLocaleDateString('ru-RU') + ' '); updateNotesPreview(); }
+        else if (cmd === 'hr') { richEl.focus(); document.execCommand('insertHTML', false, '<hr/><div><br></div>'); updateNotesPreview(); }
+        else if (cmd === 'pagebreak') {
+          richEl.focus();
+          document.execCommand('insertHTML', false, '<div class="note-pagebreak" data-npagebreak="1" contenteditable="false">✂ — Перенос на следующую наклейку —</div><div><br></div>');
+          updateNotesPreview();
+        }
+        else if (cmd === 'clear') {
+          richEl.focus();
+          document.execCommand('removeFormat');
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount && !sel.isCollapsed) {
+            const plain = sel.toString();
+            document.execCommand('insertText', false, plain);
+          }
+          updateNotesPreview();
+        } else if (sz) {
+          wrapSelection('span', { 'data-nscale': sz }, `font-size:${sz}em;`);
+        }
+      });
+    }
+
+    if (richEl) {
+      richEl.addEventListener('input', updateNotesPreview);
+    }
+
+    // Instant Google Font preload on font change in Notes!
+    $('note-font')?.addEventListener('change', (e) => {
+      const f = e.target.value;
+      if (richEl) richEl.style.fontFamily = `"${f}", sans-serif`;
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load(`700 28px "${f}"`).then(updateNotesPreview).catch(() => {});
+      }
+    });
+
+    // Paper sheet Light / Dark toggle
+    const paperSheet = $('note-paper-sheet');
+    const themeBtn = $('btn-notes-theme');
+    themeBtn?.addEventListener('click', () => {
+      if (!paperSheet) return;
+      const isDark = paperSheet.classList.toggle('is-dark-paper');
+      themeBtn.textContent = isDark ? '🌙 Тёмный лист' : '☀️ Бумага';
+    });
+
+    // Saved Notes Persistent Sidebar + Mobile Library Modal (Apple Notes style!)
+    const NOTES_LIB_KEY = 'xp365b_saved_notes_v1';
+    let activeSavedNoteId = null;
+    const loadLib = () => { try { return JSON.parse(localStorage.getItem(NOTES_LIB_KEY) || '[]') || []; } catch (e) { return []; } };
+    const saveLib = (arr) => { try { localStorage.setItem(NOTES_LIB_KEY, JSON.stringify(arr)); } catch (e) {} };
+
+    function renderNotesSidebar() {
+      const sbList = $('notes-sb-list');
+      if (!sbList) return;
+      const q = ($('notes-sb-search')?.value || '').trim().toLowerCase();
+      const items = loadLib().filter((n) => !q || (n.title + ' ' + n.plain).toLowerCase().includes(q));
+      if (!items.length) {
+        sbList.innerHTML = `<div class="muted" style="font-size:11.5px;text-align:center;padding:18px 6px;">${q ? 'Ничего не найдено' : 'Нажми «💾 Сохранить», чтобы заметки появились в этом списке!'}</div>`;
+        return;
+      }
+      sbList.innerHTML = items.map((n) => `
+        <div class="notes-sb-item ${n.id === activeSavedNoteId ? 'active' : ''}" data-sbopen="${n.id}">
+          <div class="notes-sb-item-t">${n.title || 'Без названия'}</div>
+          <div class="notes-sb-item-m">${n.date} · ${(n.plain || '').slice(0, 32)}</div>
+          <button class="notes-sb-del" data-sbdel="${n.id}" title="Удалить">✕</button>
+        </div>`).join('');
+
+      sbList.querySelectorAll('[data-sbopen]').forEach((row) => {
+        row.onclick = (e) => {
+          if (e.target.closest('[data-sbdel]')) return;
+          const n = loadLib().find((x) => x.id === row.dataset.sbopen);
+          if (!n) return;
+          activeSavedNoteId = n.id;
+          $('note-title').value = n.title || '';
+          $('note-subtitle').value = n.subtitle || '';
+          if (richEl) richEl.innerHTML = n.bodyHtml || '';
+          if (n.fontFamily) $('note-font').value = n.fontFamily;
+          updateNotesPreview();
+          renderNotesSidebar();
+        };
+      });
+      sbList.querySelectorAll('[data-sbdel]').forEach((b) => {
+        b.onclick = (e) => {
+          e.stopPropagation();
+          saveLib(loadLib().filter((x) => x.id !== b.dataset.sbdel));
+          if (activeSavedNoteId === b.dataset.sbdel) activeSavedNoteId = null;
+          renderNotesSidebar();
+        };
+      });
+    }
+
+    function saveCurrentNoteToLib() {
+      const opts = getNotesOpts();
+      const arr = loadLib();
+      const entry = {
+        id: activeSavedNoteId || ('nt_' + Date.now()),
+        title: opts.title || (opts.body || 'Заметка').split('\n')[0].slice(0, 32),
+        subtitle: opts.subtitle || '',
+        bodyHtml: opts.bodyHtml || '',
+        plain: (opts.body || '').replace(/\s+/g, ' ').trim(),
+        fontFamily: opts.fontFamily,
+        date: new Date().toLocaleDateString('ru-RU'),
+      };
+      const exIdx = arr.findIndex((x) => x.id === entry.id);
+      if (exIdx >= 0) arr[exIdx] = entry;
+      else arr.unshift(entry);
+      activeSavedNoteId = entry.id;
+      saveLib(arr.slice(0, 60));
+      renderNotesSidebar();
+      showToast(`💾 Заметка «${entry.title}» сохранена!`);
+    }
+
+    $('notes-sb-search')?.addEventListener('input', renderNotesSidebar);
+    $('btn-notes-save-cur')?.addEventListener('click', saveCurrentNoteToLib);
+    $('btn-open-notes')?.addEventListener('click', renderNotesSidebar);
+
+    // New blank note button
+    $('btn-notes-new')?.addEventListener('click', () => {
+      activeSavedNoteId = null;
+      $('note-title').value = '';
+      $('note-subtitle').value = new Date().toLocaleDateString('ru-RU');
+      if (richEl) { richEl.innerHTML = '<div><br></div>'; richEl.focus(); }
+      updateNotesPreview();
+      renderNotesSidebar();
+      showToast('📝 Новая чистая заметка создана');
+    });
+
+    // Mobile Saved Notes Library Modal
+    $('btn-notes-library')?.addEventListener('click', () => {
+      let host = document.getElementById('notes-lib-modal');
+      if (!host) {
+        host = document.createElement('div');
+        host.id = 'notes-lib-modal';
+        host.className = 'modal-backdrop hidden';
+        host.style.zIndex = '170';
+        document.body.appendChild(host);
+      }
+
+      host.innerHTML = `
+        <div class="modal-card" style="max-width:600px;width:95vw;max-height:85dvh;display:flex;flex-direction:column;">
+          <div class="modal-header">
+            <div>
+              <h2>📚 Мои сохранённые заметки</h2>
+              <p class="modal-sub">Сохраняй любые заметки в архив, ищи по тексту и перепечатывай в 1 клик</p>
+            </div>
+            <button id="nlib-close" class="btn btn-icon">✕</button>
+          </div>
+          <div class="modal-body" style="overflow-y:auto;padding:14px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <input id="nlib-search" type="text" placeholder="🔍 Поиск по заметкам..." style="flex:1;min-width:160px;" />
+              <button id="nlib-save-cur" class="btn btn-primary btn-xs" style="padding:8px 14px;">💾 Сохранить текущую заметку</button>
+            </div>
+            <div id="nlib-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>`;
+      host.classList.remove('hidden');
+      const close = () => host.classList.add('hidden');
+      host.querySelector('#nlib-close').onclick = close;
+      host.onclick = (e) => { if (e.target === host) close(); };
+
+      const listEl = host.querySelector('#nlib-list');
+      const searchEl = host.querySelector('#nlib-search');
+      function renderLib() {
+        const q = (searchEl.value || '').trim().toLowerCase();
+        const items = loadLib().filter((n) => !q || (n.title + ' ' + n.plain).toLowerCase().includes(q));
+        if (!items.length) {
+          listEl.innerHTML = `<div class="muted" style="text-align:center;padding:24px 10px;">${q ? 'Ничего не найдено' : 'Архив заметок пуст. Нажми «💾 Сохранить текущую заметку»!'}</div>`;
+          return;
+        }
+        listEl.innerHTML = items.map((n) => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:11px;background:var(--bg-elevated-solid);border:1px solid var(--border);">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.title || 'Без названия'}</div>
+              <div class="muted" style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.date} · ${(n.plain || '').slice(0, 60)}</div>
+            </div>
+            <div style="display:flex;gap:5px;flex-shrink:0;">
+              <button class="btn btn-primary btn-xs" data-nlopen="${n.id}">Открыть</button>
+              <button class="btn btn-subtle btn-xs" data-nldel="${n.id}" style="color:#f87171;">✕</button>
+            </div>
+          </div>`).join('');
+        listEl.querySelectorAll('[data-nlopen]').forEach((b) => {
+          b.onclick = () => {
+            const n = loadLib().find((x) => x.id === b.dataset.nlopen);
+            if (!n) return;
+            $('note-title').value = n.title || '';
+            $('note-subtitle').value = n.subtitle || '';
+            if (richEl) richEl.innerHTML = n.bodyHtml || '';
+            if (n.fontFamily) $('note-font').value = n.fontFamily;
+            updateNotesPreview();
+            close();
+            showToast(`📚 Открыта заметка «${n.title || 'Без названия'}»`);
+          };
+        });
+        listEl.querySelectorAll('[data-nldel]').forEach((b) => {
+          b.onclick = () => { saveLib(loadLib().filter((x) => x.id !== b.dataset.nldel)); renderLib(); };
+        });
+      }
+      searchEl.oninput = renderLib;
+      host.querySelector('#nlib-save-cur').onclick = () => {
+        const opts = getNotesOpts();
+        const arr = loadLib();
+        arr.unshift({
+          id: 'nt_' + Date.now(),
+          title: opts.title || (opts.body || 'Заметка').split('\n')[0].slice(0, 32),
+          subtitle: opts.subtitle || '',
+          bodyHtml: opts.bodyHtml || '',
+          plain: (opts.body || '').replace(/\s+/g, ' ').trim(),
+          fontFamily: opts.fontFamily,
+          date: new Date().toLocaleDateString('ru-RU'),
+        });
+        saveLib(arr.slice(0, 60));
+        renderLib();
+        showToast('💾 Заметка сохранена в архив «Мои заметки»!');
+      };
+      renderLib();
     });
 
     ['note-title', 'note-subtitle', 'note-body', 'note-size', 'note-font', 'note-frame', 'note-fontsize', 'note-lh', 'note-density', 'note-pagenums', 'note-repeat-hdr'].forEach((id) => {
