@@ -17454,7 +17454,538 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     ); // 30 stickers
   }
 
+  // ==================== MOM & PREGNANCY SETS (5 SETS · 145 STICKERS, STRICTLY BY ROLL SIZE) ====================
+  function buildPregnancy58x80() {
+    const { mk } = getHelpers();
+    const pages = [];
+    [
+      ['12 НЕДЕЛЬ', 'Мы растём! ♡', 'heart'],
+      ['16 НЕДЕЛЬ', 'Маленькое чудо', 'sparkles'],
+      ['20 НЕДЕЛЬ', 'ЭКВАТОР! Половина пути', 'crown'],
+      ['24 НЕДЕЛИ', 'Слышу твой голос', 'heart'],
+      ['28 НЕДЕЛЬ', 'Третий триместр!', 'sparkles'],
+      ['30 НЕДЕЛЬ', 'УРА, ДЕКРЕТ!', 'crown'],
+      ['32 НЕДЕЛИ', 'Готовим гнёздышко', 'moon'],
+      ['36 НЕДЕЛЬ', 'Сумка в роддом готова', 'bag'],
+      ['38 НЕДЕЛЬ', 'Финишная прямая', 'sparkles'],
+      ['40 НЕДЕЛЬ', 'Скоро встреча! ♡', 'heart'],
+    ].forEach(([big, sub, ico]) => {
+      pages.push(mk(`🤰 ${big}`, 58, 80, [
+        { type: 'shape', shapeKind: 'hearts-frame', x: 2, y: 2, w: 54, h: 76, strokeWidthMm: 0.4, radiusMm: 3, filled: false },
+        { type: 'shape', shapeKind: 'circle', x: 20, y: 7, w: 18, h: 18, strokeWidthMm: 0.35, lineStyle: 'dashed', filled: false },
+        { type: 'icon', iconId: ico, x: 23.5, y: 10.5, w: 11, h: 11, strokeWidth: 1.7 },
+        { type: 'text', x: 5, y: 27, w: 48, h: 9, text: big, fontFamily: 'Cormorant Garamond', fontSizeMm: 6.4, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 5, y: 36.5, w: 48, h: 7, text: sub, fontFamily: 'Caveat', fontSizeMm: 4.8, bold: true, align: 'center', valign: 'middle' },
+        { type: 'divider', dividerKind: 'stars', x: 11, y: 44.5, w: 36, h: 3.5, strokeWidthMm: 0.3 },
+        { type: 'text', x: 6, y: 50, w: 46, h: 5.5, text: 'Дата: ____.____.202__', fontFamily: 'JetBrains Mono', fontSizeMm: 2.5, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 6, y: 56.5, w: 46, h: 16, text: 'Мои ощущения:\n_____________________\n_____________________', fontFamily: 'PT Mono', fontSizeMm: 2.4, align: 'center', lineHeight: 1.85 },
+      ], 'beige'));
+    });
+
+    [
+      ['ДВЕ ПОЛОСКИ!', 'Самый счастливый день', 'heart'],
+      ['ПЕРВОЕ УЗИ', 'Первое фото малыша', 'sparkles'],
+      ['СЕРДЦЕБИЕНИЕ', 'Услышали тук-тук ♡', 'heart'],
+      ['ПЕРВЫЙ ТОЛЧОК', 'Привет из животика!', 'paw'],
+      ['УЗНАЛИ ПОЛ!', '☐ Мальчик   ☐ Девочка', 'crown'],
+      ['ВЫБРАЛИ ИМЯ', 'Нашего малыша зовут:', 'sparkles'],
+      ['ПЕРВЫЕ ПОКУПКИ', 'Самые крошечные вещи', 'bag'],
+      ['СУМКА В РОДДОМ', 'Всё собрано с любовью', 'bag'],
+      ['ФОТО С ЖИВОТИКОМ', 'На память в альбом', 'heart'],
+      ['ПИСЬМО МАЛЫШУ', 'Мы так тебя ждём...', 'moon'],
+      ['ДЕНЬ Х!', 'Едем за счастьем!', 'sparkles'],
+      ['МЫ ДОМА! ♡', 'Нас стало больше!', 'crown'],
+    ].forEach(([title, sub, ico]) => {
+      pages.push(mk(`🤰 ${title}`, 58, 80, [
+        { type: 'shape', shapeKind: 'dotted-double', x: 2, y: 2, w: 54, h: 76, strokeWidthMm: 0.45, radiusMm: 3, filled: false },
+        { type: 'icon', iconId: ico, x: 22, y: 7.5, w: 14, h: 14, strokeWidth: 1.7 },
+        { type: 'text', x: 5, y: 23.5, w: 48, h: 8, text: title, fontFamily: 'Oswald', fontSizeMm: 5.0, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 5, y: 32, w: 48, h: 7, text: sub, fontFamily: 'Caveat', fontSizeMm: 4.8, bold: true, align: 'center', valign: 'middle' },
+        { type: 'divider', dividerKind: 'solid', x: 8, y: 40.5, w: 42, h: 1, strokeWidthMm: 0.3 },
+        { type: 'text', x: 6, y: 44, w: 46, h: 5.5, text: 'Дата: ____.____.202__', fontFamily: 'JetBrains Mono', fontSizeMm: 2.5, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 6, y: 51.5, w: 46, h: 21, text: '_____________________\n_____________________\n_____________________', fontFamily: 'PT Mono', fontSizeMm: 2.4, align: 'center', lineHeight: 2.1 },
+      ], 'beige'));
+    });
+
+    [
+      ['В РОДДОМ (МАМЕ)', ['Документы и обменка', 'Халат и сорочка', 'Тапочки моющиеся', 'Вода 1.5 л', 'Зарядка + наушники', 'Средства гигиены']],
+      ['В РОДДОМ (МАЛЫШУ)', ['Подгузники NB', 'Влажные салфетки', 'Шапочка и носочки', 'Распашонки 3 шт', 'Пелёнки 3 шт', 'Одежда на выписку']],
+      ['ЧТО КУПИТЬ', ['Коляска и автокресло', 'Кроватка и матрас', 'Ванночка + полотенце', 'Пеленальный столик', 'Бутылочки и соски', 'Аптечка малыша']],
+      ['ВОПРОСЫ ВРАЧУ', ['', '', '', '', '', '']],
+      ['ВИТАМИНЫ И ВОДА', ['ПН  ☐ Вит  ☐ Вода', 'ВТ  ☐ Вит  ☐ Вода', 'СР  ☐ Вит  ☐ Вода', 'ЧТ  ☐ Вит  ☐ Вода', 'ПТ  ☐ Вит  ☐ Вода', 'СБ-ВС ☐ Вит ☐ Вода']],
+      ['ИМЕНА-КАНДИДАТЫ', ['', '', '', '', '', 'Наш выбор:']],
+      ['ВИЗИТЫ К ВРАЧУ', ['Приём врача', 'УЗИ', 'Анализы', 'КТГ', 'Скрининг', 'Роддом']],
+      ['МОЁ САМОЧУВСТВИЕ', ['Неделя:', 'Вес (кг):', 'Настроение:', 'Хочется съесть:', 'Заметка:', '']],
+    ].forEach(([title, items]) => {
+      pages.push(mk(`🤰 ${title}`, 58, 80, [
+        { type: 'shape', shapeKind: 'rect', x: 2, y: 2, w: 54, h: 76, strokeWidthMm: 0.45, radiusMm: 2.5, filled: false },
+        { type: 'text', x: 4.5, y: 4.5, w: 49, h: 7.5, text: title, fontFamily: 'Oswald', fontSizeMm: 3.9, bold: true, align: 'center', valign: 'middle', inverted: true, radiusMm: 1.5, paddingMm: 1 },
+        { type: 'checklist', x: 5, y: 15, w: 48, h: 52, rowCount: 6, items, checkboxStyle: 'heart', boxSizeMm: 3.2, showLines: true, lineStyle: 'dotted', fontFamily: 'Inter', fontSizeMm: 2.55 },
+        { type: 'text', x: 5, y: 69.5, w: 48, h: 5.5, text: '✦ В ожидании чуда ✦', fontFamily: 'Caveat', fontSizeMm: 4.0, bold: true, align: 'center', valign: 'middle' },
+      ], 'beige'));
+    });
+    return pages; // 30 stickers
+  }
+
+  function buildBabyFirstYear58x80() {
+    const { mk } = getHelpers();
+    const pages = [];
+    // 1. Birth Metric
+    pages.push(mk('🍼 Метрика «Привет, мир!»', 58, 80, [
+      { type: 'shape', shapeKind: 'hearts-frame', x: 2, y: 2, w: 54, h: 76, strokeWidthMm: 0.45, radiusMm: 3, filled: false },
+      { type: 'icon', iconId: 'smile', x: 23, y: 6, w: 12, h: 12, strokeWidth: 1.7 },
+      { type: 'text', x: 5, y: 19, w: 48, h: 8, text: 'ПРИВЕТ, МИР!', fontFamily: 'Cormorant Garamond', fontSizeMm: 6.2, bold: true, align: 'center', valign: 'middle' },
+      { type: 'text', x: 5.5, y: 27.5, w: 47, h: 5.5, text: 'Меня зовут: _______________', fontFamily: 'Inter', fontSizeMm: 2.6, bold: true, align: 'center', valign: 'middle' },
+      { type: 'divider', dividerKind: 'solid', x: 8, y: 34, w: 42, h: 0.8, strokeWidthMm: 0.3 },
+      { type: 'text', x: 6.5, y: 37, w: 45, h: 30, text: '📅 Дата:  ____.____.202__\n⏰ Время: ____ : ____\n⚖ Вес:   ________ г\n📏 Рост:  ________ см', fontFamily: 'JetBrains Mono', fontSizeMm: 2.6, bold: true, align: 'left', lineHeight: 2.15 },
+      { type: 'text', x: 5, y: 69.5, w: 48, h: 5.5, text: '♡ Наше главное счастье ♡', fontFamily: 'Caveat', fontSizeMm: 4.4, bold: true, align: 'center', valign: 'middle' },
+    ], 'beige'));
+
+    [
+      ['1 НЕДЕЛЯ', 'Уже дома!'], ['1 МЕСЯЦ', 'Первый юбилей'], ['2 МЕСЯЦА', 'Улыбаюсь маме'],
+      ['3 МЕСЯЦА', 'Держу головку'], ['4 МЕСЯЦА', 'Изучаю мир'], ['5 МЕСЯЦЕВ', 'Смеюсь вслух'],
+      ['6 МЕСЯЦЕВ', 'ПОЛГОДИКА! ★'], ['7 МЕСЯЦЕВ', 'Сижу и играю'], ['8 МЕСЯЦЕВ', 'Ползаю быстро'],
+      ['9 МЕСЯЦЕВ', 'Встаю у опоры'], ['10 МЕСЯЦЕВ', 'Болтаю вовсю'], ['11 МЕСЯЦЕВ', 'Почти большой!'],
+      ['1 ГОДИК!', 'С Днём Рождения! 🎂'],
+    ].forEach(([m, sub], i) => {
+      pages.push(mk(`🍼 Мне ${m}`, 58, 80, [
+        { type: 'shape', shapeKind: 'hearts-frame', x: 2, y: 2, w: 54, h: 76, strokeWidthMm: 0.4, radiusMm: 3, filled: false },
+        { type: 'shape', shapeKind: 'circle', x: 20.5, y: 6.5, w: 17, h: 17, strokeWidthMm: 0.35, lineStyle: 'dashed', filled: false },
+        { type: 'icon', iconId: i === 12 ? 'crown' : i % 2 === 0 ? 'sparkles' : 'heart', x: 24, y: 10, w: 10, h: 10, strokeWidth: 1.7 },
+        { type: 'text', x: 5, y: 25, w: 48, h: 4.5, text: 'МНЕ УЖЕ', fontFamily: 'Inter', fontSizeMm: 2.4, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 5, y: 30, w: 48, h: 9.5, text: m, fontFamily: 'Cormorant Garamond', fontSizeMm: 6.6, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 5, y: 40, w: 48, h: 6.5, text: sub, fontFamily: 'Caveat', fontSizeMm: 4.6, bold: true, align: 'center', valign: 'middle' },
+        { type: 'divider', dividerKind: 'stars', x: 11, y: 47.5, w: 36, h: 3, strokeWidthMm: 0.3 },
+        { type: 'text', x: 5.5, y: 52.5, w: 47, h: 5, text: 'Вес: ____ кг   Рост: ___ см', fontFamily: 'JetBrains Mono', fontSizeMm: 2.35, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 6, y: 58.5, w: 46, h: 15, text: 'Что я уже умею:\n_____________________\n_____________________', fontFamily: 'PT Mono', fontSizeMm: 2.35, align: 'center', lineHeight: 1.75 },
+      ], 'beige'));
+    });
+
+    [
+      ['ПЕРВАЯ УЛЫБКА', 'Растопил(а) сердца ♡', 'smile'],
+      ['ДЕРЖУ ГОЛОВУ', 'Я уже сильный(ая)!', 'sparkles'],
+      ['ПЕРЕВЕРНУЛСЯ!', 'Новые горизонты', 'star'],
+      ['ПЕРВЫЙ ЗУБИК!', 'Зубастик наш ★', 'crown'],
+      ['СИЖУ САМ(А)!', 'Смотрю на всё вокруг', 'smile'],
+      ['ПЕРВЫЙ ПРИКОРМ', 'Пробую вкусняшки', 'apple'],
+      ['ПОПОЛЗ(ЛА)!', 'Держитесь, мама и папа!', 'paw'],
+      ['ПЕРВОЕ СЛОВО', 'Сказал(а): __________', 'heart'],
+      ['ПЕРВЫЕ ШАГИ!', 'Топ-топ по дому!', 'paw'],
+      ['ПЕРВОЕ КУПАНИЕ', 'Люблю водичку!', 'droplet'],
+      ['ПЕРВАЯ ПРОГУЛКА', 'Знакомство с миром', 'sun'],
+      ['ПЕРВАЯ СТРИЖКА', 'Самая модная причёска', 'scissors'],
+      ['ПЕРВЫЙ НОВЫЙ ГОД', 'Волшебный праздник ❄', 'snowflake'],
+      ['ЛЮБИМАЯ ИГРУШКА', 'Сплю только с ней', 'moon'],
+      ['ОТПЕЧАТОК НОЖКИ', 'На долгую память', 'paw'],
+      ['СЧАСТЛИВЫЙ ДЕНЬ', 'Сохраним в альбоме ♡', 'heart'],
+    ].forEach(([title, sub, ico]) => {
+      pages.push(mk(`🍼 ${title}`, 58, 80, [
+        { type: 'shape', shapeKind: 'dotted-double', x: 2, y: 2, w: 54, h: 76, strokeWidthMm: 0.45, radiusMm: 3, filled: false },
+        { type: 'icon', iconId: ico, x: 22, y: 8, w: 14, h: 14, strokeWidth: 1.7 },
+        { type: 'text', x: 5, y: 24.5, w: 48, h: 8, text: title, fontFamily: 'Oswald', fontSizeMm: 5.0, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 5, y: 33, w: 48, h: 6.5, text: sub, fontFamily: 'Caveat', fontSizeMm: 4.6, bold: true, align: 'center', valign: 'middle' },
+        { type: 'divider', dividerKind: 'solid', x: 8, y: 41.5, w: 42, h: 0.8, strokeWidthMm: 0.3 },
+        { type: 'text', x: 6, y: 45, w: 46, h: 11, text: 'Дата: ____.____.202__\nВозраст: ______ мес.', fontFamily: 'JetBrains Mono', fontSizeMm: 2.5, bold: true, align: 'center', lineHeight: 1.85 },
+        { type: 'text', x: 6, y: 58.5, w: 46, h: 14, text: '_____________________\n_____________________', fontFamily: 'PT Mono', fontSizeMm: 2.4, align: 'center', lineHeight: 2.0 },
+      ], 'beige'));
+    });
+    return pages; // 30 stickers
+  }
+
+  function buildMomHelper58x40() {
+    const { mk } = getHelpers();
+    const pages = [];
+    [
+      ['В РОДЗАЛ', 'Пакет №1 · Главное', 'Документы, вода, тапки', 'bag'],
+      ['ПОСЛЕРОДОВАЯ', 'Пакет №2 · Маме', 'Халат, гигиена, бельё', 'bag'],
+      ['ВЕЩИ МАЛЫША', 'Пакет №2 · В палату', 'Подгузники, боди, шапочка', 'smile'],
+      ['НА ВЫПИСКУ МАМЕ', 'Пакет №3 · Красота', 'Одежда, обувь, косметика', 'heart'],
+      ['НА ВЫПИСКУ МАЛЫШУ', 'Пакет №3 · Конверт', 'Комбинезон, плед, шапка', 'crown'],
+      ['ДОКУМЕНТЫ', 'Паспорт · Полис · СНИЛС', 'Обменная карта и УЗИ', 'book'],
+      ['ГИГИЕНА', 'В роддом / В дорогу', 'Салфетки, крем, мыло', 'droplet'],
+      ['ПОДГУЗНИКИ', 'Размер NB / 1', 'Запас для малыша', 'bag'],
+    ].forEach(([h, l1, l2, ico]) => {
+      pages.push(mk(`🤱 ${h}`, 58, 40, [
+        { type: 'shape', shapeKind: 'dotted-double', x: 2, y: 2, w: 54, h: 36, strokeWidthMm: 0.45, radiusMm: 2.5, filled: false },
+        { type: 'icon', iconId: ico, x: 5.5, y: 12.5, w: 13, h: 13, strokeWidth: 1.8 },
+        { type: 'text', x: 20.5, y: 5.5, w: 33, h: 7, text: h, fontFamily: 'Oswald', fontSizeMm: 4.3, bold: true, align: 'center', valign: 'middle' },
+        { type: 'divider', dividerKind: 'solid', x: 21, y: 13.5, w: 32, h: 0.8, strokeWidthMm: 0.3 },
+        { type: 'text', x: 20.5, y: 16, w: 33, h: 5.5, text: l1, fontFamily: 'Rubik', fontSizeMm: 2.5, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 20.5, y: 22.5, w: 33, h: 5, text: l2, fontFamily: 'Inter', fontSizeMm: 2.15, align: 'center', valign: 'middle' },
+        { type: 'text', x: 20.5, y: 29, w: 33, h: 5, text: '★ СУМКА В РОДДОМ ★', fontFamily: 'JetBrains Mono', fontSizeMm: 2.0, bold: true, align: 'center', valign: 'middle' },
+      ], 'beige'));
+    });
+
+    [
+      ['ГРУДНОЕ МОЛОКО', 'Дата: ____.____.202__', 'Время: ___:___  Объём: ___ мл'],
+      ['ЗАМОРОЗКА МОЛОКА', 'Дата: ____.____.202__', 'Объём: ____ мл (хранить 3 мес)'],
+      ['СМЕСЬ (ОТКРЫТО)', 'Открыто: ____.____', 'Годен 3 нед. до: ____.____'],
+      ['ПРИКОРМ: ОВОЩИ', 'Вкус: _________________', 'Открыто: ____.___ (24 ч)'],
+      ['ПРИКОРМ: ФРУКТЫ', 'Вкус: _________________', 'Открыто: ____.___ (24 ч)'],
+      ['ПРИКОРМ: КАША', 'Вид: __________________', 'Открыто: ____.____'],
+      ['ДЕТСКАЯ ВОДИЧКА', 'Открыто: ____.____', 'Сменить через 48 часов'],
+      ['ПЮРЕ / ЗАГОТОВКА', 'Состав: _______________', 'Дата: ____.____'],
+    ].forEach(([h, l1, l2]) => {
+      pages.push(mk(`🍼 ${h}`, 58, 40, [
+        { type: 'shape', shapeKind: 'rect', x: 2, y: 2, w: 54, h: 36, strokeWidthMm: 0.45, radiusMm: 2, filled: false },
+        { type: 'text', x: 4, y: 4, w: 50, h: 7, text: `🍼 ${h}`, fontFamily: 'Oswald', fontSizeMm: 3.6, bold: true, align: 'center', valign: 'middle', inverted: true, radiusMm: 1.2, paddingMm: 1 },
+        { type: 'text', x: 4.5, y: 14, w: 49, h: 7, text: l1, fontFamily: 'JetBrains Mono', fontSizeMm: 2.6, bold: true, align: 'left', valign: 'middle' },
+        { type: 'divider', dividerKind: 'dashed', x: 4.5, y: 22.5, w: 49, h: 1, strokeWidthMm: 0.3 },
+        { type: 'text', x: 4.5, y: 25.5, w: 49, h: 8, text: l2, fontFamily: 'JetBrains Mono', fontSizeMm: 2.4, bold: true, align: 'left', valign: 'middle' },
+      ], 'white'));
+    });
+
+    [
+      ['ОТ ТЕМПЕРАТУРЫ', 'Дозировка: ______ мл', 'Срок до: ____.____'],
+      ['ОТ КОЛИКОВ', 'Перед кормлением', 'Срок до: ____.____'],
+      ['ВИТАМИН D3', 'По ____ капель утром', 'Срок до: ____.____'],
+      ['НОСИК И УШКИ', 'Капли / Аспиратор', 'Срок до: ____.____'],
+      ['КРЕМ ПОД ПОДГУЗНИК', 'Уход за кожей малыша', 'Открыто: ____.____'],
+      ['ДЕТСКАЯ АПТЕЧКА', 'Проверить сроки:', '____.____.202__'],
+    ].forEach(([h, l1, l2]) => {
+      pages.push(mk(`➕ ${h}`, 58, 40, [
+        { type: 'shape', shapeKind: 'rect', x: 2, y: 2, w: 54, h: 36, strokeWidthMm: 0.45, radiusMm: 2, filled: false },
+        { type: 'icon', iconId: 'shield', x: 5, y: 4.5, w: 8.5, h: 8.5, strokeWidth: 1.9 },
+        { type: 'text', x: 15, y: 4.5, w: 38.5, h: 8.5, text: h, fontFamily: 'Oswald', fontSizeMm: 3.9, bold: true, align: 'center', valign: 'middle' },
+        { type: 'divider', dividerKind: 'solid', x: 4.5, y: 14.5, w: 49, h: 0.8, strokeWidthMm: 0.35 },
+        { type: 'text', x: 5.5, y: 17.5, w: 47, h: 7.5, text: l1, fontFamily: 'Inter', fontSizeMm: 2.7, bold: true, align: 'left', valign: 'middle' },
+        { type: 'text', x: 5.5, y: 26, w: 47, h: 7.5, text: l2, fontFamily: 'JetBrains Mono', fontSizeMm: 2.6, bold: true, align: 'left', valign: 'middle' },
+      ], 'white'));
+    });
+
+    [
+      ['РАЗМЕР 56', '0 – 1 месяц', 'Новорождённый'],
+      ['РАЗМЕР 62', '1 – 3 месяца', 'Вещи малыша'],
+      ['РАЗМЕР 68', '3 – 6 месяцев', 'Вещи малыша'],
+      ['РАЗМЕР 74', '6 – 9 месяцев', 'Вещи малыша'],
+      ['РАЗМЕР 80', '9 – 12 месяцев', 'Вещи малыша'],
+      ['БОДИКИ И СЛИПЫ', 'Чистая одежда', 'Полка / Ящик'],
+      ['ПЕЛЁНКИ И ПЛЕДЫ', 'Мягкий текстиль', 'Полка / Ящик'],
+      ['НОСОЧКИ И ШАПКИ', 'Маленькие вещи', 'Органайзер'],
+    ].forEach(([h, l1, l2]) => {
+      pages.push(mk(`🧸 ${h}`, 58, 40, [
+        { type: 'shape', shapeKind: 'hearts-frame', x: 2, y: 2, w: 54, h: 36, strokeWidthMm: 0.4, radiusMm: 2.5, filled: false },
+        { type: 'text', x: 5, y: 6.5, w: 48, h: 10.5, text: h, fontFamily: 'Oswald', fontSizeMm: 6.2, bold: true, align: 'center', valign: 'middle' },
+        { type: 'divider', dividerKind: 'solid', x: 10, y: 18.5, w: 38, h: 0.8, strokeWidthMm: 0.35 },
+        { type: 'text', x: 5, y: 21, w: 48, h: 6, text: l1, fontFamily: 'Rubik', fontSizeMm: 3.1, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 5, y: 27.5, w: 48, h: 6.5, text: `♡ ${l2} ♡`, fontFamily: 'Caveat', fontSizeMm: 4.3, bold: true, align: 'center', valign: 'middle' },
+      ], 'beige'));
+    });
+    return pages; // 30 stickers
+  }
+
+  function buildMomTrackers75x120() {
+    const { mk } = getHelpers();
+    return [
+      ['ТРЕКЕР КОРМЛЕНИЯ', ['Время', 'Л / П', 'мл / мин']],
+      ['ТРЕКЕР СНА МАЛЫША', ['Уснул', 'Проснулся', 'Итого']],
+      ['ТРЕКЕР ПРИКОРМА', ['Продукт', 'Дата', 'Реакция']],
+      ['СМЕНА ПОДГУЗНИКОВ', ['Время', 'Мокр.', 'Стул']],
+      ['ВЕС И РОСТ (0–12 МЕС)', ['Месяц', 'Вес (г)', 'Рост (см)']],
+      ['ПРИВИВКИ И ВРАЧИ', ['Дата', 'Врач / Прив.', 'Заметка']],
+      ['ПРИЁМ ВИТАМИНОВ', ['День', 'Утро', 'Вечер']],
+      ['РЕЖИМ ДНЯ МАЛЫША', ['Время', 'Сон / Еда', 'Прогулка']],
+      ['ГРАФИК СЦЕЖИВАНИЯ', ['Время', 'Л / П', 'Объём мл']],
+      ['НАВЫКИ ПО МЕСЯЦАМ', ['Дата', 'Умелка', 'Реакция']],
+      ['АЛЛЕРГИЯ / ДНЕВНИК', ['Дата', 'Что ели', 'Кожа ✓/✗']],
+      ['КУПАНИЕ И МАССАЖ', ['День', 'Купание', 'Массаж']],
+      ['ПРОГУЛКИ НА ВОЗДУХЕ', ['Дата', 'Время', 'Погода']],
+      ['ТЕМПЕРАТУРА И ЛЕКАРСТВА', ['Время', 't°C', 'Препарат']],
+      ['СПИСОК ПОКУПОК МАЛЫШУ', ['Товар', 'Размер', 'Куплено']],
+      ['ЧТО ВЗЯТЬ НА ПРОГУЛКУ', ['Вещь', 'Кол-во', 'Взяли ✓']],
+      ['ПАМЯТКА ПАПЕ / БАБУШКЕ', ['Время', 'Что делать', 'Важно!']],
+      ['ВАЖНЫЕ КОНТАКТЫ', ['Кто', 'Телефон', 'Адрес']],
+      ['ЗУБКИ (СХЕМА РОСТА)', ['Зубик', 'Дата', 'Возраст']],
+      ['ПЕРВЫЕ СЛОВА МАЛЫША', ['Слово', 'Значение', 'Дата']],
+      ['ИДЕИ ИГР ПО ВОЗРАСТУ', ['Игра', 'Возраст', 'Понрав.']],
+      ['КНИЖКИ И СКАЗКИ', ['Книга', 'Автор', 'Оценка']],
+      ['ЧТО ВЗЯТЬ В ПОЕЗДКУ', ['Вещь', 'Сумка', 'Готово ✓']],
+      ['ПОДАРКИ НА 1 ГОДИК', ['Идея', 'Кто дарит', 'Готово ✓']],
+      ['СВОБОДНЫЙ ТРЕКЕР МАМЫ', ['Дата', 'Заметка', 'Отметка']],
+    ].map(([title, cols]) =>
+      mk(`📋 ${title}`, 75, 120, [
+        { type: 'shape', shapeKind: 'dotted-double', x: 2.5, y: 2.5, w: 70, h: 115, strokeWidthMm: 0.45, radiusMm: 3, filled: false },
+        { type: 'text', x: 5.5, y: 5.5, w: 64, h: 7.5, text: title, fontFamily: 'Oswald', fontSizeMm: 3.8, bold: true, align: 'center', valign: 'middle', inverted: true, radiusMm: 2, paddingMm: 1 },
+        { type: 'text', x: 5.5, y: 14, w: 64, h: 4.5, text: 'Дата / Неделя: ______________________', fontFamily: 'JetBrains Mono', fontSizeMm: 2.5, bold: true, align: 'center', valign: 'middle' },
+        { type: 'grid', x: 5.5, y: 19.5, w: 64, h: 86, rows: 10, cols: 3, showHeaderRow: true, showHeaderCol: false, invertHeader: true, headerRowMm: 7.5, colHeaders: cols, borderWidthMm: 0.32, radiusMm: 1.5, fontFamily: 'Inter', fontSizeMm: 2.5, cellStyle: 'empty' },
+        { type: 'text', x: 5.5, y: 108.5, w: 64, h: 6, text: '♡ Дневник заботливой мамы ♡', fontFamily: 'Caveat', fontSizeMm: 4.2, bold: true, align: 'center', valign: 'middle' },
+      ], 'beige')
+    ); // 25 stickers
+  }
+
+  function buildNurseryMini43x25() {
+    const { mk } = getHelpers();
+    return [
+      ['БОДИКИ', 'Одежда малыша', 'smile'], ['ПОЛЗУНКИ', 'Ящик комода', 'smile'], ['СЛИПЫ', 'Для сна и дома', 'moon'],
+      ['НОСОЧКИ', 'Маленькие лапки', 'paw'], ['ШАПОЧКИ', 'На прогулку', 'crown'], ['ПЕЛЁНКИ', 'Хлопок / Муслин', 'heart'],
+      ['ПОДГУЗНИКИ', 'Всегда под рукой', 'bag'], ['САЛФЕТКИ', 'Влажные / Сухие', 'sparkles'], ['ИГРУШКИ', 'Погремушки', 'star'],
+      ['КНИЖКИ', 'Сказки на ночь', 'book'], ['АПТЕЧКА', 'Здоровье малыша', 'shield'], ['КОМБИНЕЗОН', 'Верхняя одежда', 'crown'],
+      ['ПИЖАМКА', 'Сладких снов', 'moon'], ['БУТЫЛОЧКИ', 'Для кормления', 'droplet'], ['СОСКИ', 'Пустышки чистые', 'smile'],
+      ['ПОЛОТЕНЦА', 'После купания', 'heart'], ['ПЛЕДИК', 'Тёплый и мягкий', 'heart'], ['КОСМЕТИКА', 'Крем / Масло', 'sparkles'],
+      ['СЛЮНЯВЧИКИ', 'Для прикорма', 'apple'], ['ОБУВЬ', 'Первые пинетки', 'paw'], ['РАЗМЕР 56', '0 – 1 месяц', 'star'],
+      ['РАЗМЕР 62', '1 – 3 месяца', 'star'], ['РАЗМЕР 68', '3 – 6 месяцев', 'star'], ['РАЗМЕР 74', '6 – 9 месяцев', 'star'],
+      ['РАЗМЕР 80', '9 – 12 месяцев', 'star'], ['РАЗМЕР 86', '1 – 1.5 года', 'star'], ['РАЗМЕР 92', '1.5 – 2 года', 'star'],
+      ['НА ВЫРОСТ', 'Следующий размер', 'crown'], ['В САДИК', 'Сменная одежда', 'bag'], ['ВЕЩИ МАЛЫША', 'Имя: __________', 'heart'],
+    ].map(([h, sub, ico]) =>
+      mk(`🧸 ${h}`, 43, 25, [
+        { type: 'shape', shapeKind: 'rect', x: 1.5, y: 1.5, w: 40, h: 22, strokeWidthMm: 0.45, radiusMm: 2.5, filled: false },
+        { type: 'icon', iconId: ico, x: 4, y: 7, w: 11, h: 11, strokeWidth: 1.8 },
+        { type: 'text', x: 16.5, y: 4, w: 23.5, h: 7.5, text: h, fontFamily: 'Oswald', fontSizeMm: 3.6, bold: true, align: 'center', valign: 'middle' },
+        { type: 'divider', dividerKind: 'solid', x: 17, y: 12.2, w: 22.5, h: 0.8, strokeWidthMm: 0.3 },
+        { type: 'text', x: 16.5, y: 14, w: 23.5, h: 7, text: sub, fontFamily: 'Inter', fontSizeMm: 2.2, bold: true, align: 'center', valign: 'middle' },
+      ], 'beige')
+    ); // 30 stickers
+  }
+
+  // ==================== 4 TELEGRAM-STYLE MONOCHROME PACKS (120 STICKERS · 58x40) ====================
+  function buildCalligraphy58x40() {
+    const { mk } = getHelpers();
+    return [
+      ['Привет!', '♡', 'Marck Script', 8.2],
+      ['Спасибо!', '✦', 'Pacifico', 7.2],
+      ['Благодарю!', '♡', 'Marck Script', 7.4],
+      ['Ценю вашу\nподдержку ♡', '', 'Caveat', 5.8],
+      ['Очень приятно!', '✿', 'Marck Script', 6.4],
+      ['Супер!', '★', 'Pacifico', 7.8],
+      ['Отличная идея!', '✦', 'Caveat', 6.4],
+      ['Какая милота', '♡ ♡ ♡', 'Marck Script', 6.4],
+      ['Прелесть!', '❀', 'Pacifico', 7.0],
+      ['Круто!', '⚡', 'Pacifico', 7.8],
+      ['Хорошего дня!', '☀', 'Marck Script', 6.4],
+      ['Вау!', '✦ ✦', 'Pacifico', 8.2],
+      ['С днём\nрождения! 🎂', '', 'Marck Script', 6.2],
+      ['Поздравляю!', '✦', 'Marck Script', 6.8],
+      ['Прикольно!', '★', 'Caveat', 7.2],
+      ['С праздником!', '♡', 'Marck Script', 6.6],
+      ['С добрым\nутром! ☀', '', 'Marck Script', 6.4],
+      ['Доброй ночи', '☾ ✦', 'Marck Script', 6.6],
+      ['С 8 марта!', '❀', 'Marck Script', 7.4],
+      ['Люблю!', '♡', 'Pacifico', 8.0],
+      ['Удачи!', '★', 'Pacifico', 7.8],
+      ['Есть идея!', '✦', 'Caveat', 7.2],
+      ['Ты мой\nподарок ♡', '', 'Marck Script', 6.4],
+      ['Обнимаю!', '♡', 'Marck Script', 7.4],
+      ['Скучаю...', '☾', 'Marck Script', 7.4],
+      ['Ты чудо!', '✦', 'Pacifico', 7.0],
+      ['Улыбнись!', '☀', 'Marck Script', 7.4],
+      ['Верю в тебя!', '♡', 'Caveat', 6.6],
+      ['Всё получится!', '★', 'Caveat', 6.4],
+      ['Для тебя\nс теплом ♡', '', 'Marck Script', 6.4],
+    ].map(([txt, dec, font, fsz]) =>
+      mk(`✍️ ${txt.replace(/\n/g, ' ')}`, 58, 40, [
+        { type: 'shape', shapeKind: 'hearts-frame', x: 2, y: 2, w: 54, h: 36, strokeWidthMm: 0.35, radiusMm: 3, filled: false },
+        { type: 'text', x: 5, y: dec ? 6.5 : 5.5, w: 48, h: dec ? 19 : 29, text: txt, fontFamily: font, fontSizeMm: fsz, bold: true, align: 'center', valign: 'middle', lineHeight: 1.2 },
+        ...(dec ? [{ type: 'text', x: 5, y: 26, w: 48, h: 8, text: dec, fontFamily: 'Inter', fontSizeMm: 4.0, bold: true, align: 'center', valign: 'middle' }] : []),
+      ], 'pink')
+    ); // 30 stickers
+  }
+
+  function buildPinterestLove58x40() {
+    const { mk } = getHelpers();
+    const pages = [];
+    // 1..6: Search bar stickers
+    [
+      ['ты моё', 'ты моё счастье\nты моё всё\nты мой мир'],
+      ['как сказать', 'как сказать спасибо\nкак сказать люблю\nкак обнять'],
+      ['почему ты', 'почему ты такой классный\nпочему с тобой уютно\nпочему я улыбаюсь'],
+      ['секрет дня', 'секрет дня — улыбка\nсекрет дня — кофе\nсекрет дня — ты ♡'],
+      ['что делать', 'что делать — мечтать\nчто делать — верить\nчто делать — любить'],
+      ['главное', 'главное — беречь себя\nглавное — не спешить\nглавное — радоваться'],
+    ].forEach(([q, list]) => {
+      pages.push(mk(`🔍 ${q}`, 58, 40, [
+        { type: 'shape', shapeKind: 'rect', x: 2, y: 2, w: 54, h: 36, strokeWidthMm: 0.4, radiusMm: 2.5, filled: false },
+        { type: 'shape', shapeKind: 'rect', x: 4.5, y: 4.5, w: 49, h: 6.5, strokeWidthMm: 0.45, radiusMm: 3.2, filled: false },
+        { type: 'text', x: 6.5, y: 4.5, w: 45, h: 6.5, text: `🔍  ${q}`, fontFamily: 'Inter', fontSizeMm: 2.6, bold: true, align: 'left', valign: 'middle' },
+        { type: 'text', x: 6.5, y: 13.5, w: 45, h: 22, text: list, fontFamily: 'Inter', fontSizeMm: 2.65, bold: true, align: 'left', valign: 'middle', lineHeight: 1.75 },
+      ], 'white'));
+    });
+
+    // 7..14: iOS Notification dialogs
+    [
+      ['Важное напоминание!', 'Я тебя очень люблю ♡', 'ОК'],
+      ['Новое сообщение', 'У тебя всё получится!', 'Спасибо ♡'],
+      ['Напоминание дня', 'Не забудь улыбнуться сегодня', 'Улыбаюсь'],
+      ['Проверка связи', 'Я надеюсь, ты в порядке', 'Всё хорошо'],
+      ['Срочное уведомление', 'Ты — самое лучшее чудо', 'Принять ♡'],
+      ['Совет на сегодня', 'Позволь себе отдохнуть', 'Договорились'],
+      ['Тёплая заметка', 'Я так рад(а), что ты есть', 'Обнять'],
+      ['Будильник счастья', 'Доброе утро, солнышко! ☀', 'Проснулся'],
+    ].forEach(([head, body, btn]) => {
+      pages.push(mk(`💬 ${body}`, 58, 40, [
+        { type: 'shape', shapeKind: 'rect', x: 3.5, y: 4, w: 51, h: 32, strokeWidthMm: 0.48, radiusMm: 3.5, filled: false },
+        { type: 'text', x: 5.5, y: 6.5, w: 47, h: 6.5, text: head, fontFamily: 'Inter', fontSizeMm: 2.9, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 5.5, y: 13.5, w: 47, h: 10.5, text: body, fontFamily: 'Inter', fontSizeMm: 2.65, align: 'center', valign: 'middle', lineHeight: 1.3 },
+        { type: 'divider', dividerKind: 'solid', x: 3.5, y: 26, w: 51, h: 0.8, strokeWidthMm: 0.35 },
+        { type: 'text', x: 5.5, y: 27.5, w: 47, h: 7.5, text: btn, fontFamily: 'Inter', fontSizeMm: 3.0, bold: true, align: 'center', valign: 'middle' },
+      ], 'white'));
+    });
+
+    // 15..22: Chat bubbles
+    [
+      ['Я люблю тебя ♡', '22:15 ✓✓'],
+      ['Ты моё тепло и уют', '09:30 ✓✓'],
+      ['У тебя точно всё выйдет!', '14:20 ✓✓'],
+      ['Береги себя, пожалуйста', '18:45 ✓✓'],
+      ['Не грусти, я всегда рядом', '21:10 ✓✓'],
+      ['Доброе утро! Пусть день сияет', '08:00 ✓✓'],
+      ['Ты делаешь мир лучше ✦', '12:00 ✓✓'],
+      ['Обнимаю крепко-крепко!', '23:05 ✓✓'],
+    ].forEach(([msg, time]) => {
+      pages.push(mk(`🤍 ${msg}`, 58, 40, [
+        { type: 'shape', shapeKind: 'speech-bubble', x: 4, y: 5, w: 50, h: 28, strokeWidthMm: 0.5, radiusMm: 3, filled: false },
+        { type: 'text', x: 6.5, y: 8.5, w: 45, h: 11.5, text: msg, fontFamily: 'Inter', fontSizeMm: 2.85, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 6.5, y: 20.5, w: 44, h: 4.5, text: time, fontFamily: 'JetBrains Mono', fontSizeMm: 2.1, bold: true, align: 'right', valign: 'middle' },
+      ], 'beige'));
+    });
+
+    // 23..30: Mini calendar, half heart, typewriter aesthetics
+    pages.push(mk('📅 Мини-календарь', 58, 40, [
+      { type: 'shape', shapeKind: 'rect', x: 2.5, y: 2.5, w: 53, h: 35, strokeWidthMm: 0.45, radiusMm: 2.5, filled: false },
+      { type: 'text', x: 5, y: 4.5, w: 48, h: 4.5, text: 'НАШ МЕСЯЦ · 1 2 3 4 5 6 7', fontFamily: 'PT Mono', fontSizeMm: 2.35, bold: true, align: 'center', valign: 'middle' },
+      { type: 'text', x: 5, y: 10, w: 48, h: 5, text: '8  9  10  (11)  12  13  14', fontFamily: 'PT Mono', fontSizeMm: 2.4, bold: true, align: 'center', valign: 'middle' },
+      { type: 'text', x: 5, y: 17.5, w: 48, h: 10, text: 'Люблю с самого первого дня ♡', fontFamily: 'Caveat', fontSizeMm: 4.5, bold: true, align: 'center', valign: 'middle' },
+      { type: 'text', x: 5, y: 29.5, w: 48, h: 5, text: '15  16  17  18  19  20  21', fontFamily: 'PT Mono', fontSizeMm: 2.3, align: 'center', valign: 'middle' },
+    ], 'white'));
+
+    pages.push(mk('🤍 Я | ТЫ (Сердце)', 58, 40, [
+      { type: 'shape', shapeKind: 'rect', x: 2.5, y: 2.5, w: 53, h: 35, strokeWidthMm: 0.45, radiusMm: 2.5, filled: false },
+      { type: 'icon', iconId: 'heart', x: 20, y: 6.5, w: 18, h: 18, strokeWidth: 1.9 },
+      { type: 'text', x: 20, y: 11.5, w: 18, h: 7, text: 'Я | ТЫ', fontFamily: 'Inter', fontSizeMm: 2.7, bold: true, align: 'center', valign: 'middle' },
+      { type: 'text', x: 5, y: 28, w: 48, h: 6, text: 'вместе — одно целое', fontFamily: 'PT Mono', fontSizeMm: 2.45, bold: true, align: 'center', valign: 'middle' },
+    ], 'beige'));
+
+    [
+      ['ты прекрасен(а)', 'просто помни об этом'],
+      ['дом — это не место,', 'а человек рядом ♡'],
+      ['маленькие моменты', 'делают жизнь большой'],
+      ['дыши глубже,', 'всё идёт как надо ✦'],
+      ['сохрани тепло', 'внутри себя'],
+      ['счастье любит', 'тишину и уют ☾'],
+    ].forEach(([l1, l2]) => {
+      pages.push(mk(`🤍 ${l1}`, 58, 40, [
+        { type: 'shape', shapeKind: 'rect', x: 2.5, y: 2.5, w: 53, h: 35, strokeWidthMm: 0.4, radiusMm: 2.5, filled: false },
+        { type: 'text', x: 5, y: 5.5, w: 48, h: 5, text: '✦  ♡  ✦', fontFamily: 'Inter', fontSizeMm: 2.8, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 5, y: 13.5, w: 48, h: 7, text: l1, fontFamily: 'PT Mono', fontSizeMm: 3.1, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 5, y: 21, w: 48, h: 7, text: l2, fontFamily: 'PT Mono', fontSizeMm: 2.7, align: 'center', valign: 'middle' },
+        { type: 'divider', dividerKind: 'solid', x: 16, y: 31, w: 26, h: 0.8, strokeWidthMm: 0.3 },
+      ], 'beige'));
+    });
+    return pages; // 30 stickers
+  }
+
+  function buildFolkHumor58x40() {
+    const { mk } = getHelpers();
+    return [
+      ['ШОООО???!!', '— реакция на всё —'],
+      ['ДА НИ ШО!!!', 'всё у нас отлично ★'],
+      ['А Я ТЕБЯ', 'ПРЕДУПРЕЖДАЛА!'],
+      ['ВСТАВАЙ БЕГОМ,', 'Я СКАЗАЛА! ⏰'],
+      ['ВЫ НЕ ЖДАЛИ НАС,', 'А МЫ ПРИПЁРЛИСЬ!'],
+      ['Я ДИКО', 'ИЗВИНЯЮСЬ...'],
+      ['ЭТО Я ВОТ СЕЙЧАС', 'НЕ ПОНЯЛА...'],
+      ['ОЙ, МНЕ ШО-ТО', 'НЕ ПО СЕБЕ'],
+      ['ШО ЭТО???', 'кто это натворил?'],
+      ['ОЧЕНЬ РАДА ВИДЕТЬ,', 'НО ЧМОКАТЬСЯ НЕ БУДУ'],
+      ['КАК НАМ СТРАШНО,', 'ОЙ-ОЙ-ОЙ! :)'],
+      ['ШО ТЫ СМОТРИШЬ,', 'КАК НА ТОРТ ПОСЛЕ 6?'],
+      ['ИДИ ТЫ ЛЕСОМ,', 'СРАЗУ НАЛЕВО →'],
+      ['ЧАЙ БУДЕТЕ?', 'С ВАРЕНЬЕМ! ☕'],
+      ['ГДЕ МОИ ОЧКИ?', 'ОНИ ЖЕ НА ЛБУ!'],
+      ['НЕ ШУМИТЕ,', 'ДЕД ОТДЫХАЕТ!'],
+      ['ВСЁ В ДОМ,', 'ВСЁ В СЕМЬЮ!'],
+      ['ТАК, СПОКОЙНО,', 'БЕЗ ПАНИКИ!'],
+      ['ПОКУШАЙ СНАЧАЛА,', 'ПОТОМ ГОВОРИ!'],
+      ['ШАПКУ НАДЕЛ?', 'ХОЛОДНО ЖЕ!'],
+      ['ОЙ, ВСЁ!', 'НЕ НАЧИНАЙ!'],
+      ['ВОТ ЭТО ПОВОРОТ!', 'ну дела...'],
+      ['ЗАХОДИ,', 'ГОСТЕМ БУДЕШЬ!'],
+      ['КРАСОТА —', 'СТРАШНАЯ СИЛА!'],
+      ['ХОЗЯЙКА В ДОМЕ', 'ВСЕГДА ПРАВА ✓'],
+      ['УТРО ВЕЧЕРА', 'МУДРЕНЕЕ ☾'],
+      ['ЧТОБЫ ДА,', 'ТАК НЕТ! :)'],
+      ['ДАЧА ЖДЁТ!', 'шашлыки и огород'],
+      ['СЕМЕЙНЫЙ СОВЕТ', 'РЕШИЛ: ОТДЫХАЕМ!'],
+      ['ЖИВЁМ ОДИН РАЗ,', 'ГУЛЯЙ, ДУША! ★'],
+    ].map(([l1, l2], i) => {
+      const st = i % 3;
+      if (st === 0) {
+        return mk(`😂 ${l1}`, 58, 40, [
+          { type: 'shape', shapeKind: 'double-frame', x: 2, y: 2, w: 54, h: 36, strokeWidthMm: 0.5, radiusMm: 2, filled: false },
+          { type: 'text', x: 5, y: 4.5, w: 48, h: 4.5, text: '★ НАРОДНАЯ МУДРОСТЬ ★', fontFamily: 'JetBrains Mono', fontSizeMm: 2.0, bold: true, align: 'center', valign: 'middle' },
+          { type: 'text', x: 5, y: 11.5, w: 48, h: 10, text: l1, fontFamily: 'Oswald', fontSizeMm: 5.0, bold: true, align: 'center', valign: 'middle' },
+          { type: 'divider', dividerKind: 'solid', x: 9, y: 22.5, w: 40, h: 0.8, strokeWidthMm: 0.35 },
+          { type: 'text', x: 5, y: 25, w: 48, h: 9, text: l2, fontFamily: 'Rubik', fontSizeMm: 3.1, bold: true, align: 'center', valign: 'middle' },
+        ]);
+      }
+      if (st === 1) {
+        return mk(`😂 ${l1}`, 58, 40, [
+          { type: 'shape', shapeKind: 'speech-bubble', x: 2.5, y: 2.5, w: 53, h: 35, strokeWidthMm: 0.5, radiusMm: 3, filled: false },
+          { type: 'text', x: 5, y: 6.5, w: 48, h: 9.5, text: l1, fontFamily: 'Rubik', fontSizeMm: 3.8, bold: true, align: 'center', valign: 'middle' },
+          { type: 'text', x: 5, y: 16.5, w: 48, h: 10, text: l2, fontFamily: 'Caveat', fontSizeMm: 5.0, bold: true, align: 'center', valign: 'middle' },
+        ]);
+      }
+      return mk(`😂 ${l1}`, 58, 40, [
+        { type: 'stamp', x: 3.5, y: 4, w: 51, h: 32, stampStyle: 'rect-approved', topText: '', centerText: l1, bottomText: l2, fontFamily: 'Oswald', fontSizeMm: 3.6, strokeWidthMm: 0.5, rotation: -2 },
+      ]);
+    }); // 30 stickers
+  }
+
+  function buildSketchCats58x40() {
+    const { mk } = getHelpers();
+    return [
+      ['КЛАСС!', 'одобрено котом', 'thumbs-up', 'cat-smile'],
+      ['СМЕЮСЬ В ГОЛОС', 'ха-ха-ха!', 'laugh', 'cat-smile'],
+      ['ВЛЮБЛЁН ♡', 'мур-мур-мур', 'heart-eyes', 'cat'],
+      ['Я ЗЛОЙ!', 'не подходить', 'angry', 'cat'],
+      ['В ШОКЕ!', 'что происходит?!', 'alert', 'cat'],
+      ['СПЛЮ... Zzz', 'не будить!', 'sleep', 'cat'],
+      ['КРУТОЙ КОТ', 'всё под контролем', 'cool', 'cat'],
+      ['В КОРОБКЕ', 'мой личный домик', 'package', 'cat'],
+      ['В ПЛЕДИКЕ', 'режим уюта 100%', 'moon', 'cat-smile'],
+      ['С КОФЕ ☕', 'утро началось', 'coffee', 'cat'],
+      ['ЧИТАЮ НОВОСТИ', 'очень интересно', 'book', 'cat'],
+      ['КОРОЛЬ ДОМА', 'главный тут я', 'crown', 'cat-smile'],
+      ['АНГЕЛОЧЕК', 'я ничего не делал', 'sparkles', 'cat-smile'],
+      ['КОТ-НИНДЗЯ', 'тыгыдык в 3 ночи', 'zap', 'cat'],
+      ['ЗА НОУТБУКОМ', 'работаю лапками', 'laptop', 'cat'],
+      ['В ШАРФИКЕ', 'холодно на улице', 'scarf', 'cat'],
+      ['ПОДМИГИВАЮ', 'всё будет супер!', 'wink', 'cat-smile'],
+      ['ГРУСТНЕНЬКО', 'обними меня ♡', 'sad', 'cat'],
+      ['МЕЛОМАН ♪', 'любимый трек', 'music', 'cat-smile'],
+      ['ВОСТОРГ! ★', 'глаза сияют!', 'star-eyes', 'cat-smile'],
+      ['СМОТРЮ НА ТЕБЯ', 'где вкусняшка?', 'cat', 'paw'],
+      ['ДАЙ ПОСПАТЬ', 'ещё 5 минуточек', 'sleep', 'moon'],
+      ['КУСЬ! ♡', 'но очень любя', 'heart', 'cat-smile'],
+      ['ПОНЕДЕЛЬНИК...', 'опять работать', 'coffee', 'sleep'],
+      ['ПЯТНИЦА! ★', 'ура, отдыхаем!', 'star', 'cat-smile'],
+      ['СЕКРЕТНЫЙ АГЕНТ', 'миссия: покушать', 'cool', 'paw'],
+      ['ДОСТАВКА!', 'котик в посылке', 'package', 'cat-smile'],
+      ['ВСЁ РЕШУ!', 'босс на связи', 'laptop', 'crown'],
+      ['ЗИМНИЙ УЮТ', 'чай и тёплый шарф', 'hot-cocoa', 'cat'],
+      ['Я ХОРОШИЙ!', 'честное кошачье', 'hand-heart', 'cat-smile'],
+    ].map(([h, sub, mainIco, badgeIco], i) =>
+      mk(`🐱 ${h}`, 58, 40, [
+        { type: 'shape', shapeKind: 'rect', x: 2, y: 2, w: 54, h: 36, strokeWidthMm: 0.48, radiusMm: 3, filled: false },
+        { type: 'icon', iconId: mainIco, x: 5, y: 9, w: 17, h: 17, strokeWidth: 1.8 },
+        { type: 'icon', iconId: badgeIco, x: 18, y: 25, w: 7, h: 7, strokeWidth: 1.7 },
+        { type: 'text', x: 25.5, y: 7, w: 28, h: 8.5, text: h, fontFamily: 'Oswald', fontSizeMm: 4.1, bold: true, align: 'center', valign: 'middle' },
+        { type: 'divider', dividerKind: 'dashed', x: 27, y: 16.5, w: 25, h: 0.8, strokeWidthMm: 0.3 },
+        { type: 'text', x: 25.5, y: 19, w: 28, h: 8, text: sub, fontFamily: 'Caveat', fontSizeMm: 4.6, bold: true, align: 'center', valign: 'middle' },
+        { type: 'text', x: 25.5, y: 29, w: 28, h: 5, text: `🐾 Скетч-кот #${i + 1}`, fontFamily: 'JetBrains Mono', fontSizeMm: 1.95, bold: true, align: 'center', valign: 'middle' },
+      ])
+    ); // 30 stickers
+  }
+
   const COMMERCIAL_PACKS = [
+    { id: 'pack_tg_callig', title: '✍️ Нежная каллиграфия (ТГ стиль)', size: '58×40', count: 30, setName: '✍️ Каллиграфия 58×40 (30 шт.)', build: buildCalligraphy58x40 },
+    { id: 'pack_tg_pinterest', title: '🤍 Pinterest-эстетика и любовь', size: '58×40', count: 30, setName: '🤍 Pinterest Любовь 58×40 (30 шт.)', build: buildPinterestLove58x40 },
+    { id: 'pack_tg_folk', title: '😂 Народные фразочки / Семейный юмор', size: '58×40', count: 30, setName: '😂 Народный юмор 58×40 (30 шт.)', build: buildFolkHumor58x40 },
+    { id: 'pack_tg_sketchcats', title: '🐱 Авторские скетч-коты (30 эмоций)', size: '58×40', count: 30, setName: '🐱 Скетч-коты 58×40 (30 шт.)', build: buildSketchCats58x40 },
+    { id: 'pack_pregnancy', title: '🤰 Беременность: Недели, Моменты, Роддом', size: '58×80', count: 30, setName: '🤰 Беременность 58×80 (30 шт.)', build: buildPregnancy58x80 },
+    { id: 'pack_baby_year', title: '🍼 Первый год малыша: Метрика и Достижения', size: '58×80', count: 30, setName: '🍼 Первый год 58×80 (30 шт.)', build: buildBabyFirstYear58x80 },
+    { id: 'pack_mom_helper', title: '🤱 Помощник мамы: Роддом, Молоко, Аптечка', size: '58×40', count: 30, setName: '🤱 Помощник мамы 58×40 (30 шт.)', build: buildMomHelper58x40 },
+    { id: 'pack_mom_trackers', title: '📋 Трекеры мамы новорождённого', size: '75×120', count: 25, setName: '📋 Трекеры мамы 75×120 (25 шт.)', build: buildMomTrackers75x120 },
+    { id: 'pack_nursery_mini', title: '🧸 Комод и вещи малыша (Мини-бирки)', size: '43×25', count: 30, setName: '🧸 Детская 43×25 (30 шт.)', build: buildNurseryMini43x25 },
     { id: 'pack_battleship', title: '⚓ Морской бой (Игрок 1 + 2)', size: '75×120', count: 2, setName: '⚓ Морской бой (75×120)', build: buildBattleshipPair },
     { id: 'pack_road_games', title: '⭕❌ Крестики-нолики + Виселица + Точки', size: '58×80', count: 3, setName: '⭕❌ Игры в дорогу (58×80)', build: buildRoadGames58x80 },
     { id: 'pack_pc_mini', title: '⌨ ПК Мини: Загрузки, Клавиши, Статусы', size: '43×25', count: 35, setName: '⌨ ПК Мини 43×25 (35 шт.)', build: buildComputerMini43x25 },
@@ -19374,15 +19905,16 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     const packs = (global.StickerStudio.TemplatePacks && global.StickerStudio.TemplatePacks.COMMERCIAL_PACKS) || [];
     const packsHtml = packs.length
       ? `
-      <details class="el-accordion" style="margin-bottom:8px;">
-        <summary>📦 Готовые наборы по размерам (${packs.length})</summary>
+      <details class="el-accordion" style="margin-bottom:10px;border:1.5px solid rgba(251,191,36,0.55);background:linear-gradient(180deg,rgba(251,191,36,0.12),rgba(15,23,42,0.55));box-shadow:0 0 16px rgba(251,191,36,0.14);">
+        <summary style="color:#fde68a;font-weight:800;">🔒 Лёнины, не трогать! (${packs.length})</summary>
         <div class="el-accordion-body" style="display:flex;flex-direction:column;gap:5px;">
+          <div style="font-size:10px;color:#fcd34d;opacity:0.88;margin-bottom:2px;">Авторские наборы (600+ наклеек · 1 размер = 1 набор)</div>
           ${packs
             .map(
               (pk) => `
-            <button type="button" class="btn btn-subtle btn-xs" data-comm-pack="${pk.id}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;white-space:normal;line-height:1.25;padding:6px 8px;">
+            <button type="button" class="btn btn-subtle btn-xs" data-comm-pack="${pk.id}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left;white-space:normal;line-height:1.25;padding:6px 8px;border-color:rgba(251,191,36,0.22);">
               <span style="flex:1;font-weight:600;">${pk.title}</span>
-              <span style="flex-shrink:0;font-size:10px;font-family:'JetBrains Mono',monospace;background:rgba(56,189,248,0.18);color:#bae6fd;padding:2px 5px;border-radius:5px;">${pk.size} · ${pk.count}шт</span>
+              <span style="flex-shrink:0;font-size:10px;font-family:'JetBrains Mono',monospace;background:rgba(251,191,36,0.18);color:#fde68a;padding:2px 5px;border-radius:5px;">${pk.size} · ${pk.count}шт</span>
             </button>`
             )
             .join('')}
