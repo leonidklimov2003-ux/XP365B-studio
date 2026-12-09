@@ -4477,30 +4477,8 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
           <textarea id="note-body" class="hidden"></textarea>
 
           <details class="note-settings-acc">
-            <summary>⚙ Настройки наклейки и печати (размер, шрифт, рамка)</summary>
-            <div class="grid-3" style="margin-top:8px;">
-              <div class="field">
-                <label>Размер наклейки (все основные + свой)</label>
-                <select id="note-size">
-                  <option value="30x20">30×20 мм (мини)</option>
-                  <option value="40x30">40×30 мм (компакт)</option>
-                  <option value="43x25">43×25 мм (бирка)</option>
-                  <option value="50x30">50×30 мм (средняя)</option>
-                  <option value="58x30">58×30 мм (узкая)</option>
-                  <option value="58x40">58×40 мм (стандарт)</option>
-                  <option value="58x60">58×60 мм (квадрат)</option>
-                  <option value="58x80" selected>58×80 мм (заметка)</option>
-                  <option value="58x100">58×100 мм (длинная)</option>
-                  <option value="70x100">70×100 мм (большая)</option>
-                  <option value="75x120">75×120 мм (макс. XP-365B)</option>
-                  <option value="80x80">80×80 мм (квадрат)</option>
-                  <option value="custom">✏️ Свой размер (мм)...</option>
-                </select>
-                <div id="note-custom-size-row" class="grid-2 hidden" style="margin-top:6px;gap:6px;">
-                  <input id="note-custom-w" type="number" min="15" max="82" step="1" value="58" placeholder="Ширина мм" title="Ширина наклейки (15–82 мм)" />
-                  <input id="note-custom-h" type="number" min="10" max="250" step="1" value="80" placeholder="Высота мм" title="Высота наклейки (10–250 мм)" />
-                </div>
-              </div>
+            <summary>⚙ Настройки шрифта, рамки и печати</summary>
+            <div class="grid-2" style="margin-top:8px;">
               <div class="field">
                 <label>Шрифт заметки (27 шрифтов)</label>
                 <select id="note-font">
@@ -4588,6 +4566,28 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
         <div class="notes-preview-col" id="notes-preview-col">
           <div id="note-pages-badge" class="scan-status good" style="margin-top:0;margin-bottom:8px;">Получится наклеек: 1 шт.</div>
+          <div class="field" style="margin-bottom:10px;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(148,163,184,0.22);">
+            <label style="font-size:11px;margin-bottom:4px;display:block;color:var(--text-muted);">📐 Размер наклейки</label>
+            <select id="note-size" style="width:100%;">
+              <option value="30x20">30×20 мм (мини)</option>
+              <option value="40x30">40×30 мм (компакт)</option>
+              <option value="43x25">43×25 мм (бирка)</option>
+              <option value="50x30">50×30 мм (средняя)</option>
+              <option value="58x30">58×30 мм (узкая)</option>
+              <option value="58x40">58×40 мм (стандарт)</option>
+              <option value="58x60">58×60 мм (квадрат)</option>
+              <option value="58x80" selected>58×80 мм (заметка)</option>
+              <option value="58x100">58×100 мм (длинная)</option>
+              <option value="70x100">70×100 мм (большая)</option>
+              <option value="75x120">75×120 мм (макс. XP-365B)</option>
+              <option value="80x80">80×80 мм (квадрат)</option>
+              <option value="custom">✏️ Свой размер (мм)...</option>
+            </select>
+            <div id="note-custom-size-row" class="grid-2 hidden" style="margin-top:6px;gap:6px;">
+              <input id="note-custom-w" type="number" min="15" max="82" step="1" value="58" placeholder="Ширина мм" title="Ширина наклейки (15–82 мм)" style="width:100%;" />
+              <input id="note-custom-h" type="number" min="10" max="250" step="1" value="80" placeholder="Высота мм" title="Высота наклейки (10–250 мм)" style="width:100%;" />
+            </div>
+          </div>
           <div id="note-preview-strip" class="note-preview-strip"></div>
         </div>
       </div>
