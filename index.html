@@ -3956,7 +3956,8 @@ body.theme-light .context-menu .ctx-danger { color: #dc2626; }
         <button id="btn-open-notes" class="btn btn-notes" title="Печать длинных заметок на 1, 2, 3... наклейки подряд">📝 Заметка</button>
         <button id="btn-open-ozon-bc" class="btn btn-ozon" title="Быстрая точная печать штрихкодов Ozon вместо BarTender">||| Ozon</button>
         <button id="btn-save-lib" class="btn btn-subtle" title="Сохранить в «Мои макеты»">Сохранить</button>
-        <button id="btn-open-print" class="btn btn-primary">🖨 Печать</button>
+        <button id="btn-instant-print" class="btn btn-primary" style="background:linear-gradient(135deg,#10b981,#059669);" title="Мгновенная печать на Xprinter XP-365B в 1 клик (без окна Windows, размер передаётся автоматически · Ctrl+P)">⚡ Печать</button>
+        <button id="btn-open-print" class="btn btn-subtle" title="Параметры печати: копии, пакет, Bluetooth, PDF и Windows">🖨 Параметры</button>
       </div>
     </header>
 
@@ -4171,6 +4172,26 @@ body.theme-light .context-menu .ctx-danger { color: #dc2626; }
           </div>
 
           <div class="export-actions">
+            <button id="btn-do-fast-print" class="export-card" style="border-color:rgba(16,185,129,0.65);background:linear-gradient(135deg,rgba(16,185,129,0.24),rgba(56,189,248,0.14));">
+              <div class="export-title">⚡ Мгновенная печать на Xprinter XP-365B (1 клик)</div>
+              <div id="fast-print-status" class="export-desc">Печатает напрямую без окна Windows (USB и Bluetooth), размер этикетки передаётся автоматически.</div>
+            </button>
+
+            <button id="btn-install-fast-print" class="export-card" style="border-color:rgba(245,158,11,0.55);background:rgba(245,158,11,0.10);">
+              <div class="export-title">⬇ Включить печать в 1 клик (настроить 1 раз на Windows)</div>
+              <div id="install-fast-print-desc" class="export-desc">Скачает 1 готовый установщик — запустите его один раз, и печать без окна Windows заработает навсегда (даже после перезагрузки ПК).</div>
+            </button>
+
+            <button id="btn-do-bt-ble" class="export-card" style="border-color:rgba(56,189,248,0.55);background:linear-gradient(135deg,rgba(14,165,233,0.20),rgba(99,102,241,0.16));">
+              <div class="export-title">🔵 Печать по Bluetooth (XP-365B BLE)</div>
+              <div id="bt-status-line" class="export-desc">Прямая беспроводная печать TSPL2 203 DPI без проводов и драйверов (Chrome / Edge / Android / Bluefy).</div>
+            </button>
+
+            <button id="btn-do-bt-serial" class="export-card">
+              <div class="export-title">📡 Печать через Bluetooth COM-порт (Windows)</div>
+              <div class="export-desc">Если твой XP-365B подключается как классический Bluetooth COM-порт в Windows — выбери порт и печатай напрямую.</div>
+            </button>
+
             <button id="btn-do-share-pdf" class="export-card export-share hidden">
               <div class="export-title">📤 Поделиться PDF (AirDrop / Телеграм / Печать)</div>
               <div class="export-desc">Открывает системное меню «Поделиться» на iPhone или Android с готовым 203 DPI PDF.</div>
@@ -4212,6 +4233,8 @@ body.theme-light .context-menu .ctx-danger { color: #dc2626; }
         </div>
         <div id="batch-list" class="batch-list"></div>
         <div class="batch-footer">
+          <button id="btn-batch-fast-print" class="btn btn-primary" style="background:linear-gradient(135deg,#10b981,#059669);">⚡ Печать набора в 1 клик (XP-365B)</button>
+          <button id="btn-batch-bt" class="btn btn-primary" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);">🔵 Печать набора по Bluetooth</button>
           <button id="btn-batch-print" class="btn btn-primary">🖨 Печать набора (Windows)</button>
           <button id="btn-batch-pdf" class="btn btn-subtle">📄 Скачать набор в PDF</button>
           <button id="btn-batch-tspl" class="btn btn-subtle">⚡ Скачать набор в TSPL</button>
@@ -4333,6 +4356,8 @@ body.theme-light .context-menu .ctx-danger { color: #dc2626; }
           </div>
 
           <div class="bc-action-grid">
+            <button id="btn-ozon-fast-print" class="btn btn-primary" style="background:linear-gradient(135deg,#10b981,#059669);">⚡ Печать в 1 клик (XP-365B)</button>
+            <button id="btn-ozon-bt" class="btn btn-primary" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);">🔵 Печать по Bluetooth (XP-365B)</button>
             <button id="btn-ozon-tspl" class="btn btn-primary">⚡ Скачать TSPL (как BarTender)</button>
             <button id="btn-ozon-print" class="btn btn-subtle">🖨 Печать (Windows)</button>
             <button id="btn-ozon-pdf" class="btn btn-subtle">📄 Скачать PDF (203 DPI)</button>
@@ -4455,15 +4480,26 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
             <summary>⚙ Настройки наклейки и печати (размер, шрифт, рамка)</summary>
             <div class="grid-3" style="margin-top:8px;">
               <div class="field">
-                <label>Размер наклейки</label>
+                <label>Размер наклейки (все основные + свой)</label>
                 <select id="note-size">
-                  <option value="58x80" selected>58×80 мм</option>
-                  <option value="70x100">70×100 мм</option>
-                  <option value="75x120">75×120 мм</option>
-                  <option value="58x60">58×60 мм</option>
-                  <option value="58x40">58×40 мм</option>
-                  <option value="80x80">80×80 мм</option>
+                  <option value="30x20">30×20 мм (мини)</option>
+                  <option value="40x30">40×30 мм (компакт)</option>
+                  <option value="43x25">43×25 мм (бирка)</option>
+                  <option value="50x30">50×30 мм (средняя)</option>
+                  <option value="58x30">58×30 мм (узкая)</option>
+                  <option value="58x40">58×40 мм (стандарт)</option>
+                  <option value="58x60">58×60 мм (квадрат)</option>
+                  <option value="58x80" selected>58×80 мм (заметка)</option>
+                  <option value="58x100">58×100 мм (длинная)</option>
+                  <option value="70x100">70×100 мм (большая)</option>
+                  <option value="75x120">75×120 мм (макс. XP-365B)</option>
+                  <option value="80x80">80×80 мм (квадрат)</option>
+                  <option value="custom">✏️ Свой размер (мм)...</option>
                 </select>
+                <div id="note-custom-size-row" class="grid-2 hidden" style="margin-top:6px;gap:6px;">
+                  <input id="note-custom-w" type="number" min="15" max="82" step="1" value="58" placeholder="Ширина мм" title="Ширина наклейки (15–82 мм)" />
+                  <input id="note-custom-h" type="number" min="10" max="250" step="1" value="80" placeholder="Высота мм" title="Высота наклейки (10–250 мм)" />
+                </div>
               </div>
               <div class="field">
                 <label>Шрифт заметки (27 шрифтов)</label>
@@ -4541,6 +4577,8 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
           </details>
 
           <div class="bc-action-grid" style="margin-top:8px;">
+            <button id="btn-note-fast-print" class="btn btn-primary" style="background:linear-gradient(135deg,#10b981,#059669);">⚡ В 1 клик (XP-365B)</button>
+            <button id="btn-note-bt" class="btn btn-primary" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);">🔵 Bluetooth (XP-365B)</button>
             <button id="btn-note-print" class="btn btn-primary">🖨 Печать всех</button>
             <button id="btn-note-tspl" class="btn btn-subtle">⚡ TSPL (XP-365B)</button>
             <button id="btn-note-pdf" class="btn btn-subtle">📄 PDF (203 DPI)</button>
@@ -15903,6 +15941,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     let firstW = jobs[0].doc.widthMm;
     let firstH = jobs[0].doc.heightMm;
     const pagesHtml = [];
+    const pageRules = [];
 
     jobs.forEach((job, idx) => {
       const res = renderDocumentAt203DPI(job.doc, {
@@ -15915,11 +15954,12 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
         firstW = res.printWidthMm;
         firstH = res.printHeightMm;
       }
+      pageRules.push(`@page xpPage${idx} { size: ${res.printWidthMm}mm ${res.printHeightMm}mm; margin: 0; }`);
       const dataUrl = res.canvas.toDataURL('image/png');
       const copies = Math.max(1, parseInt(job.copies, 10) || 1);
       for (let i = 0; i < copies; i++) {
         pagesHtml.push(
-          `<div class="label-page" style="width:${res.printWidthMm}mm;height:${res.printHeightMm}mm;">` +
+          `<div class="label-page" style="page:xpPage${idx};width:${res.printWidthMm}mm;height:${res.printHeightMm}mm;">` +
             `<img src="${dataUrl}" style="width:${res.printWidthMm}mm;height:${res.printHeightMm}mm;" />` +
             `</div>`
         );
@@ -15930,16 +15970,18 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 <html lang="ru">
 <head>
 <meta charset="utf-8" />
-<title>Печать XP-365B</title>
+<title>Печать XP-365B (${firstW}x${firstH} мм)</title>
 <style>
   @page {
     size: ${firstW}mm ${firstH}mm;
     margin: 0;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  ${pageRules.join('\n  ')}
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html, body {
     margin: 0;
     padding: 0;
+    width: ${firstW}mm;
     background: #fff;
   }
   .label-page {
@@ -15980,10 +16022,40 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     frameDoc.write(html);
     frameDoc.close();
 
-    setTimeout(() => {
-      iframe.contentWindow.focus();
-      iframe.contentWindow.print();
-    }, 250);
+    const triggerPrint = () => {
+      try {
+        iframe.contentWindow.focus();
+        iframe.contentWindow.print();
+      } catch (_) {}
+    };
+
+    const imgs = Array.from(frameDoc.querySelectorAll('img'));
+    if (!imgs.length) {
+      setTimeout(triggerPrint, 120);
+    } else {
+      let remaining = imgs.length;
+      let fired = false;
+      const done = () => {
+        remaining -= 1;
+        if (remaining <= 0 && !fired) {
+          fired = true;
+          setTimeout(triggerPrint, 80);
+        }
+      };
+      imgs.forEach((im) => {
+        if (im.complete) done();
+        else {
+          im.onload = done;
+          im.onerror = done;
+        }
+      });
+      setTimeout(() => {
+        if (!fired) {
+          fired = true;
+          triggerPrint();
+        }
+      }, 600);
+    }
   }
 
   // 5. Download helper .bat script for sending .tspl directly to shared XP-365B in Windows
@@ -16032,6 +16104,33 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     return false;
   }
 
+  // 7. Self-contained 1-click Windows installer for silent background XP-365B Fast Print bridge
+  const FAST_PRINT_PS1_B64 =
+    'IyBMb2NhbCAxLUNsaWNrIERpcmVjdC1QcmludCBCcmlkZ2UgZm9yIFhwcmludGVyIFhQLTM2NUIgKFVTQiAmIEJsdWV0b290aCwgWmVybyBXaW5kb3dzIERpYWxvZyEpCiMgTGlzdGVucyBvbiBodHRwOi8vMTI3LjAuMC4xOjE4MzY1LyBhbmQgc2VuZHMgcmF3IFRTUEwyIGRpcmVjdGx5IHRvIFdpbmRvd3MgU3Bvb2xlciAoIlhwcmludGVyIFhQLTM2NUIiKQpwYXJhbSgKICBbc3RyaW5nXSRQcmludGVyTmFtZSA9ICdYcHJpbnRlciBYUC0zNjVCJywKICBbaW50XSRQb3J0ID0gMTgzNjUKKQoKQWRkLVR5cGUgLVR5cGVEZWZpbml0aW9uIEAiCnVzaW5nIFN5c3RlbTsKdXNpbmcgU3lzdGVtLlJ1bnRpbWUuSW50ZXJvcFNlcnZpY2VzOwoKcHVibGljIGNsYXNzIFJhd1ByaW50ZXJIZWxwZXIgewogIFtTdHJ1Y3RMYXlvdXQoTGF5b3V0S2luZC5TZXF1ZW50aWFsLCBDaGFyU2V0ID0gQ2hhclNldC5BbnNpKV0KICBwdWJsaWMgY2xhc3MgRE9DSU5GT0EgewogICAgW01hcnNoYWxBcyhVbm1hbmFnZWRUeXBlLkxQU3RyKV0gcHVibGljIHN0cmluZyBwRG9jTmFtZTsKICAgIFtNYXJzaGFsQXMoVW5tYW5hZ2VkVHlwZS5MUFN0cildIHB1YmxpYyBzdHJpbmcgcE91dHB1dEZpbGU7CiAgICBbTWFyc2hhbEFzKFVubWFuYWdlZFR5cGUuTFBTdHIpXSBwdWJsaWMgc3RyaW5nIHBEYXRhVHlwZTsKICB9CgogIFtEbGxJbXBvcnQoIndpbnNwb29sLkRydiIsIEVudHJ5UG9pbnQgPSAiT3BlblByaW50ZXJBIiwgU2V0TGFzdEVycm9yID0gdHJ1ZSwgQ2hhclNldCA9IENoYXJTZXQuQW5zaSldCiAgcHVibGljIHN0YXRpYyBleHRlcm4gYm9vbCBPcGVuUHJpbnRlcihbTWFyc2hhbEFzKFVubWFuYWdlZFR5cGUuTFBTdHIpXSBzdHJpbmcgc3pQcmludGVyLCBvdXQgSW50UHRyIGhQcmludGVyLCBJbnRQdHIgcGQpOwoKICBbRGxsSW1wb3J0KCJ3aW5zcG9vbC5EcnYiLCBFbnRyeVBvaW50ID0gIkNsb3NlUHJpbnRlciIsIFNldExhc3RFcnJvciA9IHRydWUpXQogIHB1YmxpYyBzdGF0aWMgZXh0ZXJuIGJvb2wgQ2xvc2VQcmludGVyKEludFB0ciBoUHJpbnRlcik7CgogIFtEbGxJbXBvcnQoIndpbnNwb29sLkRydiIsIEVudHJ5UG9pbnQgPSAiU3RhcnREb2NQcmludGVyQSIsIFNldExhc3RFcnJvciA9IHRydWUsIENoYXJTZXQgPSBDaGFyU2V0LkFuc2kpXQogIHB1YmxpYyBzdGF0aWMgZXh0ZXJuIGJvb2wgU3RhcnREb2NQcmludGVyKEludFB0ciBoUHJpbnRlciwgaW50IGxldmVsLCBbSW4sIE1hcnNoYWxBcyhVbm1hbmFnZWRUeXBlLkxQU3RydWN0KV0gRE9DSU5GT0EgZGkpOwoKICBbRGxsSW1wb3J0KCJ3aW5zcG9vbC5EcnYiLCBFbnRyeVBvaW50ID0gIkVuZERvY1ByaW50ZXIiLCBTZXRMYXN0RXJyb3IgPSB0cnVlKV0KICBwdWJsaWMgc3RhdGljIGV4dGVybiBib29sIEVuZERvY1ByaW50ZXIoSW50UHRyIGhQcmludGVyKTsKCiAgW0RsbEltcG9ydCgid2luc3Bvb2wuRHJ2IiwgRW50cnlQb2ludCA9ICJTdGFydFBhZ2VQcmludGVyIiwgU2V0TGFzdEVycm9yID0gdHJ1ZSldCiAgcHVibGljIHN0YXRpYyBleHRlcm4gYm9vbCBTdGFydFBhZ2VQcmludGVyKEludFB0ciBoUHJpbnRlcik7CgogIFtEbGxJbXBvcnQoIndpbnNwb29sLkRydiIsIEVudHJ5UG9pbnQgPSAiRW5kUGFnZVByaW50ZXIiLCBTZXRMYXN0RXJyb3IgPSB0cnVlKV0KICBwdWJsaWMgc3RhdGljIGV4dGVybiBib29sIEVuZFBhZ2VQcmludGVyKEludFB0ciBoUHJpbnRlcik7CgogIFtEbGxJbXBvcnQoIndpbnNwb29sLkRydiIsIEVudHJ5UG9pbnQgPSAiV3JpdGVQcmludGVyIiwgU2V0TGFzdEVycm9yID0gdHJ1ZSldCiAgcHVibGljIHN0YXRpYyBleHRlcm4gYm9vbCBXcml0ZVByaW50ZXIoSW50UHRyIGhQcmludGVyLCBJbnRQdHIgcEJ5dGVzLCBpbnQgZHdDb3VudCwgb3V0IGludCBkd1dyaXR0ZW4pOwoKICBwdWJsaWMgc3RhdGljIHN0cmluZyBTZW5kQnl0ZXMoc3RyaW5nIHByaW50ZXJOYW1lLCBieXRlW10gYnl0ZXMpIHsKICAgIEludFB0ciBoUHJpbnRlciA9IEludFB0ci5aZXJvOwogICAgRE9DSU5GT0EgZGkgPSBuZXcgRE9DSU5GT0EoKTsKICAgIGRpLnBEb2NOYW1lID0gIlhQLTM2NUIgU2VsbGVyIFN0dWRpbyBMYWJlbCI7CiAgICBkaS5wRGF0YVR5cGUgPSAiUkFXIjsKICAgIGlmICghT3BlblByaW50ZXIocHJpbnRlck5hbWUsIG91dCBoUHJpbnRlciwgSW50UHRyLlplcm8pKSB7CiAgICAgIHJldHVybiAiRVJSOk9wZW5QcmludGVyIGZhaWxlZCAoIiArIE1hcnNoYWwuR2V0TGFzdFdpbjMyRXJyb3IoKSArICIpIGZvciAnIiArIHByaW50ZXJOYW1lICsgIiciOwogICAgfQogICAgdHJ5IHsKICAgICAgaWYgKCFTdGFydERvY1ByaW50ZXIoaFByaW50ZXIsIDEsIGRpKSkgcmV0dXJuICJFUlI6U3RhcnREb2NQcmludGVyIGZhaWxlZCI7CiAgICAgIGlmICghU3RhcnRQYWdlUHJpbnRlcihoUHJpbnRlcikpIHJldHVybiAiRVJSOlN0YXJ0UGFnZVByaW50ZXIgZmFpbGVkIjsKICAgICAgSW50UHRyIHVubWFuYWdlZCA9IE1hcnNoYWwuQWxsb2NDb1Rhc2tNZW0oYnl0ZXMuTGVuZ3RoKTsKICAgICAgdHJ5IHsKICAgICAgICBNYXJzaGFsLkNvcHkoYnl0ZXMsIDAsIHVubWFuYWdlZCwgYnl0ZXMuTGVuZ3RoKTsKICAgICAgICBpbnQgd3JpdHRlbiA9IDA7CiAgICAgICAgaWYgKCFXcml0ZVByaW50ZXIoaFByaW50ZXIsIHVubWFuYWdlZCwgYnl0ZXMuTGVuZ3RoLCBvdXQgd3JpdHRlbikpIHsKICAgICAgICAgIHJldHVybiAiRVJSOldyaXRlUHJpbnRlciBmYWlsZWQgKCIgKyBNYXJzaGFsLkdldExhc3RXaW4zMkVycm9yKCkgKyAiKSI7CiAgICAgICAgfQogICAgICB9IGZpbmFsbHkgewogICAgICAgIE1hcnNoYWwuRnJlZUNvVGFza01lbSh1bm1hbmFnZWQpOwogICAgICB9CiAgICAgIEVuZFBhZ2VQcmludGVyKGhQcmludGVyKTsKICAgICAgRW5kRG9jUHJpbnRlcihoUHJpbnRlcik7CiAgICAgIHJldHVybiAiT0siOwogICAgfSBmaW5hbGx5IHsKICAgICAgQ2xvc2VQcmludGVyKGhQcmludGVyKTsKICAgIH0KICB9Cn0KIkAKCmZ1bmN0aW9uIFJlc29sdmUtWFBQcmludGVyKFtzdHJpbmddJHByZWZlcnJlZCkgewogIHRyeSB7CiAgICAkbGlzdCA9IEAoR2V0LVByaW50ZXIgfCBTZWxlY3QtT2JqZWN0IC1FeHBhbmRQcm9wZXJ0eSBOYW1lKQogICAgaWYgKCRsaXN0IC1jb250YWlucyAkcHJlZmVycmVkKSB7IHJldHVybiAkcHJlZmVycmVkIH0KICAgICRtYXRjaCA9ICRsaXN0IHwgV2hlcmUtT2JqZWN0IHsgJF8gLW1hdGNoICczNjV8WHByaW50ZXInIH0gfCBTZWxlY3QtT2JqZWN0IC1GaXJzdCAxCiAgICBpZiAoJG1hdGNoKSB7IHJldHVybiAkbWF0Y2ggfQogICAgcmV0dXJuICRwcmVmZXJyZWQKICB9IGNhdGNoIHsKICAgIHJldHVybiAkcHJlZmVycmVkCiAgfQp9CgokYWN0aXZlUHJpbnRlciA9IFJlc29sdmUtWFBQcmludGVyICRQcmludGVyTmFtZQoKIyBTaW5nbGUtaW5zdGFuY2UgY2hlY2s6IGlmIGFscmVhZHkgbGlzdGVuaW5nIG9uIHRoaXMgcG9ydCwgZXhpdCBjbGVhbmx5CnRyeSB7CiAgJHBpbmdSZXEgPSBbU3lzdGVtLk5ldC5XZWJSZXF1ZXN0XTo6Q3JlYXRlKCJodHRwOi8vMTI3LjAuMC4xOiRQb3J0L3BpbmciKQogICRwaW5nUmVxLlRpbWVvdXQgPSA1MDAKICAkcGluZ1JlcyA9ICRwaW5nUmVxLkdldFJlc3BvbnNlKCkKICAkcGluZ1Jlcy5DbG9zZSgpCiAgV3JpdGUtSG9zdCAiWFAtMzY1QiBGYXN0IFByaW50IFNlcnZlciBpcyBhbHJlYWR5IHJ1bm5pbmcgb24gcG9ydCAkUG9ydCAoUHJpbnRlcjogJGFjdGl2ZVByaW50ZXIpLiIgLUZvcmVncm91bmRDb2xvciBHcmVlbgogIGV4aXQgMAp9IGNhdGNoIHt9CgokbGlzdGVuZXIgPSBOZXctT2JqZWN0IFN5c3RlbS5OZXQuSHR0cExpc3RlbmVyCiRsaXN0ZW5lci5QcmVmaXhlcy5BZGQoImh0dHA6Ly8xMjcuMC4wLjE6JFBvcnQvIikKJGxpc3RlbmVyLlByZWZpeGVzLkFkZCgiaHR0cDovL2xvY2FsaG9zdDokUG9ydC8iKQokbGlzdGVuZXIuU3RhcnQoKQoKV3JpdGUtSG9zdCAiPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSIgLUZvcmVncm91bmRDb2xvciBDeWFuCldyaXRlLUhvc3QgIiAgWFAtMzY1QiBGYXN0IFByaW50IFNlcnZlciBTVEFSVEVEIG9uIHBvcnQgJFBvcnQiIC1Gb3JlZ3JvdW5kQ29sb3IgR3JlZW4KV3JpdGUtSG9zdCAiICBUYXJnZXQgUHJpbnRlcjogJGFjdGl2ZVByaW50ZXIiIC1Gb3JlZ3JvdW5kQ29sb3IgWWVsbG93CldyaXRlLUhvc3QgIiAgTGVhdmUgdGhpcyB3aW5kb3cgbWluaW1pemVkIHdoaWxlIHByaW50aW5nIGluIDEgY2xpY2shIiAtRm9yZWdyb3VuZENvbG9yIEdyYXkKV3JpdGUtSG9zdCAiPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSIgLUZvcmVncm91bmRDb2xvciBDeWFuCgp3aGlsZSAoJGxpc3RlbmVyLklzTGlzdGVuaW5nKSB7CiAgdHJ5IHsKICAgICRjdHggPSAkbGlzdGVuZXIuR2V0Q29udGV4dCgpCiAgICAkcmVxID0gJGN0eC5SZXF1ZXN0CiAgICAkcmVzID0gJGN0eC5SZXNwb25zZQoKICAgICRyZXMuSGVhZGVycy5BZGQoJ0FjY2Vzcy1Db250cm9sLUFsbG93LU9yaWdpbicsICcqJykKICAgICRyZXMuSGVhZGVycy5BZGQoJ0FjY2Vzcy1Db250cm9sLUFsbG93LU1ldGhvZHMnLCAnR0VULCBQT1NULCBPUFRJT05TJykKICAgICRyZXMuSGVhZGVycy5BZGQoJ0FjY2Vzcy1Db250cm9sLUFsbG93LUhlYWRlcnMnLCAnQ29udGVudC1UeXBlLCBYLVByaW50ZXItTmFtZScpCiAgICAkcmVzLkhlYWRlcnMuQWRkKCdBY2Nlc3MtQ29udHJvbC1BbGxvdy1Qcml2YXRlLU5ldHdvcmsnLCAndHJ1ZScpCgogICAgaWYgKCRyZXEuSHR0cE1ldGhvZCAtZXEgJ09QVElPTlMnKSB7CiAgICAgICRyZXMuU3RhdHVzQ29kZSA9IDIwNAogICAgICAkcmVzLkNsb3NlKCkKICAgICAgY29udGludWUKICAgIH0KCiAgICBpZiAoJHJlcS5VcmwuQWJzb2x1dGVQYXRoIC1lcSAnL3BpbmcnKSB7CiAgICAgICRhY3RpdmVQcmludGVyID0gUmVzb2x2ZS1YUFByaW50ZXIgJFByaW50ZXJOYW1lCiAgICAgICRqc29uID0gIntgIm9rYCI6dHJ1ZSxgInByaW50ZXJgIjpgIiQoJGFjdGl2ZVByaW50ZXIgLXJlcGxhY2UgJyInLCdcIicpYCJ9IgogICAgICAkYnVmID0gW1N5c3RlbS5UZXh0LkVuY29kaW5nXTo6VVRGOC5HZXRCeXRlcygkanNvbikKICAgICAgJHJlcy5Db250ZW50VHlwZSA9ICdhcHBsaWNhdGlvbi9qc29uOyBjaGFyc2V0PXV0Zi04JwogICAgICAkcmVzLlN0YXR1c0NvZGUgPSAyMDAKICAgICAgJHJlcy5PdXRwdXRTdHJlYW0uV3JpdGUoJGJ1ZiwgMCwgJGJ1Zi5MZW5ndGgpCiAgICAgICRyZXMuQ2xvc2UoKQogICAgICBjb250aW51ZQogICAgfQoKICAgIGlmICgkcmVxLkh0dHBNZXRob2QgLWVxICdQT1NUJyAtYW5kICRyZXEuVXJsLkFic29sdXRlUGF0aCAtZXEgJy9wcmludCcpIHsKICAgICAgJG1zID0gTmV3LU9iamVjdCBTeXN0ZW0uSU8uTWVtb3J5U3RyZWFtCiAgICAgICRyZXEuSW5wdXRTdHJlYW0uQ29weVRvKCRtcykKICAgICAgJHJhdyA9ICRtcy5Ub0FycmF5KCkKICAgICAgJG1zLkRpc3Bvc2UoKQoKICAgICAgJHJlcVByaW50ZXIgPSAkcmVxLkhlYWRlcnNbJ1gtUHJpbnRlci1OYW1lJ10KICAgICAgJHRhcmdldCA9IGlmICgkcmVxUHJpbnRlcikgeyBSZXNvbHZlLVhQUHJpbnRlciAkcmVxUHJpbnRlciB9IGVsc2UgeyBSZXNvbHZlLVhQUHJpbnRlciAkUHJpbnRlck5hbWUgfQoKICAgICAgJHN0YXR1cyA9IFtSYXdQcmludGVySGVscGVyXTo6U2VuZEJ5dGVzKCR0YXJnZXQsICRyYXcpCiAgICAgIGlmICgkc3RhdHVzIC1lcSAnT0snKSB7CiAgICAgICAgV3JpdGUtSG9zdCAiWyQoR2V0LURhdGUgLUZvcm1hdCAnSEg6bW06c3MnKV0gUHJpbnRlZCAkKCRyYXcuTGVuZ3RoKSBieXRlcyAtPiAkdGFyZ2V0IiAtRm9yZWdyb3VuZENvbG9yIEdyZWVuCiAgICAgICAgJGpzb24gPSAie2Aib2tgIjp0cnVlLGAicHJpbnRlcmAiOmAiJCgkdGFyZ2V0IC1yZXBsYWNlICciJywnXCInKWAiLGAiYnl0ZXNgIjokKCRyYXcuTGVuZ3RoKX0iCiAgICAgICAgJHJlcy5TdGF0dXNDb2RlID0gMjAwCiAgICAgIH0gZWxzZSB7CiAgICAgICAgV3JpdGUtSG9zdCAiWyQoR2V0LURhdGUgLUZvcm1hdCAnSEg6bW06c3MnKV0gJHN0YXR1cyIgLUZvcmVncm91bmRDb2xvciBSZWQKICAgICAgICAkanNvbiA9ICJ7YCJva2AiOmZhbHNlLGAiZXJyb3JgIjpgIiQoJHN0YXR1cyAtcmVwbGFjZSAnIicsJ1wiJylgIn0iCiAgICAgICAgJHJlcy5TdGF0dXNDb2RlID0gNTAwCiAgICAgIH0KICAgICAgJGJ1ZiA9IFtTeXN0ZW0uVGV4dC5FbmNvZGluZ106OlVURjguR2V0Qnl0ZXMoJGpzb24pCiAgICAgICRyZXMuQ29udGVudFR5cGUgPSAnYXBwbGljYXRpb24vanNvbjsgY2hhcnNldD11dGYtOCcKICAgICAgJHJlcy5PdXRwdXRTdHJlYW0uV3JpdGUoJGJ1ZiwgMCwgJGJ1Zi5MZW5ndGgpCiAgICAgICRyZXMuQ2xvc2UoKQogICAgICBjb250aW51ZQogICAgfQoKICAgICRyZXMuU3RhdHVzQ29kZSA9IDQwNAogICAgJHJlcy5DbG9zZSgpCiAgfSBjYXRjaCB7CiAgICBXcml0ZS1Ib3N0ICJMb29wIHdhcm5pbmc6ICRfIiAtRm9yZWdyb3VuZENvbG9yIERhcmtZZWxsb3cKICB9Cn0K';
+
+  function downloadFastPrintInstaller() {
+    const bat = [
+      '@echo off',
+      'chcp 65001 >nul',
+      'title XP-365B Fast Print — Setup',
+      'echo ==========================================================',
+      'echo   XP-365B Fast Print: 1-Click Direct Print Setup',
+      'echo ==========================================================',
+      'echo.',
+      'echo [1/3] Installing background print helper...',
+      'set "DEST=%LOCALAPPDATA%\\XP365B-FastPrint"',
+      'if not exist "%DEST%" mkdir "%DEST%"',
+      `powershell -NoProfile -ExecutionPolicy Bypass -Command "$d = Join-Path $env:LOCALAPPDATA 'XP365B-FastPrint'; New-Item -ItemType Directory -Path $d -Force | Out-Null; [IO.File]::WriteAllBytes((Join-Path $d 'XP365B_FastPrint_Server.ps1'), [Convert]::FromBase64String('${FAST_PRINT_PS1_B64}')); $vbs = 'Set fso = CreateObject(\\\"Scripting.FileSystemObject\\\")' + [Environment]::NewLine + 'Set sh = CreateObject(\\\"WScript.Shell\\\")' + [Environment]::NewLine + 'ps1 = fso.BuildPath(fso.GetParentFolderName(WScript.ScriptFullName), \\\"XP365B_FastPrint_Server.ps1\\\")' + [Environment]::NewLine + 'sh.Run \\\"powershell.exe -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File \\\" & Chr(34) & ps1 & Chr(34), 0, False'; [IO.File]::WriteAllText((Join-Path $d 'XP365B_FastPrint_Silent.vbs'), $vbs, (New-Object System.Text.ASCIIEncoding)); $wsh = New-Object -ComObject WScript.Shell; $lnk = Join-Path ([Environment]::GetFolderPath('Startup')) 'XP365B_FastPrint.lnk'; $sc = $wsh.CreateShortcut($lnk); $sc.TargetPath = 'wscript.exe'; $sc.Arguments = '\\\"' + (Join-Path $d 'XP365B_FastPrint_Silent.vbs') + '\\\"'; $sc.WorkingDirectory = $d; $sc.Save(); Start-Process -FilePath 'wscript.exe' -ArgumentList ('\\\"' + (Join-Path $d 'XP365B_FastPrint_Silent.vbs') + '\\\"'); Start-Sleep -Seconds 4; try { $r = Invoke-RestMethod -Uri 'http://127.0.0.1:18365/ping' -TimeoutSec 3; Write-Host ('[OK] Connected to printer: ' + $r.printer) -ForegroundColor Green } catch { Write-Host '[INFO] Helper started. You can now print in 1 click from the browser!' -ForegroundColor Yellow }"`,
+      'echo.',
+      'echo [DONE] 1-Click Direct Print is installed and added to Windows Startup!',
+      'echo You can close this window and print from the website in 1 click.',
+      'echo.',
+      'pause',
+    ].join('\r\n');
+    const blob = new Blob([bat], { type: 'text/plain;charset=utf-8' });
+    triggerDownload(blob, 'XP365B_FastPrint_Setup.bat');
+  }
+
   global.StickerStudio = global.StickerStudio || {};
   global.StickerStudio.Exporters = {
     exportPng203DPI,
@@ -16039,9 +16138,214 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     exportTspl,
     printViaWindowsDriver,
     downloadTsplBatHelper,
+    downloadFastPrintInstaller,
     sharePdfMobile,
     buildTsplBytes,
     buildPdfBytes,
+  };
+})(window);
+
+</script>
+  <script>
+// Direct Bluetooth (BLE GATT) & Classic Bluetooth COM-Port (Web Serial) TSPL2 Printing for Xprinter XP-365B
+(function (global) {
+  const KNOWN_PRINTER_SERVICES = [
+    '000018f0-0000-1000-8000-00805f9b34fb', // Standard Xprinter XP-365B / 58mm / 80mm BLE service
+    '49535343-fe7d-4ae5-8fa9-9fafd205e455', // ISSC / Microchip transparent UART (common in Xprinter)
+    'e7810a71-73ae-499d-8c15-faa9aef0c3f2', // Star / Xprinter / Gprinter BLE
+    '0000ff00-0000-1000-8000-00805f9b34fb', // Generic thermal printer FF00
+    '0000ffe0-0000-1000-8000-00805f9b34fb', // HM-10 / JDY-08 BLE UART
+    '0000fff0-0000-1000-8000-00805f9b34fb', // Generic FFF0
+    '0000ae30-0000-1000-8000-00805f9b34fb', // Thermal BLE AE30
+    '0000af30-0000-1000-8000-00805f9b34fb', // Thermal BLE AF30
+    '6e400001-b5a3-f393-e0a9-e50e24dcca9e', // Nordic UART Service (NUS)
+  ];
+
+  let bleDevice = null;
+  let bleWriteChar = null;
+  let serialPort = null;
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function getStatusText() {
+    if (bleDevice && bleDevice.gatt && bleDevice.gatt.connected && bleWriteChar) {
+      return `🔵 Подключён (BLE): ${bleDevice.name || 'XP-365B'}`;
+    }
+    if (serialPort && serialPort.writable) {
+      return `📡 Подключён (Bluetooth COM / USB)`;
+    }
+    return 'Не подключён (нажми для выбора XP-365B)';
+  }
+
+  function isBleConnected() {
+    return !!(bleDevice && bleDevice.gatt && bleDevice.gatt.connected && bleWriteChar);
+  }
+
+  async function connectBLE() {
+    if (!navigator.bluetooth) {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      const isFile = location.protocol === 'file:';
+      if (isIOS) {
+        throw new Error('Safari на iPhone не поддерживает Web Bluetooth. Открой сайт в бесплатном браузере Bluefy (App Store) ИЛИ нажми «📤 Поделиться PDF».');
+      }
+      if (isFile) {
+        throw new Error('Для прямой печати по Bluetooth открой сайт по HTTPS (через ссылку GitHub Pages) в Chrome или Edge!');
+      }
+      throw new Error('Твой браузер не поддерживает Web Bluetooth. Используй Google Chrome или Microsoft Edge.');
+    }
+
+    if (isBleConnected()) return bleDevice;
+
+    const device = await navigator.bluetooth.requestDevice({
+      acceptAllDevices: true,
+      optionalServices: KNOWN_PRINTER_SERVICES,
+    });
+
+    const server = await device.gatt.connect();
+    const services = await server.getPrimaryServices();
+    let foundChar = null;
+
+    for (const svc of services) {
+      try {
+        const chars = await svc.getCharacteristics();
+        for (const ch of chars) {
+          if (ch.properties.writeWithoutResponse || ch.properties.write) {
+            foundChar = ch;
+            break;
+          }
+        }
+        if (foundChar) break;
+      } catch (e) {}
+    }
+
+    if (!foundChar) {
+      try { server.disconnect(); } catch (e) {}
+      throw new Error('Не найден канал печати BLE у этого устройства. Попробуй кнопку «📡 Bluetooth COM (Windows)» — у многих XP-365B используется классический Bluetooth COM-порт.');
+    }
+
+    bleDevice = device;
+    bleWriteChar = foundChar;
+    device.addEventListener('gattserverdisconnected', () => {
+      bleWriteChar = null;
+    });
+    return device;
+  }
+
+  async function disconnectBLE() {
+    try {
+      if (bleDevice && bleDevice.gatt && bleDevice.gatt.connected) {
+        bleDevice.gatt.disconnect();
+      }
+    } catch (e) {}
+    bleDevice = null;
+    bleWriteChar = null;
+  }
+
+  async function sendBytesBLE(bytes, onProgress) {
+    if (!isBleConnected()) await connectBLE();
+    const chunkSize = 100; // Safe MTU payload for XP-365B BLE buffer
+    const total = bytes.length;
+    const useNoResp = !!bleWriteChar.properties.writeWithoutResponse;
+
+    for (let offset = 0; offset < total; offset += chunkSize) {
+      const slice = bytes.subarray(offset, Math.min(total, offset + chunkSize));
+      if (useNoResp && bleWriteChar.writeValueWithoutResponse) {
+        await bleWriteChar.writeValueWithoutResponse(slice);
+      } else {
+        await bleWriteChar.writeValue(slice);
+      }
+      if (onProgress) onProgress(Math.min(100, Math.round(((offset + slice.length) / total) * 100)));
+      await sleep(12);
+    }
+  }
+
+  async function sendBytesSerial(bytes, onProgress) {
+    if (!('serial' in navigator)) {
+      throw new Error('Web Serial (Bluetooth COM-порт) работает в Google Chrome и Edge на ПК (Windows/Mac) по HTTPS.');
+    }
+    if (!serialPort || !serialPort.writable) {
+      serialPort = await navigator.serial.requestPort();
+      try {
+        await serialPort.open({ baudRate: 115200 });
+      } catch (e) {
+        await serialPort.open({ baudRate: 9600 });
+      }
+    }
+    const writer = serialPort.writable.getWriter();
+    try {
+      const chunkSize = 512;
+      const total = bytes.length;
+      for (let offset = 0; offset < total; offset += chunkSize) {
+        const slice = bytes.subarray(offset, Math.min(total, offset + chunkSize));
+        await writer.write(slice);
+        if (onProgress) onProgress(Math.min(100, Math.round(((offset + slice.length) / total) * 100)));
+        await sleep(8);
+      }
+    } finally {
+      writer.releaseLock();
+    }
+  }
+
+  async function printJobsViaBLE(jobs, onProgress) {
+    const { buildTsplBytes } = global.StickerStudio.Exporters;
+    const bytes = buildTsplBytes(jobs);
+    await sendBytesBLE(bytes, onProgress);
+    return { bytes: bytes.length, deviceName: (bleDevice && bleDevice.name) || 'XP-365B' };
+  }
+
+  async function printJobsViaSerial(jobs, onProgress) {
+    const { buildTsplBytes } = global.StickerStudio.Exporters;
+    const bytes = buildTsplBytes(jobs);
+    await sendBytesSerial(bytes, onProgress);
+    return { bytes: bytes.length };
+  }
+
+  async function checkLocalBridge() {
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 1400);
+      const r = await fetch('http://127.0.0.1:18365/ping', { signal: ctrl.signal });
+      clearTimeout(t);
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function printJobsViaLocalBridge(jobs, printerName) {
+    const { buildTsplBytes } = global.StickerStudio.Exporters;
+    const bytes = buildTsplBytes(jobs);
+    let resp;
+    try {
+      resp = await fetch('http://127.0.0.1:18365/print', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/octet-stream',
+          'X-Printer-Name': printerName || 'Xprinter XP-365B',
+        },
+        body: bytes,
+      });
+    } catch (e) {
+      throw new Error('Помощник быстрой печати не запущен! Запусти ярлык «Быстрая_печать_XP365B.bat» на Рабочем столе (1 раз).');
+    }
+    const data = await resp.json().catch(() => ({}));
+    if (!resp.ok || !data.ok) {
+      throw new Error(data.error || 'Ошибка отправки на Xprinter XP-365B. Проверь, что принтер включён.');
+    }
+    return data;
+  }
+
+  global.StickerStudio = global.StickerStudio || {};
+  global.StickerStudio.BluetoothPrint = {
+    connectBLE,
+    disconnectBLE,
+    isBleConnected,
+    getStatusText,
+    printJobsViaBLE,
+    printJobsViaSerial,
+    checkLocalBridge,
+    printJobsViaLocalBridge,
   };
 })(window);
 
@@ -19402,6 +19706,17 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     const tag = (document.activeElement && document.activeElement.tagName) || '';
     const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 
+    // Ctrl+P / Cmd+P -> Instant 1-click print to XP-365B (fallback to exact @page Windows print)
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') {
+      e.preventDefault();
+      if (typeof window.__smartInstantPrint === 'function') {
+        window.__smartInstantPrint();
+      } else {
+        openPrintModal();
+      }
+      return;
+    }
+
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
       if (typing) return;
       e.preventDefault();
@@ -21286,6 +21601,22 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
     }
     updatePrintPreview();
     renderBatchList();
+
+    // Check local 1-click bridge status live when opening Print modal
+    const bt = global.StickerStudio.BluetoothPrint;
+    if (bt && bt.checkLocalBridge) {
+      bt.checkLocalBridge().then((st) => {
+        const statusEl = $('fast-print-status');
+        const installBtn = $('btn-install-fast-print');
+        if (st && st.ok) {
+          if (statusEl) statusEl.textContent = `🟢 Подключён: ${st.printer || 'Xprinter XP-365B'} — печатает в 1 клик без окна Windows!`;
+          if (installBtn) installBtn.classList.add('hidden');
+        } else {
+          if (statusEl) statusEl.textContent = 'Печатает напрямую без окна Windows (USB и Bluetooth), размер этикетки передаётся автоматически.';
+          if (installBtn) installBtn.classList.remove('hidden');
+        }
+      }).catch(() => {});
+    }
   }
 
   function closePrintModal() {
@@ -21425,6 +21756,97 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       exportPdf203DPI(getSingleJobs());
       showToast('PDF (203 DPI) сохранён');
     });
+    async function runBluetoothPrint(jobs, mode) {
+      const bt = global.StickerStudio.BluetoothPrint;
+      if (!bt) return showToast('Модуль Bluetooth не загружен');
+      const statusEl = $('bt-status-line');
+      try {
+        showToast(mode === 'serial' ? 'Выбери Bluetooth COM-порт XP-365B...' : 'Выбери XP-365B в окне Bluetooth...');
+        const onProg = (pct) => {
+          if (statusEl) statusEl.textContent = `🔵 Печать по Bluetooth: ${pct}%...`;
+        };
+        const res = mode === 'serial'
+          ? await bt.printJobsViaSerial(jobs, onProg)
+          : await bt.printJobsViaBLE(jobs, onProg);
+        if (statusEl) statusEl.textContent = `✅ Отправлено на ${res.deviceName || 'XP-365B'} (${Math.round(res.bytes / 1024)} КБ) · ${bt.getStatusText()}`;
+        showToast(`Отправлено на печать по Bluetooth (${jobs.length} макет.) 🔵✓`);
+      } catch (err) {
+        if (err && (err.name === 'NotFoundError' || err.name === 'AbortError')) {
+          showToast('Выбор принтера отменён');
+          return;
+        }
+        const msg = (err && err.message) || 'Не удалось подключиться по Bluetooth';
+        if (statusEl) statusEl.textContent = `⚠ ${msg}`;
+        showToast(msg);
+      }
+    }
+    window.__runBluetoothPrint = runBluetoothPrint;
+
+    async function runFastLocalPrint(jobs) {
+      const bt = global.StickerStudio.BluetoothPrint;
+      if (!bt || !bt.printJobsViaLocalBridge) return showToast('Модуль быстрой печати не загружен');
+      const statusEl = $('fast-print-status');
+      try {
+        if (statusEl) statusEl.textContent = '⚡ Отправка напрямую на Xprinter XP-365B...';
+        const res = await bt.printJobsViaLocalBridge(jobs, 'Xprinter XP-365B');
+        if (statusEl) statusEl.textContent = `🟢 Отправлено на ${res.printer || 'Xprinter XP-365B'} (${Math.round((res.bytes || 0) / 1024)} КБ) без окна Windows!`;
+        showToast(`Напечатано в 1 клик на ${res.printer || 'XP-365B'} ⚡✓`);
+      } catch (err) {
+        const msg = (err && err.message) || 'Не удалось связаться с помощником печати';
+        if (statusEl) statusEl.textContent = `⚠ ${msg}`;
+        showToast(msg);
+      }
+    }
+    window.__runFastLocalPrint = runFastLocalPrint;
+
+    async function smartInstantPrint() {
+      const jobs = [{ doc: state.doc, copies: 1 }];
+      const bt = global.StickerStudio.BluetoothPrint;
+      if (bt && bt.checkLocalBridge && bt.printJobsViaLocalBridge) {
+        const status = await bt.checkLocalBridge();
+        if (status && status.ok) {
+          return runFastLocalPrint(jobs);
+        }
+      }
+      // Fallback: exact @page browser print (automatically sets paper size in Chrome/Edge)
+      showToast('Мост 1-клик печати не активен — открываю печать с точным размером листа');
+      printViaWindowsDriver(jobs);
+    }
+    window.__smartInstantPrint = smartInstantPrint;
+
+    const topInstantBtn = $('btn-instant-print');
+    if (topInstantBtn) {
+      topInstantBtn.addEventListener('click', () => smartInstantPrint());
+      // Silently check bridge status on startup to show live readiness indicator
+      const bt = global.StickerStudio.BluetoothPrint;
+      if (bt && bt.checkLocalBridge) {
+        bt.checkLocalBridge().then((st) => {
+          if (st && st.ok) {
+            topInstantBtn.title = `🟢 ${st.printer || 'Xprinter XP-365B'} готов! Мгновенная печать в 1 клик без окна Windows (Ctrl+P)`;
+          }
+        }).catch(() => {});
+      }
+    }
+
+    const fastPrintBtn = $('btn-do-fast-print');
+    if (fastPrintBtn) fastPrintBtn.addEventListener('click', () => runFastLocalPrint(getSingleJobs()));
+
+    const installFastBtn = $('btn-install-fast-print');
+    if (installFastBtn) {
+      installFastBtn.addEventListener('click', () => {
+        const exp = global.StickerStudio.Exporters;
+        if (exp && exp.downloadFastPrintInstaller) {
+          exp.downloadFastPrintInstaller();
+          showToast('Скачан XP365B_FastPrint_Setup.bat — запустите его 1 раз!');
+        }
+      });
+    }
+
+    const btBleBtn = $('btn-do-bt-ble');
+    if (btBleBtn) btBleBtn.addEventListener('click', () => runBluetoothPrint(getSingleJobs(), 'ble'));
+    const btSerBtn = $('btn-do-bt-serial');
+    if (btSerBtn) btSerBtn.addEventListener('click', () => runBluetoothPrint(getSingleJobs(), 'serial'));
+
     $('btn-do-tspl').addEventListener('click', () => {
       exportTspl(getSingleJobs());
       showToast('TSPL-файл для XP-365B сохранён');
@@ -21451,6 +21873,20 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       exportPdf203DPI(state.batchQueue, 'Ozon_Sticker_Set');
       showToast('Набор сохранён в PDF');
     });
+    const batchFastBtn = $('btn-batch-fast-print');
+    if (batchFastBtn) {
+      batchFastBtn.addEventListener('click', () => {
+        if (!state.batchQueue.length) return showToast('Очередь набора пуста');
+        if (window.__runFastLocalPrint) window.__runFastLocalPrint(state.batchQueue);
+      });
+    }
+    const batchBtBtn = $('btn-batch-bt');
+    if (batchBtBtn) {
+      batchBtBtn.addEventListener('click', () => {
+        if (!state.batchQueue.length) return showToast('Очередь набора пуста');
+        if (window.__runBluetoothPrint) window.__runBluetoothPrint(state.batchQueue, 'ble');
+      });
+    }
     $('btn-batch-tspl').addEventListener('click', () => {
       if (!state.batchQueue.length) return showToast('Очередь набора пуста');
       exportTspl(state.batchQueue, 'Ozon_Sticker_Set');
@@ -21809,6 +22245,18 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       return [{ doc: buildOzonBarcodeDoc(p), copies: p.copies }];
     };
 
+    const ozonFastBtn = $('btn-ozon-fast-print');
+    if (ozonFastBtn) {
+      ozonFastBtn.addEventListener('click', () => {
+        if (window.__runFastLocalPrint) window.__runFastLocalPrint(getSingle());
+      });
+    }
+    const ozonBtBtn = $('btn-ozon-bt');
+    if (ozonBtBtn) {
+      ozonBtBtn.addEventListener('click', () => {
+        if (window.__runBluetoothPrint) window.__runBluetoothPrint(getSingle(), 'ble');
+      });
+    }
     $('btn-ozon-tspl').addEventListener('click', () => {
       exportTspl(getSingle());
       showToast('TSPL-штрихкод сохранён (режим Анти-жир)');
@@ -21852,7 +22300,20 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       const raw = localStorage.getItem(NOTES_PREFS_KEY);
       if (!raw) return;
       const p = JSON.parse(raw);
-      if (p.size) $('note-size').value = p.size;
+      if (p.size) {
+        const sel = $('note-size');
+        const hasOpt = Array.from(sel.options).some((o) => o.value === p.size);
+        if (hasOpt) {
+          sel.value = p.size;
+        } else if (p.size.includes('x')) {
+          sel.value = 'custom';
+          const [cw, ch] = p.size.split('x');
+          if ($('note-custom-w')) $('note-custom-w').value = cw || 58;
+          if ($('note-custom-h')) $('note-custom-h').value = ch || 80;
+        }
+        const crow = $('note-custom-size-row');
+        if (crow) crow.classList.toggle('hidden', sel.value !== 'custom');
+      }
       if (p.fontFamily) $('note-font').value = p.fontFamily;
       if (p.frameStyle) $('note-frame').value = p.frameStyle;
       if (p.fontSizeMm) {
@@ -21873,7 +22334,17 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       subtitle: $('note-subtitle').value,
       body: richEl ? (richEl.innerText || '') : $('note-body').value,
       bodyHtml: richEl ? richEl.innerHTML : '',
-      size: $('note-size').value,
+      size: (() => {
+        const selVal = $('note-size').value;
+        const crow = $('note-custom-size-row');
+        if (crow) crow.classList.toggle('hidden', selVal !== 'custom');
+        if (selVal === 'custom') {
+          const cw = Math.max(15, Math.min(82, parseInt($('note-custom-w')?.value, 10) || 58));
+          const ch = Math.max(10, Math.min(250, parseInt($('note-custom-h')?.value, 10) || 80));
+          return `${cw}x${ch}`;
+        }
+        return selVal;
+      })(),
       fontFamily: $('note-font').value,
       frameStyle: $('note-frame').value,
       fontSizeMm: parseFloat($('note-fontsize').value) || 2.8,
@@ -22266,7 +22737,7 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
       renderLib();
     });
 
-    ['note-title', 'note-subtitle', 'note-body', 'note-size', 'note-font', 'note-frame', 'note-fontsize', 'note-lh', 'note-density', 'note-pagenums', 'note-repeat-hdr'].forEach((id) => {
+    ['note-title', 'note-subtitle', 'note-body', 'note-size', 'note-custom-w', 'note-custom-h', 'note-font', 'note-frame', 'note-fontsize', 'note-lh', 'note-density', 'note-pagenums', 'note-repeat-hdr'].forEach((id) => {
       const el = $(id);
       if (!el) return;
       const evt = el.tagName === 'SELECT' || el.type === 'checkbox' ? 'change' : 'input';
@@ -22275,7 +22746,19 @@ OZN1000005678; Стикеры на специи 60 шт; SPICE-60; 15
 
     const getNoteJobs = () => buildNoteStickerDocs(getNotesOpts()).map((doc) => ({ doc, copies: 1 }));
 
+    const noteFastBtn = $('btn-note-fast-print');
+    if (noteFastBtn) {
+      noteFastBtn.addEventListener('click', () => {
+        if (window.__runFastLocalPrint) window.__runFastLocalPrint(getNoteJobs());
+      });
+    }
     $('btn-note-print').addEventListener('click', () => printViaWindowsDriver(getNoteJobs()));
+    const noteBtBtn = $('btn-note-bt');
+    if (noteBtBtn) {
+      noteBtBtn.addEventListener('click', () => {
+        if (window.__runBluetoothPrint) window.__runBluetoothPrint(getNoteJobs(), 'ble');
+      });
+    }
     $('btn-note-tspl').addEventListener('click', () => {
       const jobs = getNoteJobs();
       exportTspl(jobs, $('note-title').value || 'Zametka');
